@@ -24,7 +24,7 @@ XIAO负责采集，电脑扬声器/耳机负责播报；推荐耳机减少反馈
 
 如有重名，请使用编号文件或目录，或在本地配置中通过 `identity_name_ids` 显式指定绑定。
 
-统一使用 **ArcFace MobileFaceNet 512维**，特征缓存在 `data/identity-cache.sqlite3`。`database/embeddings` 是另一模型的512维向量，不混用；`profiles.json` 的53项也不会自动导入SQLite。
+统一使用 **ArcFace MobileFaceNet 512维**，特征缓存在 `data/identity-cache.sqlite3`。`database/embeddings` 中的 `buffalo_l` 向量不混用；`profiles.json` 的53项也不会自动导入SQLite。SQLite 数据库支持一人多模板、BLOB 向量、事务、健康检查和在线备份，详见 [数据库接口](docs/database-interface.md)。
 
 资料字段和来源见 [数据库接口](docs/database-interface.md)。本流程不运行旧 `database/database.py` 的清理主入口。
 
