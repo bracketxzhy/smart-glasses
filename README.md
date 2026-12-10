@@ -2,7 +2,7 @@
 
 ## Project website
 
-The academic report site is available at <https://bracketxzhy.github.io/offline-smart-glasses/>. The static source starts at `index.html`, with dedicated `hardware.html` and `software.html` pages. GitHub Pages serves the repository root from `main`.
+The academic report site is available at <https://bracketxzhy.github.io/offline-smart-glasses/>. The static source starts at `index.html`, with dedicated `hardware.html` and `software.html` pages. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
 
 The demo player reads `assets/media/demo.mp4` when that file is supplied; the site does not substitute unrelated footage.
 
