@@ -1,5 +1,11 @@
 # Offline Smart Glasses · 离线智能眼镜
 
+## Project website
+
+The academic report site is available at <https://bracketxzhy.github.io/offline-smart-glasses/>. The static source starts at `index.html`, with dedicated `hardware.html` and `software.html` pages. GitHub Pages serves the repository root from `main`.
+
+The demo player reads `assets/media/demo.mp4` when that file is supplied; the site does not substitute unrelated footage.
+
 **Local multimodal inference · Python · OpenCV / ONNX Runtime · ESP32-S3 firmware**
 
 XIAO ESP32-S3 Sense streams camera and microphone input over USB or Wi-Fi to a local computing host. The host runs object detection, face recognition, speech recognition, visual question answering, and speech output.

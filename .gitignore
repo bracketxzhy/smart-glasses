@@ -31,3 +31,10 @@ hardware/xiao-esp32s3/logs/
 /midterm-*.pdf
 /proposal-*.pdf
 /Project_topics.pdf
+
+# Local verification and source-import artifacts
+/_repo/
+/verification/
+/repo.zip
+/antigravity-reference.html
+/antigravity-desktop.png
