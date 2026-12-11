@@ -1,9 +1,17 @@
 import { t as gsap } from "./gsap.BHS3Flg1.js";
 
 const hasFinePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const pageHeaders = () => Array.from(document.querySelectorAll("[data-header]"));
 
 function initializeCursors() {
   if (!hasFinePointer()) return;
+
+  const isOverHeader = (x, y) => {
+    return pageHeaders().some((header) => {
+      const rect = header.getBoundingClientRect();
+      return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    });
+  };
 
   document.querySelectorAll("[data-custom-cursor-wrapper]").forEach((wrapper) => {
     const host = wrapper.parentElement;
@@ -30,6 +38,7 @@ function initializeCursors() {
     let pointerX = 0;
     let pointerY = 0;
     let active = false;
+    let suppressUntilLeave = false;
 
     const inside = (x, y) => {
       const rect = hostElement().getBoundingClientRect();
@@ -37,7 +46,7 @@ function initializeCursors() {
     };
 
     const show = (event) => {
-      if (!hasFinePointer() || active) return;
+      if (!hasFinePointer() || active || isOverHeader(event.clientX, event.clientY)) return;
       active = true;
       host.style.cursor = "none";
       pointerX = event.clientX;
@@ -46,17 +55,23 @@ function initializeCursors() {
       gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)", onComplete: () => cursor.style.zIndex = "1001" });
     };
 
-    const hide = () => {
+    const hide = (immediate = false) => {
       if (!active) return;
       active = false;
       host.style.cursor = "";
-      gsap.to(cursor, { scale: 0, opacity: 0, duration: 0.2, ease: "power2.in" });
+      gsap.killTweensOf(cursor);
+      if (immediate) gsap.set(cursor, { scale: 0, opacity: 0 });
+      else gsap.to(cursor, { scale: 0, opacity: 0, duration: 0.2, ease: "power2.in" });
     };
 
     const position = (immediate = false) => {
       const rect = hostElement().getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) {
         hide();
+        return;
+      }
+      if (isOverHeader(pointerX, pointerY)) {
+        hide(true);
         return;
       }
       if (pointerX < rect.left - 50 || pointerX > rect.right + 50 || pointerY < rect.top - 50 || pointerY > rect.bottom + 50) {
@@ -79,13 +94,23 @@ function initializeCursors() {
       if (!hasFinePointer()) return;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      if (!active && inside(pointerX, pointerY)) show(event);
+      if (isOverHeader(pointerX, pointerY)) {
+        hide(true);
+        suppressUntilLeave = true;
+        return;
+      }
+      if (!active && !suppressUntilLeave && inside(pointerX, pointerY)) show(event);
       else if (active) position();
+    };
+
+    const resetSuppression = (event) => {
+      if (!isOverHeader(event.clientX, event.clientY)) suppressUntilLeave = false;
     };
 
     host.addEventListener("mousemove", track);
     host.addEventListener("mouseenter", show);
     host.addEventListener("mouseleave", hide);
+    document.addEventListener("mousemove", resetSuppression, { passive: true });
     window.addEventListener("scroll", () => {
       if (active) position();
     }, { passive: true });
