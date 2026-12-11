@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/antigravity.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/antigravity/antigravity-cursor.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-title-en="Software | Offline Smart Glasses" data-title-zh="软件 | 离线智能眼镜" data-description-en="Software architecture and local inference modules for the offline smart glasses prototype." data-description-zh="离线智能眼镜原型的软件架构与本地推理模块。">
@@ -60,7 +61,16 @@
           <div><span class="mono eyebrow" data-en="Software architecture" data-zh="软件架构">Software architecture</span><h2 class="heading-2" data-en="One stream, three inference paths." data-zh="单路数据流，三条推理路径。">One stream, three inference paths.</h2></div>
           <p class="lede" data-en="Face recognition, object detection, and VLM reasoning are parallel task paths behind a rule-based router. Speech input and audio output wrap the visual pipeline without depending on a remote service." data-zh="在基于规则的路由器之后，人脸识别、物体检测与 VLM 推理构成并行的任务路径。语音输入与音频输出围绕视觉管线，且不依赖远程服务。">Face recognition, object detection, and VLM reasoning are parallel task paths behind a rule-based router. Speech input and audio output wrap the visual pipeline without depending on a remote service.</p>
         </div>
-        <figure class="figure-block reveal" data-cursor-label-en="Inspect architecture" data-cursor-label-zh="查看架构图" data-cursor-symbol="＋"><div class="figure-frame"><img src="assets/images/software-pipeline.webp" width="2200" height="733" alt="Vision pipeline reaching intent router and branching into face recognition, object detection and VLM before response generation and audio output" data-en-alt="Vision pipeline reaching intent router and branching into face recognition, object detection and VLM before response generation and audio output" data-zh-alt="视觉管线进入意图路由后，分别执行人脸识别、物体检测与 VLM，随后生成回答并输出音频"></div><figcaption class="figure-caption"><span data-en="Documented computational flow. It describes the architecture, not measured Pi performance." data-zh="已记录的计算流程。该图描述架构，不代表 Raspberry Pi 的实测性能。">Documented computational flow. It describes the architecture, not measured Pi performance.</span><span>Source: project figures</span></figcaption></figure>
+        <figure class="figure-block reveal"><div class="figure-frame figure-cursor"><img src="assets/images/software-pipeline.webp" width="2200" height="733" alt="Vision pipeline reaching intent router and branching into face recognition, object detection and VLM before response generation and audio output" data-en-alt="Vision pipeline reaching intent router and branching into face recognition, object detection and VLM before response generation and audio output" data-zh-alt="视觉管线进入意图路由后，分别执行人脸识别、物体检测与 VLM，随后生成回答并输出音频">
+          <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
+            <div class="custom-cursor" data-cursor>
+              <div class="cursor-content">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span data-en="Inspect architecture" data-zh="查看架构图">Inspect architecture</span>
+              </div>
+            </div>
+          </div>
+        </div><figcaption class="figure-caption"><span data-en="Documented computational flow. It describes the architecture, not measured Pi performance." data-zh="已记录的计算流程。该图描述架构，不代表 Raspberry Pi 的实测性能。">Documented computational flow. It describes the architecture, not measured Pi performance.</span><span>Source: project figures</span></figcaption></figure>
       </div>
     </section>
 
@@ -129,12 +139,6 @@
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Offline / Smart Glasses" data-zh="离线 / 智能眼镜">Offline / Smart Glasses</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html" data-en="Overview" data-zh="概览">Overview</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="index.html#demo" data-en="Demo" data-zh="演示">Demo</a><a href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer">GitHub</a></nav></div><p class="footer-wordmark">SOFTWARE</p><div class="footer-bottom mono"><span>ECE 1110 · 2026</span><span data-en="Prototype documentation, not a product claim" data-zh="原型文档，不构成产品性能声明">Prototype documentation, not a product claim</span></div></div></footer>
-  <div class="cursor-overlay" data-cursor-overlay aria-hidden="true">
-    <div class="cursor-pill" data-cursor-pill>
-      <span class="cursor-symbol" data-cursor-symbol>↗</span>
-      <span data-cursor-label>Explore</span>
-    </div>
-  </div>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

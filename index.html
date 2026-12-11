@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/antigravity.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <!-- Antigravity motion modules -->
+  <script type="module" src="js/antigravity/MainParticlesComponent.astro_astro_type_script_index_0_lang.CYDHFUdy.js"></script>
+  <script type="module" src="js/antigravity/antigravity-cursor.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-title-en="Offline Smart Glasses | Local edge AI" data-title-zh="离线智能眼镜 | 端侧 AI" data-description-en="Offline smart glasses with split sensing and local edge AI on Raspberry Pi." data-description-zh="采用分离式感知与树莓派端侧 AI 的离线智能眼镜。">
@@ -79,7 +82,9 @@
 
   <main id="main">
     <section class="ant-hero" id="top">
-      <canvas class="ant-particles" data-particles aria-hidden="true"></canvas>
+      <div class="main-particles-component-section" data-main-particles-component data-theme="light" data-ring-width="0.006" data-ring-width2="0.107" data-ring-displacement="0.62" data-density="230" data-particles-scale="0.59" aria-hidden="true">
+        <div class="main-particles-container" data-container></div>
+      </div>
       <div class="ant-hero-content">
         <a class="ant-hero-brand" href="#top" aria-label="Offline Smart Glasses">
           <svg viewBox="0 0 32 22" fill="none" aria-hidden="true"><path d="M3 13.2 8.2 5l5.1 8.2L16 8.7l2.7 4.5L23.8 5l5.2 8.2-5.2 8.4-5.1-8.2-2.7 4.5-2.7-4.5-5.1 8.2L3 13.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -94,44 +99,6 @@
           <a class="ant-button ant-button-dark" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span><span class="ant-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="ant-hero-features">
-        <span><small>01 / Offline</small><b data-en="Fully offline" data-zh="完全离线">Fully offline</b></span>
-        <span><small>02 / Face</small><b data-en="Face recognition" data-zh="人脸识别">Face recognition</b></span>
-        <span><small>03 / Storage</small><b data-en="Local profiles" data-zh="本地人物资料">Local profiles</b></span>
-        <span><small>04 / Voice</small><b data-en="Voice + vision" data-zh="语音与视觉">Voice + vision</b></span>
-      </div>
-    </section>
-
-    <section class="ant-feature-band" aria-labelledby="capability-band-title">
-      <div class="ant-feature-band-inner">
-        <div class="ant-feature-band-intro">
-          <span class="ant-section-label mono" data-en="Core capabilities" data-zh="核心能力">Core capabilities</span>
-          <h2 id="capability-band-title" data-en="Useful without a round trip." data-zh="不依赖云端往返，也能完成有用的事。">Useful without a round trip.</h2>
-          <p data-en="The prototype keeps sensing, recognition, profiles, and answers on the local host." data-zh="该原型将感知、识别、人物资料与回答保留在本地主机。">The prototype keeps sensing, recognition, profiles, and answers on the local host.</p>
-        </div>
-        <div class="ant-feature-band-grid">
-          <article>
-            <span class="mono">01 / OFFLINE</span>
-            <h3 data-en="Fully offline" data-zh="完全离线">Fully offline</h3>
-            <p data-en="After setup, the runtime is designed to operate without Internet." data-zh="完成部署后，运行时设计为无需互联网即可工作。">After setup, the runtime is designed to operate without Internet.</p>
-          </article>
-          <article>
-            <span class="mono">02 / FACE</span>
-            <h3 data-en="Face recognition" data-zh="人脸识别">Face recognition</h3>
-            <p data-en="YuNet and ArcFace match enrolled people on the local device." data-zh="YuNet 与 ArcFace 在本地设备上匹配已登记人物。">YuNet and ArcFace match enrolled people on the local device.</p>
-          </article>
-          <article>
-            <span class="mono">03 / STORAGE</span>
-            <h3 data-en="Local storage" data-zh="本地存储">Local storage</h3>
-            <p data-en="SQLite keeps profiles and source fields on the local host. Cloud storage is not implemented." data-zh="SQLite 将人物资料与来源字段保存在本地主机。云端存储尚未实现。">SQLite keeps profiles and source fields on the local host. Cloud storage is not implemented.</p>
-          </article>
-          <article>
-            <span class="mono">04 / VOICE + VISION</span>
-            <h3 data-en="Ask by voice" data-zh="语音提问">Ask by voice</h3>
-            <p data-en="Wake-phrase gating, local vision, and local speech keep the interaction hands-free." data-zh="唤醒词门控、本地视觉与本地语音使交互保持免手操作。">Wake-phrase gating, local vision, and local speech keep the interaction hands-free.</p>
-          </article>
-        </div>
-      </div>
     </section>
 
     <section class="ant-video-section" id="demo">
@@ -142,6 +109,14 @@
         <button class="ant-video-play" type="button" data-play aria-label="Play prototype demo" data-en-label="Play prototype demo" data-zh-label="播放原型演示">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
         </button>
+        <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
+          <div class="custom-cursor" data-cursor>
+            <div class="cursor-content">
+              <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M340-238.39V-726.07L723.07-482.23L340-238.39Z"/></svg>
+              <span data-en="Watch demo" data-zh="观看演示">Watch demo</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -177,6 +152,14 @@
         <a class="ant-feature-media ant-feature-media-hardware" href="hardware.html" aria-label="Open hardware architecture" data-en-label="Open hardware architecture" data-zh-label="查看硬件架构" data-cursor-label-en="Explore hardware" data-cursor-label-zh="了解硬件架构" data-cursor-symbol="↗">
           <img src="assets/images/hero-assembly.webp" width="1848" height="810" alt="Exploded assembly of the smart glasses frame and hardware" data-en-alt="Exploded assembly of the smart glasses frame and hardware" data-zh-alt="智能眼镜镜框与硬件装配爆炸图">
           <span class="ant-media-caption mono" data-en="Wearable sensing unit / exploded view" data-zh="可穿戴感知单元 / 爆炸图">Wearable sensing unit / exploded view</span>
+          <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
+            <div class="custom-cursor" data-cursor>
+              <div class="cursor-content">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-en="Explore hardware" data-zh="了解硬件架构">Explore hardware</span>
+              </div>
+            </div>
+          </div>
         </a>
       </div>
     </section>
@@ -193,6 +176,14 @@
         <a class="ant-feature-media ant-feature-media-software" href="software.html" aria-label="Open software architecture" data-en-label="Open software architecture" data-zh-label="查看软件架构" data-cursor-label-en="Explore software" data-cursor-label-zh="了解软件架构" data-cursor-symbol="↗">
           <img src="assets/images/software-pipeline.webp" width="2200" height="733" loading="lazy" alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-en-alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-zh-alt="软件架构从意图路由分向人脸识别、物体检测与 VLM">
           <span class="ant-media-caption mono" data-en="Adaptive local pipeline" data-zh="自适应本地管线">Adaptive local pipeline</span>
+          <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
+            <div class="custom-cursor" data-cursor>
+              <div class="cursor-content">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-en="Explore software" data-zh="了解软件架构">Explore software</span>
+              </div>
+            </div>
+          </div>
         </a>
       </div>
     </section>
@@ -209,6 +200,14 @@
         <div class="ant-feature-media ant-feature-media-build">
           <img src="assets/images/printed-frame.webp" width="1800" height="1350" loading="lazy" alt="Printed smart glasses frame prototype on a table" data-en-alt="Printed smart glasses frame prototype on a table" data-zh-alt="桌面上的智能眼镜镜框打印原型">
           <span class="ant-media-caption mono" data-en="Physical prototype / PETG-LW" data-zh="实体原型 / PETG-LW">Physical prototype / PETG-LW</span>
+          <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
+            <div class="custom-cursor" data-cursor>
+              <div class="cursor-content">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span data-en="Prototype" data-zh="原型">Prototype</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -292,12 +291,6 @@
       <div class="ant-footer-bottom"><span>ECE 1110 · 2026</span><span data-en="Prototype documentation, not a product claim" data-zh="原型文档，不构成产品性能声明">Prototype documentation, not a product claim</span></div>
     </div>
   </footer>
-  <div class="cursor-overlay" data-cursor-overlay aria-hidden="true">
-    <div class="cursor-pill" data-cursor-pill>
-      <span class="cursor-symbol" data-cursor-symbol>↗</span>
-      <span data-cursor-label>Explore</span>
-    </div>
-  </div>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
