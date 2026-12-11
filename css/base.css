@@ -10,8 +10,8 @@
   --content: 1320px;
   --pad: 28px;
   --radius: 6px;
-  --sans: "Helvetica Neue", "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "Google Sans Flex", "Google Sans", sans-serif;
+  --mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * { box-sizing: border-box; }

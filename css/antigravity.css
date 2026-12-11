@@ -13,7 +13,7 @@ html {
 body {
   color: var(--ant-ink);
   background: #fff;
-  font-family: "Google Sans Flex", "Google Sans", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
 }
 
 .ant-header.site-header {
@@ -102,8 +102,10 @@ body {
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
+  font-family: "Google Sans Flex", sans-serif;
+  font-size: 14.5px;
+  font-weight: 450;
+  letter-spacing: 0.11px;
   line-height: 1;
   transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
@@ -281,7 +283,7 @@ body {
   color: var(--ant-ink);
   font-size: 80px;
   font-weight: 450;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
