@@ -77,6 +77,72 @@
     });
   }
 
+  var announcement = document.querySelector("[data-announcement]");
+  var announcementClose = document.querySelector("[data-announcement-close]");
+  if (announcement && announcementClose) {
+    announcementClose.addEventListener("click", function () {
+      announcement.classList.add("is-hidden");
+    });
+  }
+
+  var particleCanvas = document.querySelector("[data-particles]");
+  if (particleCanvas) {
+    var context = particleCanvas.getContext("2d");
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var particles = [];
+    var pixelRatio = 1;
+    var width = 0;
+    var height = 0;
+    var seed = 1763;
+    function random() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+    function resizeParticles() {
+      var rect = particleCanvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      particleCanvas.width = Math.round(width * pixelRatio);
+      particleCanvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      particles = Array.from({ length: Math.max(70, Math.round(width / 11)) }, function () {
+        return {
+          x: random() * width,
+          y: random() * height,
+          size: 0.7 + random() * 2.4,
+          alpha: 0.08 + random() * 0.36,
+          vx: (random() - 0.5) * 0.055,
+          vy: (random() - 0.5) * 0.045,
+        };
+      });
+    }
+    function drawParticles(move) {
+      context.clearRect(0, 0, width, height);
+      particles.forEach(function (particle) {
+        particle.x += move ? particle.vx : 0;
+        particle.y += move ? particle.vy : 0;
+        if (particle.x < -4) particle.x = width + 4;
+        if (particle.x > width + 4) particle.x = -4;
+        if (particle.y < -4) particle.y = height + 4;
+        if (particle.y > height + 4) particle.y = -4;
+        context.fillStyle = "rgba(18, 19, 23, " + particle.alpha + ")";
+        context.fillRect(particle.x, particle.y, particle.size, particle.size * 1.8);
+      });
+    }
+    function animateParticles() {
+      drawParticles(true);
+      if (!reducedMotion) window.requestAnimationFrame(animateParticles);
+    }
+    resizeParticles();
+    drawParticles(false);
+    if (!reducedMotion) window.requestAnimationFrame(animateParticles);
+    window.addEventListener("resize", function () {
+      resizeParticles();
+      drawParticles(false);
+    }, { passive: true });
+  }
+
   var revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {

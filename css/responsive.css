@@ -9,6 +9,189 @@
 }
 
 @media (max-width: 820px) {
+  .ant-nav-shell {
+    grid-template-columns: 1fr auto;
+    width: calc(100% - 40px);
+    min-height: 64px;
+  }
+  .site-header:not(.ant-header) .nav-shell {
+    width: calc(100% - 40px);
+  }
+  .ant-nav-links,
+  .ant-language,
+  .ant-nav-demo,
+  .ant-nav-github {
+    display: none;
+  }
+  .ant-mobile-toggle {
+    display: grid;
+  }
+  .ant-announcement {
+    display: none;
+  }
+  .ant-hero {
+    min-height: 760px;
+    height: 100svh;
+    max-height: 920px;
+    padding-top: 64px;
+  }
+  .ant-hero-content {
+    width: calc(100% - 40px);
+    transform: translateY(-12px);
+  }
+  .ant-hero-title {
+    margin: 30px 0 32px;
+    font-size: 58px;
+  }
+  html[lang="zh-CN"] .ant-hero-title {
+    font-size: 48px;
+    line-height: 1.24;
+  }
+  .ant-brand {
+    font-size: 14px;
+  }
+  .ant-video-section {
+    padding-top: 100px;
+  }
+  .ant-video-shell {
+    width: calc(100% - 32px);
+    border-radius: 20px;
+  }
+  .ant-manifesto {
+    padding: 160px 0 120px;
+  }
+  .ant-icon-ribbon span {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .ant-icon-ribbon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .ant-manifesto-copy {
+    width: calc(100% - 40px);
+    margin-top: 130px;
+  }
+  .ant-manifesto-copy h2 {
+    font-size: 37px;
+    line-height: 1.22;
+  }
+  .ant-cursor {
+    height: 34px;
+  }
+  .ant-feature {
+    padding: 70px 0;
+  }
+  .ant-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    width: calc(100% - 40px);
+  }
+  .ant-feature-copy {
+    max-width: 560px;
+  }
+  .ant-feature-copy h2,
+  .ant-capabilities-head h2,
+  .ant-use-cases-head h2 {
+    font-size: 38px;
+  }
+  .ant-feature-media {
+    min-height: 380px;
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .ant-feature-media img,
+  .ant-feature-media-build img {
+    max-height: 330px;
+    height: auto;
+  }
+  .ant-system-box-wrap {
+    padding: 80px 0 60px;
+  }
+  .ant-system-box {
+    width: calc(100% - 40px);
+    border-radius: 18px;
+  }
+  .ant-path-grid {
+    grid-template-columns: 1fr;
+  }
+  .ant-path {
+    min-height: 300px;
+    border-right: 0;
+    border-bottom: 1px solid #28282b;
+  }
+  .ant-path:last-child {
+    border-bottom: 0;
+  }
+  .ant-path h2 {
+    font-size: 34px;
+  }
+  .ant-capabilities {
+    width: calc(100% - 40px);
+    padding: 80px 0;
+  }
+  .ant-capability-list {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-top: 58px;
+  }
+  .ant-use-cases {
+    padding: 90px 0 100px;
+  }
+  .ant-use-cases-head,
+  .ant-use-case-grid {
+    width: calc(100% - 40px);
+    margin-inline: auto;
+  }
+  .ant-use-case-grid {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+  .ant-use-case-grid article {
+    min-height: 260px;
+  }
+  .ant-research {
+    padding: 90px 0 70px;
+  }
+  .ant-research-inner {
+    width: calc(100% - 40px);
+    padding: 34px 28px;
+    border-radius: 18px;
+  }
+  .ant-research h2 {
+    margin: 26px 0 52px;
+    font-size: 36px;
+  }
+  .ant-research-stats {
+    grid-template-columns: 1fr;
+  }
+  .ant-download-card {
+    grid-template-columns: 1fr;
+    width: calc(100% - 40px);
+    margin-bottom: 80px;
+    padding: 34px 28px;
+  }
+  .ant-download-copy h2 {
+    font-size: 34px;
+  }
+  .ant-download-card .ant-button-light {
+    width: fit-content;
+  }
+  .ant-footer-wordmark {
+    margin-top: 100px;
+    font-size: 122px;
+  }
+  .ant-footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .ant-footer .footer-links {
+    justify-content: flex-start;
+  }
+  .mobile-menu {
+    inset: 64px 0 0;
+  }
   :root { --pad: 20px; }
   .nav-shell { grid-template-columns: 1fr auto; min-height: 62px; }
   .nav-links,
@@ -72,9 +255,65 @@
   .footer-top { display: grid; }
   .footer-links { justify-content: flex-start; }
   .footer-wordmark { font-size: 100px; }
+  .page-hero { padding-top: 112px; }
 }
 
 @media (max-width: 560px) {
+  .ant-hero-title {
+    font-size: 43px;
+  }
+  html[lang="zh-CN"] .ant-hero-title {
+    font-size: 39px;
+  }
+  .ant-hero-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .ant-hero-actions .ant-button {
+    min-height: 46px;
+    padding-inline: 19px;
+    font-size: 14px;
+  }
+  .ant-feature-copy h2,
+  .ant-capabilities-head h2,
+  .ant-use-cases-head h2 {
+    font-size: 32px;
+  }
+  .ant-manifesto-copy h2 {
+    font-size: 32px;
+  }
+  .ant-feature-media {
+    min-height: 280px;
+    padding: 16px;
+  }
+  .ant-feature-media img,
+  .ant-feature-media-build img {
+    max-height: 250px;
+  }
+  .ant-path {
+    min-height: 270px;
+    padding: 26px 22px;
+  }
+  .ant-path h2 {
+    font-size: 30px;
+  }
+  .ant-use-case-grid article {
+    min-height: 230px;
+    padding: 24px;
+  }
+  .ant-use-case-grid h3 {
+    margin-top: 60px;
+  }
+  .ant-research h2,
+  .ant-download-copy h2 {
+    font-size: 30px;
+  }
+  .ant-footer-wordmark {
+    font-size: 86px;
+  }
+  .ant-footer-bottom {
+    flex-direction: column;
+  }
   .brand span:last-child { display: none; }
   .display { font-size: 43px; }
   .hero .eyebrow { font-size: 9px; }

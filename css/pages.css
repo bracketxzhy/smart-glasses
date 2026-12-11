@@ -34,6 +34,8 @@
   background: var(--paper-mid);
 }
 .photo-panel img { width: 100%; height: 100%; object-fit: cover; }
+.photo-panel img,
+.figure-frame img { filter: grayscale(1); }
 .photo-panel.is-contain img { object-fit: contain; }
 .photo-caption {
   position: absolute;
