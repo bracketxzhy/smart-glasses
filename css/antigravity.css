@@ -447,6 +447,23 @@ body {
   pointer-events: none;
 }
 
+.custom-cursor-wrapper[data-cursor-floating] {
+  position: fixed !important;
+  inset: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 1000;
+  overflow: hidden;
+  isolation: isolate;
+  transform: none !important;
+  contain: none !important;
+}
+
+.custom-cursor-wrapper[data-cursor-floating] .custom-cursor {
+  z-index: 1001;
+  pointer-events: none;
+}
+
 .custom-cursor {
   position: absolute;
   top: 0;

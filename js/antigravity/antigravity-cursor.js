@@ -1,1 +1,97 @@
-import{t as e}from"./gsap.BHS3Flg1.js";var t=()=>{window.matchMedia(`(hover: hover) and (pointer: fine)`).matches&&document.querySelectorAll(`[data-custom-cursor-wrapper]`).forEach(t=>{let n=t.parentElement;if(!n||n._cursorInitialized)return;n._cursorInitialized=!0;let r=t.querySelector(`[data-cursor]`);if(!r)return;e.set(r,{xPercent:-50,yPercent:-50,scale:0,opacity:0});let i=e.quickTo(r,`x`,{duration:.35,ease:`power2.out`}),a=e.quickTo(r,`y`,{duration:.35,ease:`power2.out`}),o=0,s=0,c=!1,l=(e,t)=>{let r=n.getBoundingClientRect();return e>=r.left&&e<=r.right&&t>=r.top&&t<=r.bottom},u=()=>window.matchMedia(`(hover: hover) and (pointer: fine)`).matches,d=t=>{u()&&!c&&(c=!0,n.style.cursor=`none`,o=t.clientX,s=t.clientY,p(!0),e.to(r,{scale:1,opacity:1,duration:.3,ease:`back.out(1.7)`}))},f=()=>{c&&(c=!1,n.style.cursor=``,e.to(r,{scale:0,opacity:0,duration:.2,ease:`power2.in`}))},p=(t=!1)=>{let l=n.getBoundingClientRect();if(l.bottom<0||l.top>window.innerHeight){c&&f();return}if(!(o>=l.left-50&&o<=l.right+50&&s>=l.top-50&&s<=l.bottom+50)&&c){f();return}let u=l.width>0?n.offsetWidth/l.width:1,d=l.height>0?n.offsetHeight/l.height:1,p=(o-l.left)*u,m=(s-l.top)*d;t?e.set(r,{x:p,y:m}):(i(p),a(m))},m=e=>{u()&&(o=e.clientX,s=e.clientY,!c&&l(e.clientX,e.clientY)?d(e):c&&p())};n.addEventListener(`mousemove`,m),n.addEventListener(`mouseenter`,d),n.addEventListener(`mouseleave`,f),window.addEventListener(`scroll`,()=>{c&&p()},{passive:!0}),window.addEventListener(`mousemove`,m,{passive:!0})})};document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,t):t();
+import { t as gsap } from "./gsap.BHS3Flg1.js";
+
+const hasFinePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+function initializeCursors() {
+  if (!hasFinePointer()) return;
+
+  document.querySelectorAll("[data-custom-cursor-wrapper]").forEach((wrapper) => {
+    const host = wrapper.parentElement;
+    if (!host || host._cursorInitialized) return;
+    host._cursorInitialized = true;
+
+    const cursor = wrapper.querySelector("[data-cursor]");
+    if (!cursor) return;
+
+    const floating = wrapper.hasAttribute("data-cursor-floating");
+    gsap.set(cursor, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
+
+    if (floating) {
+      document.body.appendChild(wrapper);
+      const hostId = `cursor-host-${Math.random().toString(36).slice(2)}`;
+      host.dataset.cursorHostId = hostId;
+      wrapper.dataset.cursorHostId = hostId;
+    }
+
+    const hostElement = () => document.querySelector(`[data-cursor-host-id="${wrapper.dataset.cursorHostId}"]`) || host;
+
+    const moveX = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power2.out" });
+    const moveY = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power2.out" });
+    let pointerX = 0;
+    let pointerY = 0;
+    let active = false;
+
+    const inside = (x, y) => {
+      const rect = hostElement().getBoundingClientRect();
+      return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    };
+
+    const show = (event) => {
+      if (!hasFinePointer() || active) return;
+      active = true;
+      host.style.cursor = "none";
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      position(true);
+      gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)", onComplete: () => cursor.style.zIndex = "1001" });
+    };
+
+    const hide = () => {
+      if (!active) return;
+      active = false;
+      host.style.cursor = "";
+      gsap.to(cursor, { scale: 0, opacity: 0, duration: 0.2, ease: "power2.in" });
+    };
+
+    const position = (immediate = false) => {
+      const rect = hostElement().getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        hide();
+        return;
+      }
+      if (pointerX < rect.left - 50 || pointerX > rect.right + 50 || pointerY < rect.top - 50 || pointerY > rect.bottom + 50) {
+        hide();
+        return;
+      }
+
+      const scaleX = rect.width > 0 ? host.offsetWidth / rect.width : 1;
+      const scaleY = rect.height > 0 ? host.offsetHeight / rect.height : 1;
+      const x = floating ? pointerX : (pointerX - rect.left) * scaleX;
+      const y = floating ? pointerY : (pointerY - rect.top) * scaleY;
+      if (immediate) gsap.set(cursor, { x, y });
+      else {
+        moveX(x);
+        moveY(y);
+      }
+    };
+
+    const track = (event) => {
+      if (!hasFinePointer()) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!active && inside(pointerX, pointerY)) show(event);
+      else if (active) position();
+    };
+
+    host.addEventListener("mousemove", track);
+    host.addEventListener("mouseenter", show);
+    host.addEventListener("mouseleave", hide);
+    window.addEventListener("scroll", () => {
+      if (active) position();
+    }, { passive: true });
+    window.addEventListener("mousemove", track, { passive: true });
+  });
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeCursors);
+else initializeCursors();
