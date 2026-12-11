@@ -158,11 +158,18 @@
     }
     function animateParticles() {
       drawParticles(true);
-      if (!reducedMotion) window.requestAnimationFrame(animateParticles);
+      if (!reducedMotion && !document.hidden) window.requestAnimationFrame(animateParticles);
     }
+    function resumeParticles() {
+      if (!reducedMotion && !document.hidden) {
+        window.cancelAnimationFrame(particleFrame);
+        particleFrame = window.requestAnimationFrame(animateParticles);
+      }
+    }
+    var particleFrame = 0;
     resizeParticles();
     drawParticles(false);
-    if (!reducedMotion) window.requestAnimationFrame(animateParticles);
+    if (!reducedMotion) particleFrame = window.requestAnimationFrame(animateParticles);
     window.addEventListener("resize", function () {
       resizeParticles();
       drawParticles(false);
@@ -178,9 +185,22 @@
       pointer.active = false;
       drawParticles(false);
     });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pointer.active = false;
+        window.cancelAnimationFrame(particleFrame);
+      } else {
+        resumeParticles();
+      }
+    });
     motionPreference.addEventListener("change", function (event) {
       reducedMotion = event.matches;
-      drawParticles(false);
+      if (reducedMotion) {
+        window.cancelAnimationFrame(particleFrame);
+        drawParticles(false);
+      } else {
+        resumeParticles();
+      }
     });
   }
 
