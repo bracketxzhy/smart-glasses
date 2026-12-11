@@ -236,6 +236,7 @@ body {
 .ant-hero {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 1000px;
@@ -262,7 +263,42 @@ body {
   align-items: center;
   width: min(1100px, calc(100% - 48px));
   text-align: center;
-  transform: translateY(-60px);
+  transform: translateY(-28px);
+}
+
+.ant-hero-features {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1120px, calc(100% - 64px));
+  margin-top: 108px;
+  border-top: 1px solid rgba(18, 19, 23, 0.12);
+  border-bottom: 1px solid rgba(18, 19, 23, 0.12);
+}
+
+.ant-hero-features span {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 92px;
+  padding: 20px 22px;
+  border-right: 1px solid rgba(18, 19, 23, 0.12);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ant-hero-features span:last-child {
+  border-right: 0;
+}
+
+.ant-hero-features small {
+  color: #85888e;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .ant-hero-brand {
@@ -304,9 +340,115 @@ body {
   background: rgba(247, 248, 250, 0.88);
 }
 
+.ant-hero-actions .ant-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.ant-hero-actions .ant-button::before {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 19, 23, 0.06);
+  content: "";
+  transform: translateY(102%);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ant-hero-actions .ant-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ant-hero-actions .ant-button:hover::before,
+.ant-hero-actions .ant-button:focus-visible::before {
+  transform: translateY(0);
+}
+
 .ant-video-section {
   padding: 198px 0 0;
   scroll-margin-top: 104px;
+}
+
+.ant-feature-band {
+  padding: 96px 0 104px;
+  border-bottom: 1px solid var(--ant-line);
+  background: #fff;
+}
+
+.ant-feature-band-inner {
+  width: calc(100% - 144px);
+  max-width: 1296px;
+  margin: 0 auto;
+}
+
+.ant-feature-band-intro {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.ant-feature-band-intro .ant-section-label {
+  padding-top: 10px;
+}
+
+.ant-feature-band-intro h2 {
+  max-width: 760px;
+  margin: 0;
+  font-size: 52px;
+  font-weight: 450;
+  line-height: 1.08;
+}
+
+.ant-feature-band-intro p {
+  grid-column: 2;
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: var(--ant-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.ant-feature-band-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 72px;
+  border-top: 1px solid var(--ant-line);
+  border-bottom: 1px solid var(--ant-line);
+}
+
+.ant-feature-band-grid article {
+  min-height: 236px;
+  padding: 24px 22px 26px;
+  border-right: 1px solid var(--ant-line);
+  transition: background-color 220ms ease;
+}
+
+.ant-feature-band-grid article:last-child {
+  border-right: 0;
+}
+
+.ant-feature-band-grid article:hover {
+  background: #f7f8fa;
+}
+
+.ant-feature-band-grid .mono {
+  color: #8a8d93;
+}
+
+.ant-feature-band-grid h3 {
+  margin: 68px 0 12px;
+  font-size: 23px;
+  font-weight: 450;
+  line-height: 1.12;
+}
+
+.ant-feature-band-grid p {
+  margin: 0;
+  color: var(--ant-muted);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .ant-video-shell {
@@ -400,6 +542,85 @@ body {
   height: 100%;
   object-fit: contain;
   background: #000;
+}
+
+.cursor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 17px 0 13px;
+  border: 1px solid #d7d9de;
+  border-radius: 999px;
+  color: #121317;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(18, 19, 23, 0.08);
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.3);
+  transform-origin: 50% 50%;
+  white-space: nowrap;
+  will-change: transform;
+  transition: opacity 160ms ease, scale 220ms cubic-bezier(0.2, 0.8, 0.2, 1), padding 220ms ease;
+}
+
+.cursor-pill.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor-pill:not(.is-expanded) {
+  width: 16px;
+  min-height: 16px;
+  padding: 0;
+  gap: 0;
+  border-color: #121317;
+  background: #121317;
+  box-shadow: none;
+}
+
+.cursor-pill:not(.is-expanded) > span {
+  opacity: 0;
+}
+
+.cursor-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-size: 19px;
+  line-height: 1;
+  transition: opacity 120ms ease;
+}
+
+[data-cursor-label] {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 120ms ease;
+}
+
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor [data-cursor-label] {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-overlay {
+    display: none;
+  }
 }
 
 .ant-manifesto {
@@ -576,11 +797,36 @@ body {
   filter: grayscale(1);
   border-radius: 14px;
   transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .ant-feature-media:hover img,
 .ant-feature-media:focus-visible img {
   transform: scale(1.018);
+}
+
+.ant-feature-media::after {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d6d8dc;
+  border-radius: 50%;
+  color: #121317;
+  background: rgba(255, 255, 255, 0.84);
+  content: "↗";
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease;
+}
+
+.ant-feature-media:hover::after,
+.ant-feature-media:focus-visible::after {
+  background: #fff;
+  transform: rotate(45deg);
 }
 
 .ant-feature-media-hardware {
@@ -928,8 +1174,13 @@ html[lang="zh-CN"] .ant-hero-title {
   line-height: 1.18;
 }
 
+html[lang="zh-CN"] .ant-hero-features b {
+  font-weight: 500;
+}
+
 html[lang="zh-CN"] .ant-manifesto-copy h2,
 html[lang="zh-CN"] .ant-feature-copy h2,
+html[lang="zh-CN"] .ant-feature-band-intro h2,
 html[lang="zh-CN"] .ant-capabilities-head h2,
 html[lang="zh-CN"] .ant-use-cases-head h2 {
   line-height: 1.25;
@@ -986,5 +1237,8 @@ html[lang="zh-CN"] .ant-use-cases-head h2 {
   }
   .ant-cursor {
     animation: none;
+  }
+  .cursor-overlay {
+    display: none;
   }
 }

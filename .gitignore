@@ -19,13 +19,10 @@ hardware/xiao-esp32s3/logs/
 /tmp/
 /config.app.json
 /database/*.db*
-/database/*.db-wal
-/database/*.db-shm
 /database/backups/
 /database/embeddings/
 /database/images/
 /database/profiles.json
-!/database/demo_smart_glasses.db
 /database/public_profiles_import_*.json
 /database/enrich_public_profiles_*.py
 /hardware/xiao-esp32s3/*/build/

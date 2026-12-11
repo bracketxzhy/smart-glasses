@@ -32,7 +32,7 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-button lang-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button>
-        <a class="icon-button github-button" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span></a>
+        <a class="icon-button github-button" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span></a>
         <button class="icon-button mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu" data-en-label="Open menu" data-zh-label="打开菜单"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round"/></svg></button>
       </div>
     </div>
@@ -60,7 +60,7 @@
           <div><span class="mono eyebrow" data-en="Physical architecture" data-zh="物理架构">Physical architecture</span><h2 class="heading-2" data-en="Sense on the face. Compute nearby." data-zh="近眼感知，近端计算。">Sense on the face. Compute nearby.</h2></div>
           <p class="lede" data-en="The wearable sensing unit sends camera and microphone data over USB or a local Wi-Fi link. The pocket computing unit runs the models and local database; wired audio keeps the output path simple." data-zh="可穿戴感知单元通过 USB 或本地 Wi-Fi 传输摄像头与麦克风数据。口袋式计算单元负责运行模型和本地数据库；音频输出采用有线连接，以简化输出链路。">The wearable sensing unit sends camera and microphone data over USB or a local Wi-Fi link. The pocket computing unit runs the models and local database; wired audio keeps the output path simple.</p>
         </div>
-        <figure class="figure-block reveal">
+        <figure class="figure-block reveal" data-cursor-label-en="Inspect architecture" data-cursor-label-zh="查看架构图" data-cursor-symbol="＋">
           <div class="figure-frame"><img src="assets/images/hardware-architecture.webp" width="2200" height="733" alt="System diagram linking the wearable sensing unit and power bank to a Raspberry Pi pocket computer and wired earphones" data-en-alt="System diagram linking the wearable sensing unit and power bank to a Raspberry Pi pocket computer and wired earphones" data-zh-alt="可穿戴感知单元与移动电源连接树莓派口袋计算单元和有线耳机的系统图"></div>
           <figcaption class="figure-caption"><span data-en="System-level hardware split used by the project." data-zh="项目所采用的系统级硬件分工。">System-level hardware split used by the project.</span><span>Source: project figures</span></figcaption>
         </figure>
@@ -125,6 +125,12 @@
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Offline / Smart Glasses" data-zh="离线 / 智能眼镜">Offline / Smart Glasses</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html" data-en="Overview" data-zh="概览">Overview</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="index.html#demo" data-en="Demo" data-zh="演示">Demo</a><a href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer">GitHub</a></nav></div><p class="footer-wordmark">HARDWARE</p><div class="footer-bottom mono"><span>ECE 1110 · 2026</span><span data-en="Prototype documentation, not a product claim" data-zh="原型文档，不构成产品性能声明">Prototype documentation, not a product claim</span></div></div></footer>
+  <div class="cursor-overlay" data-cursor-overlay aria-hidden="true">
+    <div class="cursor-pill" data-cursor-pill>
+      <span class="cursor-symbol" data-cursor-symbol>↗</span>
+      <span data-cursor-label>Explore</span>
+    </div>
+  </div>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

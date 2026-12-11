@@ -90,14 +90,52 @@
           <span data-en="Fully offline." data-zh="完全离线。">Fully offline.</span>
         </h1>
         <div class="ant-hero-actions">
-          <a class="ant-button ant-button-light" href="#demo"><span data-en="Watch prototype" data-zh="观看原型演示">Watch prototype</span></a>
-          <a class="ant-button ant-button-dark" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer"><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span><span class="ant-arrow" aria-hidden="true">↗</span></a>
+          <a class="ant-button ant-button-light" href="#demo" data-cursor-label-en="Watch prototype" data-cursor-label-zh="观看原型演示" data-cursor-symbol="▶"><span data-en="Watch prototype" data-zh="观看原型演示">Watch prototype</span></a>
+          <a class="ant-button ant-button-dark" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span><span class="ant-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="ant-hero-features">
+        <span><small>01 / Offline</small><b data-en="Fully offline" data-zh="完全离线">Fully offline</b></span>
+        <span><small>02 / Face</small><b data-en="Face recognition" data-zh="人脸识别">Face recognition</b></span>
+        <span><small>03 / Storage</small><b data-en="Local profiles" data-zh="本地人物资料">Local profiles</b></span>
+        <span><small>04 / Voice</small><b data-en="Voice + vision" data-zh="语音与视觉">Voice + vision</b></span>
+      </div>
+    </section>
+
+    <section class="ant-feature-band" aria-labelledby="capability-band-title">
+      <div class="ant-feature-band-inner">
+        <div class="ant-feature-band-intro">
+          <span class="ant-section-label mono" data-en="Core capabilities" data-zh="核心能力">Core capabilities</span>
+          <h2 id="capability-band-title" data-en="Useful without a round trip." data-zh="不依赖云端往返，也能完成有用的事。">Useful without a round trip.</h2>
+          <p data-en="The prototype keeps sensing, recognition, profiles, and answers on the local host." data-zh="该原型将感知、识别、人物资料与回答保留在本地主机。">The prototype keeps sensing, recognition, profiles, and answers on the local host.</p>
+        </div>
+        <div class="ant-feature-band-grid">
+          <article>
+            <span class="mono">01 / OFFLINE</span>
+            <h3 data-en="Fully offline" data-zh="完全离线">Fully offline</h3>
+            <p data-en="After setup, the runtime is designed to operate without Internet." data-zh="完成部署后，运行时设计为无需互联网即可工作。">After setup, the runtime is designed to operate without Internet.</p>
+          </article>
+          <article>
+            <span class="mono">02 / FACE</span>
+            <h3 data-en="Face recognition" data-zh="人脸识别">Face recognition</h3>
+            <p data-en="YuNet and ArcFace match enrolled people on the local device." data-zh="YuNet 与 ArcFace 在本地设备上匹配已登记人物。">YuNet and ArcFace match enrolled people on the local device.</p>
+          </article>
+          <article>
+            <span class="mono">03 / STORAGE</span>
+            <h3 data-en="Local storage" data-zh="本地存储">Local storage</h3>
+            <p data-en="SQLite keeps profiles and source fields on the local host. Cloud storage is not implemented." data-zh="SQLite 将人物资料与来源字段保存在本地主机。云端存储尚未实现。">SQLite keeps profiles and source fields on the local host. Cloud storage is not implemented.</p>
+          </article>
+          <article>
+            <span class="mono">04 / VOICE + VISION</span>
+            <h3 data-en="Ask by voice" data-zh="语音提问">Ask by voice</h3>
+            <p data-en="Wake-phrase gating, local vision, and local speech keep the interaction hands-free." data-zh="唤醒词门控、本地视觉与本地语音使交互保持免手操作。">Wake-phrase gating, local vision, and local speech keep the interaction hands-free.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="ant-video-section" id="demo">
-      <div class="ant-video-shell" data-film data-video-src="assets/media/demo.mp4">
+      <div class="ant-video-shell" data-film data-video-src="assets/media/demo.mp4" data-cursor-label-en="Watch demo" data-cursor-label-zh="观看演示" data-cursor-symbol="▶">
         <img class="ant-video-poster" src="assets/images/printed-frame.webp" width="1800" height="1350" alt="Printed smart glasses frame prototype used for the project demonstration" data-en-alt="Printed smart glasses frame prototype used for the project demonstration" data-zh-alt="用于项目演示的智能眼镜镜框打印原型">
         <div class="ant-video-wash"></div>
         <span class="ant-video-pending mono" data-film-status data-en="Prototype demo footage pending final capture" data-zh="原型演示视频待最终拍摄">Prototype demo footage pending final capture</span>
@@ -134,9 +172,9 @@
           <div class="ant-feature-list">
             <span>XIAO ESP32-S3 Sense</span><span>OV5640-AF</span><span>Raspberry Pi 5 target</span>
           </div>
-          <a class="ant-link" href="hardware.html"><span data-en="Explore hardware" data-zh="了解硬件架构">Explore hardware</span><span class="ant-arrow" aria-hidden="true">→</span></a>
+          <a class="ant-link" href="hardware.html" data-cursor-label-en="Explore hardware" data-cursor-label-zh="了解硬件架构" data-cursor-symbol="↗"><span data-en="Explore hardware" data-zh="了解硬件架构">Explore hardware</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
-        <a class="ant-feature-media ant-feature-media-hardware" href="hardware.html" aria-label="Open hardware architecture" data-en-label="Open hardware architecture" data-zh-label="查看硬件架构">
+        <a class="ant-feature-media ant-feature-media-hardware" href="hardware.html" aria-label="Open hardware architecture" data-en-label="Open hardware architecture" data-zh-label="查看硬件架构" data-cursor-label-en="Explore hardware" data-cursor-label-zh="了解硬件架构" data-cursor-symbol="↗">
           <img src="assets/images/hero-assembly.webp" width="1848" height="810" alt="Exploded assembly of the smart glasses frame and hardware" data-en-alt="Exploded assembly of the smart glasses frame and hardware" data-zh-alt="智能眼镜镜框与硬件装配爆炸图">
           <span class="ant-media-caption mono" data-en="Wearable sensing unit / exploded view" data-zh="可穿戴感知单元 / 爆炸图">Wearable sensing unit / exploded view</span>
         </a>
@@ -150,9 +188,9 @@
           <h2 data-en="Route the question before invoking the model." data-zh="先路由问题，再调用模型。">Route the question before invoking the model.</h2>
           <p data-en="Face recognition, object detection, grounded profile lookup, speech, and a local VLM share one pipeline. A rule-based router keeps simple tasks away from general-purpose inference." data-zh="人脸识别、物体检测、有据可依的人物资料查询、语音与本地 VLM 共用同一管线。基于规则的路由器使简单任务无需进入通用模型推理。">Face recognition, object detection, grounded profile lookup, speech, and a local VLM share one pipeline. A rule-based router keeps simple tasks away from general-purpose inference.</p>
           <div class="ant-feature-list"><span>YOLO11n</span><span>ArcFace · 512D</span><span>Qwen3.5-0.8B</span></div>
-          <a class="ant-link" href="software.html"><span data-en="Explore software" data-zh="了解软件架构">Explore software</span><span class="ant-arrow" aria-hidden="true">→</span></a>
+          <a class="ant-link" href="software.html" data-cursor-label-en="Explore software" data-cursor-label-zh="了解软件架构" data-cursor-symbol="↗"><span data-en="Explore software" data-zh="了解软件架构">Explore software</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
-        <a class="ant-feature-media ant-feature-media-software" href="software.html" aria-label="Open software architecture" data-en-label="Open software architecture" data-zh-label="查看软件架构">
+        <a class="ant-feature-media ant-feature-media-software" href="software.html" aria-label="Open software architecture" data-en-label="Open software architecture" data-zh-label="查看软件架构" data-cursor-label-en="Explore software" data-cursor-label-zh="了解软件架构" data-cursor-symbol="↗">
           <img src="assets/images/software-pipeline.webp" width="2200" height="733" loading="lazy" alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-en-alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-zh-alt="软件架构从意图路由分向人脸识别、物体检测与 VLM">
           <span class="ant-media-caption mono" data-en="Adaptive local pipeline" data-zh="自适应本地管线">Adaptive local pipeline</span>
         </a>
@@ -166,7 +204,7 @@
           <h2 data-en="No round trip. No hidden upload." data-zh="无需云端往返，亦无隐式上传。">No round trip. No hidden upload.</h2>
           <p data-en="The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface." data-zh="该运行时设计为完成部署后即可在无互联网环境下工作。画面由本地服务处理，人物资料类回答以 SQLite 数据为依据，VLM 访问仅限回环接口。">The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface.</p>
           <div class="ant-feature-list"><span>No cloud dependency</span><span>Localhost-only VLM</span><span>Explicit failures</span></div>
-          <a class="ant-link" href="software.html#trust"><span data-en="Read trust boundaries" data-zh="了解信任边界">Read trust boundaries</span><span class="ant-arrow" aria-hidden="true">→</span></a>
+          <a class="ant-link" href="software.html#trust" data-cursor-label-en="Read trust boundaries" data-cursor-label-zh="了解信任边界" data-cursor-symbol="↗"><span data-en="Read trust boundaries" data-zh="了解信任边界">Read trust boundaries</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="ant-feature-media ant-feature-media-build">
           <img src="assets/images/printed-frame.webp" width="1800" height="1350" loading="lazy" alt="Printed smart glasses frame prototype on a table" data-en-alt="Printed smart glasses frame prototype on a table" data-zh-alt="桌面上的智能眼镜镜框打印原型">
@@ -179,13 +217,13 @@
       <div class="ant-system-box">
         <div class="ant-system-head mono"><span data-en="System map" data-zh="系统导览">System map</span><span data-en="02 architecture layers" data-zh="02 个架构层级">02 architecture layers</span></div>
         <div class="ant-path-grid">
-          <a class="ant-path" href="hardware.html">
+          <a class="ant-path" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗">
             <span class="mono">01 / HARDWARE</span>
             <h2 data-en="Inside the wearable" data-zh="可穿戴端内部">Inside the wearable</h2>
             <p data-en="Frame, camera, controller, power path, pocket compute, and verified-versus-target status." data-zh="镜框、摄像头、控制器、供电链路、口袋式计算端，以及已验证状态与目标规格。">Frame, camera, controller, power path, pocket compute, and verified-versus-target status.</p>
             <span class="ant-path-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="ant-path" href="software.html">
+          <a class="ant-path" href="software.html" data-cursor-label-en="Open software" data-cursor-label-zh="打开软件页" data-cursor-symbol="↗">
             <span class="mono">02 / SOFTWARE</span>
             <h2 data-en="Inside the runtime" data-zh="运行时内部">Inside the runtime</h2>
             <p data-en="Transport, intent routing, vision, speech, local memory, VLM reasoning, and evaluation boundaries." data-zh="传输、意图路由、视觉、语音、本地资料、VLM 推理与评估边界。">Transport, intent routing, vision, speech, local memory, VLM reasoning, and evaluation boundaries.</p>
@@ -238,7 +276,7 @@
         <span class="mono" data-en="OPEN PROTOTYPE" data-zh="开放原型">OPEN PROTOTYPE</span>
         <h2 data-en="Inspect the firmware, runtime, and every open claim." data-zh="查阅固件、运行时，以及每项尚未闭合的结论。">Inspect the firmware, runtime, and every open claim.</h2>
       </div>
-      <a class="ant-button ant-button-light" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer"><span data-en="Open GitHub" data-zh="前往 GitHub">Open GitHub</span><span aria-hidden="true">↗</span></a>
+      <a class="ant-button ant-button-light" href="https://github.com/bracketxzhy/offline-smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><span data-en="Open GitHub" data-zh="前往 GitHub">Open GitHub</span><span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
@@ -254,6 +292,12 @@
       <div class="ant-footer-bottom"><span>ECE 1110 · 2026</span><span data-en="Prototype documentation, not a product claim" data-zh="原型文档，不构成产品性能声明">Prototype documentation, not a product claim</span></div>
     </div>
   </footer>
+  <div class="cursor-overlay" data-cursor-overlay aria-hidden="true">
+    <div class="cursor-pill" data-cursor-pill>
+      <span class="cursor-symbol" data-cursor-symbol>↗</span>
+      <span data-cursor-label>Explore</span>
+    </div>
+  </div>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
