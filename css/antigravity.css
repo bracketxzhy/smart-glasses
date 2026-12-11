@@ -504,6 +504,11 @@ body {
   overflow: hidden;
 }
 
+.ant-feature-media img[src*="report-"],
+.figure-frame img[src*="report-"] {
+  filter: none;
+}
+
 @media (hover: none), (pointer: coarse) {
   .custom-cursor-wrapper {
     display: none !important;
