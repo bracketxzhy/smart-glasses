@@ -21,7 +21,7 @@ body {
   inset: 0 0 auto;
   z-index: 100;
   background: rgba(255, 255, 255, 0.9);
-  border-bottom: 1px solid rgba(18, 19, 23, 0.08);
+  border-bottom: 0;
   backdrop-filter: blur(18px);
 }
 
@@ -29,8 +29,8 @@ body {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) auto minmax(390px, 1fr);
   align-items: center;
-  width: calc(100% - 160px);
-  min-height: 64px;
+  width: calc(100% - 240px);
+  min-height: 58px;
   margin: 0 auto;
   gap: 24px;
 }
@@ -175,9 +175,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  border-top: 1px solid #f0f1f3;
-  border-bottom: 1px solid var(--ant-line);
+  min-height: 32px;
+  border-top: 0;
+  border-bottom: 0;
   color: var(--ant-ink);
   background: rgba(255, 255, 255, 0.95);
   font-size: 13px;
@@ -192,7 +192,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 48px;
+  padding: 0 36px;
 }
 
 .ant-new {
@@ -215,7 +215,7 @@ body {
 
 .ant-announcement-close {
   position: absolute;
-  top: 6px;
+  top: 2px;
   right: 18px;
   display: grid;
   place-items: center;
@@ -242,7 +242,7 @@ body {
   min-height: 1000px;
   height: 100vh;
   max-height: 1120px;
-  padding-top: 104px;
+  padding-top: 72px;
   overflow: hidden;
   background: #fff;
 }
@@ -291,6 +291,7 @@ body {
 .ant-hero-title {
   width: 100%;
   margin: 54px 0 48px;
+  white-space: nowrap;
   color: var(--ant-ink);
   font-size: 80px;
   font-weight: 450;
@@ -344,6 +345,10 @@ body {
   scroll-margin-top: 104px;
 }
 
+.ant-video-pin {
+  width: 100%;
+}
+
 .ant-video-shell {
   position: relative;
   width: min(720px, calc(100% - 48px));
@@ -353,6 +358,9 @@ body {
   overflow: hidden;
   background: #000;
   box-shadow: 0 2px 8px rgba(18, 19, 23, 0.12);
+  transform: scale(var(--video-scale, 0.86));
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .ant-video-poster {
@@ -520,13 +528,25 @@ body {
   overflow: hidden;
 }
 
+.ant-icon-ribbon-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
 .ant-icon-ribbon {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   width: max-content;
-  margin-left: -40px;
-  animation: ant-ribbon 34s linear infinite;
+  margin-left: 0;
+  animation: ant-ribbon 52s linear infinite;
+}
+
+.ant-icon-ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
 }
 
 .ant-icon-ribbon span {
@@ -547,7 +567,7 @@ body {
 
 @keyframes ant-ribbon {
   from { transform: translateX(0); }
-  to { transform: translateX(-420px); }
+  to { transform: translateX(var(--ribbon-distance, -50%)); }
 }
 
 .ant-manifesto-copy {
@@ -561,19 +581,19 @@ body {
   margin: 0;
   color: var(--ant-ink);
   font-size: 50px;
-  font-weight: 450;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: 0;
 }
 
 .ant-cursor {
   display: inline-block;
-  width: 1px;
-  height: 48px;
+  width: 3px;
+  height: 1em;
   margin-left: 6px;
-  background: #8eb9ff;
-  vertical-align: -6px;
-  animation: ant-blink 1s steps(1) infinite;
+  background: var(--ant-ink);
+  vertical-align: -0.08em;
+  animation: ant-blink 0.72s steps(1) infinite;
 }
 
 @keyframes ant-blink {
@@ -582,6 +602,27 @@ body {
 
 .ant-feature {
   padding: 105px 0;
+}
+
+.ant-typewriter {
+  min-height: 2.24em;
+  text-wrap: balance;
+}
+
+.ant-typewriter .ant-typewriter-text {
+  white-space: pre-wrap;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 .ant-feature-grid {

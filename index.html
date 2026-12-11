@@ -54,16 +54,6 @@
       </div>
     </div>
 
-    <div class="ant-announcement" data-announcement>
-      <div class="ant-announcement-center">
-        <span class="ant-new" data-en="NEW" data-zh="新">NEW</span>
-        <span data-en="Hardware and software architecture are now documented" data-zh="硬件与软件架构页面现已上线">Hardware and software architecture are now documented</span>
-        <a href="#system" data-en="Read overview →" data-zh="查看概览 →">Read overview →</a>
-      </div>
-      <button class="ant-announcement-close" type="button" data-announcement-close aria-label="Dismiss announcement" data-en-label="Dismiss announcement" data-zh-label="关闭公告">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      </button>
-    </div>
   </header>
 
   <div class="mobile-menu" data-mobile-menu>
@@ -90,10 +80,7 @@
           <svg viewBox="0 0 32 22" fill="none" aria-hidden="true"><path d="M3 13.2 8.2 5l5.1 8.2L16 8.7l2.7 4.5L23.8 5l5.2 8.2-5.2 8.4-5.1-8.2-2.7 4.5-2.7-4.5-5.1 8.2L3 13.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <span data-en="Offline Smart Glasses" data-zh="离线智能眼镜">Offline Smart Glasses</span>
         </a>
-        <h1 class="ant-hero-title">
-          <span data-en="Smart glasses." data-zh="智能眼镜。">Smart glasses.</span><br>
-          <span data-en="Fully offline." data-zh="完全离线。">Fully offline.</span>
-        </h1>
+        <h1 class="ant-hero-title" data-en="Smart Glasses, Beyond Vision" data-zh="智能眼镜，超越视觉">Smart Glasses, Beyond Vision</h1>
         <div class="ant-hero-actions">
           <a class="ant-button ant-button-light" href="#demo" data-cursor-label-en="Watch prototype" data-cursor-label-zh="观看原型演示" data-cursor-symbol="▶"><span data-en="Watch prototype" data-zh="观看原型演示">Watch prototype</span></a>
           <a class="ant-button ant-button-dark" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span><span class="ant-arrow" aria-hidden="true">↗</span></a>
@@ -102,18 +89,20 @@
     </section>
 
     <section class="ant-video-section" id="demo">
-      <div class="ant-video-shell" data-film data-video-src="assets/media/demo.mp4" data-cursor-label-en="Watch demo" data-cursor-label-zh="观看演示" data-cursor-symbol="▶">
-        <img class="ant-video-poster" src="assets/images/printed-frame.webp" width="1800" height="1350" alt="Printed smart glasses frame prototype used for the project demonstration" data-en-alt="Printed smart glasses frame prototype used for the project demonstration" data-zh-alt="用于项目演示的智能眼镜镜框打印原型">
-        <div class="ant-video-wash"></div>
-        <span class="ant-video-pending mono" data-film-status data-en="Prototype demo footage pending final capture" data-zh="原型演示视频待最终拍摄">Prototype demo footage pending final capture</span>
-        <button class="ant-video-play" type="button" data-play aria-label="Play prototype demo" data-en-label="Play prototype demo" data-zh-label="播放原型演示">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
-        </button>
-        <div class="custom-cursor-wrapper" data-custom-cursor-wrapper data-cursor-floating>
-          <div class="custom-cursor" data-cursor>
-            <div class="cursor-content">
-              <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M340-238.39V-726.07L723.07-482.23L340-238.39Z"/></svg>
-              <span data-en="Watch demo" data-zh="观看演示">Watch demo</span>
+      <div class="ant-video-pin">
+        <div class="ant-video-shell" data-film data-video-src="assets/media/demo.mp4" data-cursor-label-en="Watch demo" data-cursor-label-zh="观看演示" data-cursor-symbol="▶">
+          <img class="ant-video-poster" src="assets/images/printed-frame.webp" width="1800" height="1350" alt="Printed smart glasses frame prototype used for the project demonstration" data-en-alt="Printed smart glasses frame prototype used for the project demonstration" data-zh-alt="用于项目演示的智能眼镜镜框打印原型">
+          <div class="ant-video-wash"></div>
+          <span class="ant-video-pending mono" data-film-status data-en="Prototype demo footage pending final capture" data-zh="原型演示视频待最终拍摄">Prototype demo footage pending final capture</span>
+          <button class="ant-video-play" type="button" data-play aria-label="Play prototype demo" data-en-label="Play prototype demo" data-zh-label="播放原型演示">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
+          </button>
+          <div class="custom-cursor-wrapper" data-custom-cursor-wrapper data-cursor-floating>
+            <div class="custom-cursor" data-cursor>
+              <div class="cursor-content">
+                <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M340-238.39V-726.07L723.07-482.23L340-238.39Z"/></svg>
+                <span data-en="Watch demo" data-zh="观看演示">Watch demo</span>
+              </div>
             </div>
           </div>
         </div>
@@ -121,7 +110,7 @@
     </section>
 
     <section class="ant-manifesto">
-      <div class="ant-icon-ribbon" aria-hidden="true">
+      <div class="ant-icon-ribbon-wrap" aria-hidden="true"><div class="ant-icon-ribbon">
         <span><svg viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 10h.01M15 10h.01M9.5 15a5 5 0 0 0 5 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
         <span><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M4 7.5l8 4.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
         <span><svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
@@ -132,9 +121,18 @@
         <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
         <span><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="16" cy="16" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="m10 10 4 4" stroke="currentColor" stroke-width="1.3"/></svg></span>
         <span><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
-      </div>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4zM8 11h8M8 14h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5zM8 9h8M8 12h5M8 15h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="12" r="2.3" stroke="currentColor" stroke-width="1.3"/><circle cx="17" cy="7" r="2.3" stroke="currentColor" stroke-width="1.3"/><circle cx="17" cy="17" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="m9 11 6-3M9 13l6 3" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M8 7l-4 5 4 5M16 7l4 5-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14v12H5zM8 10h8M8 14h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h6v6H4zM14 10h6v6h-6zM10 11h4" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M4 17 9 7l4 7 3-5 4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div></div>
       <div class="ant-manifesto-copy">
-        <h2 data-en="Offline smart glasses are a local agent for the physical world." data-zh="离线智能眼镜，是面向物理世界的本地智能体。">Offline smart glasses are a local agent for the physical world.</h2><i class="ant-cursor" aria-hidden="true"></i>
+        <h2 class="ant-typewriter" data-typewriter data-type-delay="700" data-en="Offline smart glasses are a local agent for the physical world." data-zh="离线智能眼镜，是面向物理世界的本地智能体。"><span class="ant-typewriter-text" aria-hidden="true"></span><span class="visually-hidden" data-typewriter-source>Offline smart glasses are a local agent for the physical world.</span><i class="ant-cursor" aria-hidden="true"></i></h2>
       </div>
     </section>
 
