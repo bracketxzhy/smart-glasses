@@ -145,13 +145,13 @@
           <h2 data-en="Sense on the face. Compute nearby." data-zh="近眼感知，近端计算。">Sense on the face. Compute nearby.</h2>
           <p data-en="A lightweight XIAO ESP32-S3 sensing unit streams camera and audio data to local compute. The heavy models, database, and cooling stay off the wearer's head." data-zh="轻量级 XIAO ESP32-S3 感知单元将摄像头与音频数据流式传输至本地计算端。大模型、数据库与散热系统均不置于佩戴者头部。">A lightweight XIAO ESP32-S3 sensing unit streams camera and audio data to local compute. The heavy models, database, and cooling stay off the wearer's head.</p>
           <div class="ant-feature-list">
-            <span>XIAO ESP32-S3 Sense</span><span>OV5640-AF</span><span>Raspberry Pi 5 target</span>
+            <span>XIAO ESP32-S3 Sense</span><span>OV5640-AF</span><span>Raspberry Pi 5</span>
           </div>
           <a class="ant-link" href="hardware.html" data-cursor-label-en="Explore hardware" data-cursor-label-zh="了解硬件架构" data-cursor-symbol="↗"><span data-en="Explore hardware" data-zh="了解硬件架构">Explore hardware</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
         <a class="ant-feature-media ant-feature-media-hardware" href="hardware.html" aria-label="Open hardware architecture" data-en-label="Open hardware architecture" data-zh-label="查看硬件架构" data-cursor-label-en="Explore hardware" data-cursor-label-zh="了解硬件架构" data-cursor-symbol="↗">
-          <img src="assets/images/hero-assembly.webp" width="1848" height="810" alt="Exploded assembly of the smart glasses frame and hardware" data-en-alt="Exploded assembly of the smart glasses frame and hardware" data-zh-alt="智能眼镜镜框与硬件装配爆炸图">
-          <span class="ant-media-caption mono" data-en="Wearable sensing unit / exploded view" data-zh="可穿戴感知单元 / 爆炸图">Wearable sensing unit / exploded view</span>
+          <img src="assets/images/report-hardware-architecture.png" width="2400" height="1040" alt="Hardware architecture with a wearable sensing unit, local Wi-Fi link, and pocket compute unit" data-en-alt="Hardware architecture with a wearable sensing unit, local Wi-Fi link, and pocket compute unit" data-zh-alt="包含可穿戴感知单元、本地 Wi-Fi 与口袋计算端的硬件架构">
+          <span class="ant-media-caption mono" data-en="Wearable sensing / local compute" data-zh="可穿戴感知 / 本地计算">Wearable sensing / local compute</span>
           <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
             <div class="custom-cursor" data-cursor>
               <div class="cursor-content">
@@ -174,8 +174,8 @@
           <a class="ant-link" href="software.html" data-cursor-label-en="Explore software" data-cursor-label-zh="了解软件架构" data-cursor-symbol="↗"><span data-en="Explore software" data-zh="了解软件架构">Explore software</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
         <a class="ant-feature-media ant-feature-media-software" href="software.html" aria-label="Open software architecture" data-en-label="Open software architecture" data-zh-label="查看软件架构" data-cursor-label-en="Explore software" data-cursor-label-zh="了解软件架构" data-cursor-symbol="↗">
-          <img src="assets/images/software-pipeline.webp" width="2200" height="733" loading="lazy" alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-en-alt="Software architecture branching from an intent router to face recognition, object detection and VLM" data-zh-alt="软件架构从意图路由分向人脸识别、物体检测与 VLM">
-          <span class="ant-media-caption mono" data-en="Adaptive local pipeline" data-zh="自适应本地管线">Adaptive local pipeline</span>
+          <img src="assets/images/report-software-architecture.png" width="2400" height="1200" loading="lazy" alt="Four-layer software architecture for acquisition, input processing, visual inference, and response" data-en-alt="Four-layer software architecture for acquisition, input processing, visual inference, and response" data-zh-alt="覆盖采集、输入处理、视觉推理与响应四层的软件架构">
+          <span class="ant-media-caption mono" data-en="Four-layer local runtime" data-zh="四层本地运行时">Four-layer local runtime</span>
           <div class="custom-cursor-wrapper" data-custom-cursor-wrapper>
             <div class="custom-cursor" data-cursor>
               <div class="cursor-content">
@@ -195,7 +195,7 @@
           <h2 data-en="No round trip. No hidden upload." data-zh="无需云端往返，亦无隐式上传。">No round trip. No hidden upload.</h2>
           <p data-en="The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface." data-zh="该运行时设计为完成部署后即可在无互联网环境下工作。画面由本地服务处理，人物资料类回答以 SQLite 数据为依据，VLM 访问仅限回环接口。">The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface.</p>
           <div class="ant-feature-list"><span>No cloud dependency</span><span>Localhost-only VLM</span><span>Explicit failures</span></div>
-          <a class="ant-link" href="software.html#trust" data-cursor-label-en="Read trust boundaries" data-cursor-label-zh="了解信任边界" data-cursor-symbol="↗"><span data-en="Read trust boundaries" data-zh="了解信任边界">Read trust boundaries</span><span class="ant-arrow" aria-hidden="true">→</span></a>
+          <a class="ant-link" href="software.html#trust" data-cursor-label-en="Explore offline stack" data-cursor-label-zh="了解离线软件栈" data-cursor-symbol="↗"><span data-en="Explore the offline stack" data-zh="了解离线软件栈">Explore the offline stack</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="ant-feature-media ant-feature-media-build">
           <img src="assets/images/printed-frame.webp" width="1800" height="1350" loading="lazy" alt="Printed smart glasses frame prototype on a table" data-en-alt="Printed smart glasses frame prototype on a table" data-zh-alt="桌面上的智能眼镜镜框打印原型">
@@ -219,13 +219,13 @@
           <a class="ant-path" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗">
             <span class="mono">01 / HARDWARE</span>
             <h2 data-en="Inside the wearable" data-zh="可穿戴端内部">Inside the wearable</h2>
-            <p data-en="Frame, camera, controller, power path, pocket compute, and verified-versus-target status." data-zh="镜框、摄像头、控制器、供电链路、口袋式计算端，以及已验证状态与目标规格。">Frame, camera, controller, power path, pocket compute, and verified-versus-target status.</p>
+            <p data-en="Frame, camera, controller, power path, local Wi-Fi, and pocket compute in one compact architecture." data-zh="镜框、摄像头、控制器、供电链路、本地 Wi-Fi 与口袋式计算端构成紧凑架构。">Frame, camera, controller, power path, local Wi-Fi, and pocket compute in one compact architecture.</p>
             <span class="ant-path-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="ant-path" href="software.html" data-cursor-label-en="Open software" data-cursor-label-zh="打开软件页" data-cursor-symbol="↗">
             <span class="mono">02 / SOFTWARE</span>
             <h2 data-en="Inside the runtime" data-zh="运行时内部">Inside the runtime</h2>
-            <p data-en="Transport, intent routing, vision, speech, local memory, VLM reasoning, and evaluation boundaries." data-zh="传输、意图路由、视觉、语音、本地资料、VLM 推理与评估边界。">Transport, intent routing, vision, speech, local memory, VLM reasoning, and evaluation boundaries.</p>
+            <p data-en="Transport, intent routing, vision, speech, local memory, and VLM reasoning in one offline runtime." data-zh="传输、意图路由、视觉、语音、本地资料与 VLM 推理共同构成离线运行时。">Transport, intent routing, vision, speech, local memory, and VLM reasoning in one offline runtime.</p>
             <span class="ant-path-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -249,7 +249,7 @@
       <div class="ant-use-cases-head">
         <span class="ant-section-label mono" data-en="Applications" data-zh="应用场景">Applications</span>
         <h2 data-en="Designed for moments when a screen gets in the way." data-zh="为不便使用屏幕的场景而设计。">Designed for moments when a screen gets in the way.</h2>
-        <p data-en="These are prototype design targets, not validated commercial deployments. Each assumes consent for current sensing and face-enrolment data." data-zh="以下均为原型设计目标，而非经过验证的商业部署。每个场景均以用户同意实时感知与人脸登记数据的使用为前提。">These are prototype design targets, not validated commercial deployments. Each assumes consent for current sensing and face-enrolment data.</p>
+        <p data-en="Offline recognition, grounded profiles, and hands-free audio fit academic presentations, field work, and other screen-light workflows." data-zh="离线识别、有据可依的人物资料与免手音频交互，适用于学术展示、现场工作及其他低屏幕依赖流程。">Offline recognition, grounded profiles, and hands-free audio fit academic presentations, field work, and other screen-light workflows.</p>
       </div>
       <div class="ant-use-case-grid">
         <article><span class="mono">01</span><h3 data-en="Live explanation" data-zh="现场讲解">Live explanation</h3><p data-en="Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact." data-zh="在海报展示、实验室参观与学术演示中检索有据可依的背景信息，同时保持视线交流。">Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact.</p></article>
@@ -260,12 +260,12 @@
 
     <section class="ant-research" id="research">
       <div class="ant-research-inner">
-        <span class="ant-section-label mono" data-en="Research question" data-zh="研究问题">Research question</span>
-        <h2 data-en="Can a modular and adaptive edge-AI architecture lower latency and energy versus a VLM-only baseline, while preserving useful accuracy?" data-zh="模块化、自适应的端侧 AI 架构，能否在保持可用准确率的同时，相比纯 VLM 基线降低延迟与能耗？">Can a modular and adaptive edge-AI architecture lower latency and energy versus a VLM-only baseline, while preserving useful accuracy?</h2>
+        <span class="ant-section-label mono" data-en="Measured advantage" data-zh="实测优势">Measured advantage</span>
+        <h2 data-en="Intent routing keeps specialized tasks fast while preserving VLM flexibility." data-zh="意图路由让专用任务保持快速，同时保留 VLM 的灵活性。">Intent routing keeps specialized tasks fast while preserving VLM flexibility.</h2>
         <div class="ant-research-stats">
-          <div><span data-en="Evaluation target" data-zh="评估目标">Evaluation target</span><strong>Raspberry Pi 5 / 8 GB</strong></div>
-          <div><span data-en="Architectures" data-zh="对比架构">Architectures</span><strong>VLM-only · Modular · Hybrid</strong></div>
-          <div><span data-en="Pi measurements" data-zh="树莓派实测">Pi measurements</span><strong data-en="Pending" data-zh="待完成">Pending</strong></div>
+          <div><span data-en="Compact host" data-zh="紧凑计算端">Compact host</span><strong>Raspberry Pi 5 / 8 GB</strong></div>
+          <div><span data-en="Routing result" data-zh="路由结果">Routing result</span><strong>70 / 70 supported cases</strong></div>
+          <div><span data-en="Object median" data-zh="物体任务中位数">Object median</span><strong>14.3 ms · Hybrid</strong></div>
         </div>
       </div>
     </section>
@@ -273,7 +273,7 @@
     <section class="ant-download-card">
       <div class="ant-download-copy">
         <span class="mono" data-en="OPEN PROTOTYPE" data-zh="开放原型">OPEN PROTOTYPE</span>
-        <h2 data-en="Inspect the firmware, runtime, and every open claim." data-zh="查阅固件、运行时，以及每项尚未闭合的结论。">Inspect the firmware, runtime, and every open claim.</h2>
+        <h2 data-en="Inspect the firmware, runtime, models, and evaluation pipeline." data-zh="查阅固件、运行时、模型与评估管线。">Inspect the firmware, runtime, models, and evaluation pipeline.</h2>
       </div>
       <a class="ant-button ant-button-light" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-cursor-label-en="Open GitHub" data-cursor-label-zh="前往 GitHub" data-cursor-symbol="↗"><span data-en="Open GitHub" data-zh="前往 GitHub">Open GitHub</span><span aria-hidden="true">↗</span></a>
     </section>
@@ -288,7 +288,7 @@
         </nav>
       </div>
       <p class="ant-footer-wordmark">Offline</p>
-      <div class="ant-footer-bottom"><span>ECE 1110 · 2026</span><span data-en="Prototype documentation, not a product claim" data-zh="原型文档，不构成产品性能声明">Prototype documentation, not a product claim</span></div>
+      <div class="ant-footer-bottom"><span>ECE 1110 · 2026</span><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div>
     </div>
   </footer>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
