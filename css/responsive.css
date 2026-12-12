@@ -69,7 +69,7 @@
   }
   .ant-video-shell {
     width: calc(100% - 32px);
-    border-radius: 20px;
+    --video-radius-start: 20px;
   }
   .ant-video-section {
     padding-top: 92px;

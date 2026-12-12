@@ -291,12 +291,16 @@ body {
 .ant-hero-title {
   width: 100%;
   margin: 54px 0 48px;
-  white-space: nowrap;
+  white-space: normal;
   color: var(--ant-ink);
   font-size: 80px;
   font-weight: 450;
   line-height: 1.1;
   letter-spacing: 0;
+}
+
+.ant-hero-title-line {
+  display: block;
 }
 
 .ant-hero-actions {
@@ -341,24 +345,33 @@ body {
 }
 
 .ant-video-section {
+  position: relative;
+  height: 250svh;
   padding: 198px 0 0;
   scroll-margin-top: 104px;
 }
 
 .ant-video-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
   width: 100%;
+  height: 100svh;
+  overflow: hidden;
 }
 
 .ant-video-shell {
+  --video-radius-start: 28px;
   position: relative;
-  width: min(720px, calc(100% - 48px));
+  width: min(960px, calc(100% - 64px));
   aspect-ratio: 16 / 9;
   margin: 0 auto;
-  border-radius: 28px;
+  border-radius: var(--video-radius, var(--video-radius-start));
   overflow: hidden;
   background: #000;
   box-shadow: 0 2px 8px rgba(18, 19, 23, 0.12);
-  transform: scale(var(--video-scale, 0.86));
+  transform: scale(var(--video-scale, 1));
   transform-origin: 50% 50%;
   will-change: transform;
 }
