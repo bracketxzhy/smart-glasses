@@ -64,15 +64,8 @@
   .ant-brand {
     font-size: 14px;
   }
-  .ant-video-section {
-    padding-top: 100px;
-  }
   .ant-video-shell {
-    width: calc(100% - 32px);
     --video-radius-start: 20px;
-  }
-  .ant-video-section {
-    padding-top: 92px;
   }
   .ant-manifesto {
     padding: 160px 0 120px;

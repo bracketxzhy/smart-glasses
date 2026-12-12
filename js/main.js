@@ -161,41 +161,6 @@
       });
   }
 
-  var videoSection = document.querySelector(".ant-video-section");
-  var videoPin = videoSection ? videoSection.querySelector(".ant-video-pin") : null;
-  var videoShell = videoSection ? videoSection.querySelector(".ant-video-shell") : null;
-  var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function updateVideoScale() {
-    if (!videoSection || !videoPin || !videoShell) return;
-    var videoRadius = parseFloat(getComputedStyle(videoShell).getPropertyValue("--video-radius-start")) || 28;
-    if (motionPreference.matches) {
-      videoShell.style.setProperty("--video-scale", "1");
-      videoShell.style.setProperty("--video-radius", videoRadius + "px");
-      return;
-    }
-    var viewportWidth = window.innerWidth;
-    var viewportHeight = window.innerHeight;
-    var sectionRect = videoSection.getBoundingClientRect();
-    var sectionTop = sectionRect.top + window.scrollY;
-    var sectionPadding = parseFloat(getComputedStyle(videoSection).paddingTop) || 0;
-    var scrollStart = sectionTop + sectionPadding;
-    var scrollDistance = Math.max(1, sectionRect.height - videoPin.offsetHeight - sectionPadding);
-    var progress = Math.min(1, Math.max(0, (window.scrollY - scrollStart) / scrollDistance));
-    var fullScale = Math.max(
-      viewportWidth / videoShell.offsetWidth,
-      viewportHeight / videoShell.offsetHeight
-    );
-    var scale = 1 + (fullScale - 1) * progress;
-    videoShell.style.setProperty("--video-scale", scale.toFixed(4));
-    videoShell.style.setProperty("--video-radius", (videoRadius * (1 - progress)).toFixed(2) + "px");
-  }
-  if (videoSection && videoPin && videoShell) {
-    updateVideoScale();
-    window.addEventListener("scroll", updateVideoScale, { passive: true });
-    window.addEventListener("resize", updateVideoScale, { passive: true });
-    motionPreference.addEventListener("change", updateVideoScale);
-  }
-
   var ribbon = document.querySelector(".ant-icon-ribbon");
   if (ribbon && !ribbon.dataset.repeated) {
     ribbon.dataset.repeated = "true";

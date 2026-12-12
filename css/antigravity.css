@@ -345,35 +345,33 @@ body {
 }
 
 .ant-video-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
   position: relative;
-  height: 250svh;
-  padding: 198px 0 0;
-  scroll-margin-top: 104px;
+  overflow-x: clip;
+  transform: scale(1);
 }
 
 .ant-video-pin {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 100svh;
-  overflow: hidden;
 }
 
 .ant-video-shell {
   --video-radius-start: 28px;
   position: relative;
-  width: min(960px, calc(100% - 64px));
+  width: calc(100% - 12px);
   aspect-ratio: 16 / 9;
   margin: 0 auto;
   border-radius: var(--video-radius, var(--video-radius-start));
   overflow: hidden;
   background: #000;
   box-shadow: 0 2px 8px rgba(18, 19, 23, 0.12);
-  transform: scale(var(--video-scale, 1));
-  transform-origin: 50% 50%;
-  will-change: transform;
 }
 
 .ant-video-poster {
