@@ -7,9 +7,6 @@
   .ant-nav-links {
     gap: 18px;
   }
-  .ant-nav-demo {
-    display: none;
-  }
 }
 
 @media (max-width: 1100px) {
@@ -33,7 +30,6 @@
   }
   .ant-nav-links,
   .ant-language,
-  .ant-nav-demo,
   .ant-nav-github {
     display: none;
   }
