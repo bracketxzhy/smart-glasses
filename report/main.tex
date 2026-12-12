@@ -1,0 +1,76 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace,parskip}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx,float,booktabs,array,tabularx,amsmath,amssymb}
+\usepackage{caption,enumitem,xcolor}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.15}
+\AtBeginEnvironment{table}{\setstretch{1.1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\usepackage{labcover,labheadings}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begingroup
+\fontfamily{cmr}\selectfont
+\renewcommand{\bfdefault}{bx}
+\onehalfspacing
+\labtitle{Final Project Report: \\ Design and Evaluation of an Offline Edge-AI Smart Glasses Architecture on Raspberry Pi}
+\coursename{ECE 1110: Computer Organization and Architecture}
+\semestername{2026 Fall}
+\submissiondate{December 2026}
+
+\students{
+  \studententry{Stefan Zhang}{2024141520349}
+  \studententry{King Wang}{2024141520350}
+  \studententry{Felix Zeng}{2024141520351}
+  \studententry{Knight Liu}{2024141520361}
+}
+
+
+
+\makecoverpage
+\endgroup
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+\begin{abstract}
+This report presents an offline smart-glasses prototype that separates wearable sensing from local inference. A XIAO ESP32-S3 Sense acquires JPEG images and PCM audio. A local host receives both streams and routes requests to dedicated vision models, SQLite, or a vision-language model. In a 25.16-s independent-power Wi-Fi trial, a Windows PC received 75 frames and 403,200 audio samples with zero rejected packets. In a separate Windows benchmark, the hybrid architecture passed all 70 fixed trials and achieved a 14.3-ms median for the warm object path. The final prototype uses a printed frame and a Raspberry Pi 5 pocket-compute design. The archived measurements establish development-host performance. Sustained Pi operation, power, and wearer-level response time remain to be quantified.
+\end{abstract}
+\section{Introduction}
+\input{sections/01-introduction}
+\clearpage
+\section{System Architecture}
+\label{sec:architecture}
+\input{sections/02-system-architecture}
+\section{Hardware Implementation}
+\input{sections/03-hardware-implementation}
+\section{Software Implementation}
+\label{sec:software}
+\input{sections/04-software-implementation}
+\section{Experimental Evaluation}
+\label{sec:results}
+\input{sections/05-experimental-evaluation}
+\section{Simulation Design}
+\label{sec:simulation}
+\input{sections/06-simulation-design}
+\section{Challenges and Limitations}
+\label{sec:challenges}
+\input{sections/07-challenges-limitations}
+\clearpage
+\section{Final Outcomes and Conclusion}
+\input{sections/08-conclusion}
+\clearpage
+\input{references}
+\end{document}

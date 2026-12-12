@@ -1,0 +1,12 @@
+\subsection{Background and Motivation}
+Wearable visual assistance requires first-person image capture, voice input, and a response the user can hear while moving. Running these functions through an internet service introduces a network dependency and sends sensor data outside the local device. This project uses a local computing host for vision, speech, and record lookup after the models and software have been installed.
+
+The design separates the head-mounted sensing unit from the computing unit. A XIAO ESP32-S3 Sense captures images and audio on the frame. A pocket Raspberry Pi 5 provides the intended portable computing form factor. The separation keeps the compute board and its cooling off the frame and lets the same sensing link work with the development computer.
+
+\subsection{Architectural Question}
+The project compares three ways of answering a request: VLM-only inference, dedicated modules, and hybrid intent routing. Dedicated models handle recurring object and identity tasks with limited computation. A local vision-language model handles open-ended image questions. The hybrid system selects the path from the request and uses SQLite for registered-person records.
+
+The evaluation considers task support jointly with latency. For example, the modular baseline can return an object class but cannot answer a general visual question. Timing only the cases a baseline supports would obscure that difference. The report therefore gives supported-case counts with each comparison.
+
+\subsection{Final Project Scope}
+The final prototype comprises a printed frame, camera and microphone acquisition, a local image/audio link, and an offline application with vision, voice, and personnel lookup. The team reports that the main prototype integration is substantially complete. The archived numerical results in this report come from the Windows development rig. The final build status and the platform used for each measurement are reported explicitly.

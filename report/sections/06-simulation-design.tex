@@ -1,0 +1,54 @@
+\subsection{Purpose, Scope, and Current Implementation}
+The implemented pipeline-level simulator compares inference architectures under assumed query mixes. It sums measured stage costs for sequential requests, linking task support and routing to modeled latency. Its scope is application-level performance; processor cycles, caches, and memory transactions are not simulated.
+
+The benchmark exports stage timings and optional energy for each supported path; unsupported paths are \code{null}. The simulator validates path declarations, workload probabilities, and finite nonnegative stage costs before calculation.
+
+\subsection{Latency and Coverage Model}
+Let $q\in\{o,f,p,v\}$ denote object, face, profile, and general-visual queries, and let $a$ denote an architecture. For each supported path, the model adds four non-overlapping exported stages:
+\begin{equation}
+\widehat{T}_{a,q}=\sum_{s\in\mathcal S}\widetilde{t}_{a,q,s},\qquad
+\mathcal S=\{\mathrm{route,capture,vision/lookup,audio}\},
+\label{eq:path}
+\end{equation}
+Here $\widetilde{t}_{a,q,s}$ is a stage median. Capture denotes fixture access, not live transport. Database time is already included in vision/lookup and is not counted twice.
+
+For probabilities $p_q\geq0$ with $\sum_qp_q=1$, let $u_{a,q}$ indicate support. Coverage and latency conditional on support are
+\begin{equation}
+C_a=\sum_qp_qu_{a,q},\qquad
+\widehat{T}_{a\mid\mathrm{supported}}=
+\frac{\sum_qp_qu_{a,q}\widehat{T}_{a,q}}{C_a},\qquad C_a>0.
+\end{equation}
+Whole-workload latency is returned only for $C_a=1$; otherwise it is \code{null}. Omitting difficult tasks therefore cannot create a lower full-workload result. Summed stage medians yield a representative model cost, not the measured mean or median of total latency.
+
+\subsection{Workload Sensitivity}
+The saved simulation assumes $p_o=0.40$, $p_f=0.25$, $p_p=0.25$, and $p_v=0.10$. These probabilities describe an illustrative usage mix, distinct from the benchmark's trial proportions (Table~\ref{tab:simulation}).
+
+\begin{table}[H]
+\centering\small
+\caption{Modeled latency from Windows stage medians under the assumed workload. N/A means the full workload is unsupported.}
+\label{tab:simulation}
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Architecture & Coverage & Conditional (ms) & Full mix (ms)\\
+\midrule
+VLM-only & 50\% & 165.02 & N/A\\
+Modular & 90\% & 13.62 & N/A\\
+Hybrid & 100\% & 37.37 & 37.37\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The weighted hybrid stage sums give 37.37 ms. Stagewise medians and omitted harness overhead distinguish this statistic from Table~\ref{tab:latency}; it is not a Pi prediction.
+
+An analytical sweep preserves $p_o:p_f:p_p=4:2.5:2.5$ while varying $p_v$ (Fig.~\ref{fig:sensitivity}). Hybrid cost rises with the VLM fraction; modular coverage falls. These are modeled effects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/workload-sensitivity.pdf}
+\caption{Analytical workload sweep from Windows stage medians. Conditional latency and coverage are shown separately.}
+\label{fig:sensitivity}
+\end{figure}
+
+\textbf{Energy and validation.} With measured path energies and full coverage, $\widehat{E}_a=\sum_qp_qe_{a,q}$. The recorded energy outputs are \code{null}. The archived run records three passing simulator tests, and recalculation reproduces the saved outputs.
+
+Pi validation requires new timings and a measured mixed workload. The Linux collector supports RSS, CPU, temperature, throttling, and \code{perf stat} counters~\cite{perf} for IPC/CPI analysis. Power-trace import, cold starts, queuing, overlap, and thermal effects remain outside the current implementation.

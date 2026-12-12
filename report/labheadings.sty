@@ -1,0 +1,46 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{labheadings}[2026/03/22 Lab report heading style]
+
+\RequirePackage{titlesec}
+
+% ===== Numbering depth =====
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ===== Printed numbering format =====
+\renewcommand{\thesection}{\arabic{section})}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection})}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection})}
+
+% ===== Section style =====
+\titleformat{\section}
+{\normalfont\normalsize\bfseries}
+{\thesection}
+{0.6em}
+{}
+
+\titleformat{\subsection}
+{\normalfont\normalsize\bfseries}
+{\thesubsection}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize}
+{\thesubsubsection}
+{0.5em}
+{}
+
+% ===== Spacing =====
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% ===== Make subsubsection behave like normal heading, not run-in =====
+\makeatletter
+\renewcommand
+\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+{8pt \@plus 2pt \@minus 2pt}%
+{0.5em}%
+{\normalfont\normalsize}}
+\makeatother

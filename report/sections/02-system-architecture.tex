@@ -1,0 +1,22 @@
+\subsection{Hardware Partition}
+The wearable unit includes the camera, digital microphone, sensing board, and its power hardware. The board packages media data and transmits it to the local host. The host decodes incoming packets, maintains the latest frame, runs inference, and sends the reply to an audio output device. Figure~\ref{fig:system-hardware} shows the physical design.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/final-hardware-architecture.png}
+\caption{Hardware architecture of the split design. JPEG and PCM use the same TCP connection in Wi-Fi mode. The Windows host used for the recorded benchmark occupies the compute position in the bench setup.}
+\label{fig:system-hardware}
+\end{figure}
+
+\subsection{Software Partition}
+Audio reaches the streaming recognizer, whose output passes through a wake-phrase gate and an intent router. The router dispatches a request to an object detector, a face or personnel path, or the visual language model. Visual paths use the most recent valid frame. An explicitly named personnel query can retrieve a local record directly. The answer passes to local speech synthesis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/final-software-architecture.png}
+\caption{Project software architecture. The local application routes each request to an inference path and reads the latest camera frame when needed.}
+\label{fig:system-software}
+\end{figure}
+
+\subsection{Offline Boundary}
+The sensing unit and host communicate over a private board-hosted Wi-Fi link. The application and VLM service use loopback addresses on the host. Model files and authorized personnel records reside on the host. Initial installation can use a network to obtain dependencies. The local services perform inference and speech synthesis with the installed artifacts.

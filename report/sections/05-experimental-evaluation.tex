@@ -1,0 +1,104 @@
+\subsection{Test Platform and Measurement Boundary}
+Architecture measurements were collected on a Windows computer with an Intel Core Ultra 7 155H CPU and approximately 32 GB RAM. Follow-up tests examined live USB capture, then Wi-Fi capture with and without computer USB power. Host inference used the CPU. All numerical timings in this section refer to the Windows development host.
+
+After image decoding and audio prewarming, the benchmark repeats seven cases ten times per mode: one object, two registered identities, one unknown identity, two profiles, and one general visual question. The resulting 210 entries include unsupported cases and are not independent scenes or participants.
+
+For a supported request, the timer starts immediately before the assistant call and stops after synthesis or retrieval of the first speech chunk. Therefore,
+\begin{equation}
+T_{\mathrm{bench}}=t_{\mathrm{first\ audio\ ready}}-t_{\mathrm{request\ start}}.
+\end{equation}
+This interval includes routing, inference, lookup, and first-chunk preparation. It excludes live acquisition, decoding, ASR, endpoint detection, device playback delay, and acoustic onset. Repeated inputs may reuse VLM and speech caches.
+
+\subsection{Task Support and Functional Outcomes}
+\begin{table}[H]
+\centering\small
+\caption{Outcomes in the fixed seven-case regression benchmark.}
+\label{tab:coverage}
+\begin{tabularx}{\textwidth}{@{}lrrrY@{}}
+\toprule
+Mode & Entries & Supported & Passed & Unsupported scope\\
+\midrule
+VLM-only & 70 & 20 & 20 & Registered identity and profile queries\\
+Modular & 70 & 60 & 60 & General visual question\\
+Hybrid & 70 & 70 & 70 & None in this fixture set\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Identity checks require the expected ID or unknown status; profile checks require expected text and its source. Visual checks accept bus-related labels without scoring every generated detail. All supported entries passed (Table~\ref{tab:coverage}), establishing fixture-level functionality. These repeated cases do not establish general recognition accuracy, detector mAP, or ASR word error rate.
+
+\subsection{Latency Across Inference Paths}
+\begin{table}[H]
+\centering\small
+\caption{Measured request-to-first-audio-ready latency on the development computer. Values are in milliseconds; ``--'' means unsupported.}
+\label{tab:latency}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Mode & Query type & $n$ & Median & P95 & Maximum\\
+\midrule
+VLM-only & Object & 10 & 142.2 & 1148.3 & 1148.3\\
+         & General visual & 10 & 315.6 & 1899.2 & 1899.2\\
+Modular  & Object & 10 & 13.7 & 18.4 & 18.4\\
+         & Face & 30 & 14.9 & 22.1 & 27.9\\
+         & Profile & 20 & 14.3 & 26.1 & 28.2\\
+Hybrid   & Object & 10 & 14.3 & 24.0 & 24.0\\
+         & Face & 30 & 13.5 & 22.1 & 22.2\\
+         & Profile & 20 & 13.4 & 18.7 & 21.6\\
+         & General visual & 10 & 277.4 & 2320.7 & 2320.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/latency-comparison.pdf}
+\caption{Warm fixture median latencies, with observed maxima marked separately. Missing bars indicate unsupported tasks. The logarithmic scale spans the specialized and VLM paths.}
+\label{fig:latency}
+\end{figure}
+
+The hybrid object median was about one tenth of the VLM-only median. The hybrid general-visual path exceeded one second in 2 of 10 trials. Its longest trial spent 1821.3 ms preparing audio, indicating a speech-generation bottleneck. Nearest-rank P95 equals the maximum for ten trials. These warm computer results do not establish Pi speedups or a one-second speech-end-to-audible-answer guarantee.
+
+\subsection{Model Selection and Resource Measurements}
+A separate comparison used two registration portraits with synthetic brightness, blur, and resolution changes, plus one public unknown fixture. Table~\ref{tab:face-models} measures embedding extraction, excluding detection, alignment, matching, and speech.
+
+\begin{table}[H]
+\centering\small
+\caption{Local face-embedding comparison used for model selection.}
+\label{tab:face-models}
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Model & Dimension & File (MiB) & Median (ms)\\
+\midrule
+SFace & 128 & 36.90 & 10.00\\
+ArcFace R50 & 512 & 166.31 & 124.81\\
+ArcFace MobileFaceNet & 512 & 12.99 & 6.11\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+MobileFaceNet offered lower extraction cost and a smaller file; independent recognition accuracy remains untested. An earlier idle snapshot recorded 537.8 MiB RSS for the Python process tree and 1100.9 MiB for the VLM process tree. These Windows samples predate final database integration and do not measure peak or Pi memory.
+
+\subsection{Transport and Integration Evidence}
+Three capture runs received VGA images and 16-kHz mono PCM (Table~\ref{tab:transport})~\cite{capturetests}. The USB rejection counter includes header and CRC failures.
+
+\begin{table}[H]
+\centering\small
+\caption{Separate capture runs; external supply applies to the sensing unit only.}
+\label{tab:transport}
+\setstretch{1.1}
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+Link / power & Time (s) & Frames & PCM samples & Rejected\\
+\midrule
+USB / computer & 60.16 & 180 & 964,800 & 1\\
+Wi-Fi / computer USB & 25.16 & 75 & 401,600 & 0\\
+Wi-Fi / external supply & 25.16 & 75 & 403,200 & 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With computer USB absent, the Wi-Fi app returned object-query text in 16.4 ms. This single check excludes speech and is not a latency distribution. Independent input shutdown and socket release passed.
+
+The earlier USB recheck ran YOLO11n on 12 live frames: detector-only median 38.0 ms, maximum 482.9 ms. These timings exclude acquisition, routing, and audio, and differ in scope from Table~\ref{tab:latency}. Accuracy was not scored; 30-minute transport stability remains unverified.
+
+The archived run records 47 passing tests with model checks enabled. Earlier profile API checks preserved the source-database hash. Live voice accuracy, acoustic onset, battery endurance, and Pi CPU, peak-memory, power, energy, and thermal performance remain unmeasured.

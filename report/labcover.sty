@@ -1,0 +1,83 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{labcover}[2026/03/22 Lab report cover page style]
+
+% ===== Required packages =====
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{setspace}
+
+% ===== Metadata storage =====
+\newcommand{\labtitle}[1]{\def\@labtitle{#1}}
+\newcommand{\coursename}[1]{\def\@coursename{#1}}
+\newcommand{\semestername}[1]{\def\@semestername{#1}}
+\newcommand{\students}[1]{\def\@students{#1}}
+\newcommand{\submissiondate}[1]{\def\@submissiondate{#1}}
+\newcommand{\teamrolestable}[1]{\def\@teamrolestable{#1}}
+
+\def\@labtitle{}
+\def\@coursename{}
+\def\@semestername{}
+\def\@students{}
+\def\@submissiondate{\today}
+\def\@teamrolestable{}
+
+% ===== Adjustable widths =====
+\newlength{\coverstudentwidth}
+\setlength{\coverstudentwidth}{0.60\textwidth}
+
+\newlength{\coverroleswidth}
+\setlength{\coverroleswidth}{0.64\textwidth}
+
+% ===== Helper for dotted student lines =====
+% Usage:
+% \students{
+%   \studententry{Stefan Zhang}{2024141520349}
+%   \studententry{Knight Liu}{2024141520361}
+% }
+\newcommand{\studententry}[2]{%
+    \makebox[\coverstudentwidth][l]{#1\leaders\hbox{.}\hfill Student ID\# #2}\par
+}
+
+% ===== Cover page command =====
+\newcommand{\makecoverpage}{
+    \begin{titlepage}
+        \onehalfspacing
+        \centering
+        
+        \vspace*{1.0cm}
+        
+        % ===== Title block =====
+        {\fontsize{22pt}{22pt}\selectfont\bfseries \@labtitle \par}
+        \vspace{0.8cm}
+        {\fontsize{15pt}{18pt}\selectfont \@coursename \par}
+        \vspace{0.25cm}
+        {\fontsize{15pt}{18pt}\selectfont \@semestername \par}
+        
+        \vspace{12cm}
+        
+        % ===== Student block =====
+        \begin{minipage}{\coverstudentwidth}
+            \centering
+            \@students
+        \end{minipage}
+        
+        \vspace{1.2cm}
+        
+        % ===== Team roles block =====
+        \begin{center}
+            \begin{minipage}{\coverroleswidth}
+                \raggedright
+                {\fontsize{13pt}{18pt}\selectfont\bfseries \par}
+                \vspace{0.28cm}
+                
+                \renewcommand{\arraystretch}{1.45}
+                \@teamrolestable
+            \end{minipage}
+        \end{center}
+        
+        \vfill
+        
+        % ===== Submission date =====
+        {\normalsize Date Submitted: \@submissiondate \par}
+    \end{titlepage}
+}

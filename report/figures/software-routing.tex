@@ -1,0 +1,17 @@
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=0.82cm,text width=2.8cm},
+  arr/.style={-{Latex[length=2mm]},thick},node distance=0.45cm]
+\node[box,text width=4cm] (input) {Recognized speech or typed query};
+\node[box,text width=4cm,below=of input] (router) {Intent router and explicit-name lookup};
+\node[box,below=0.85cm of router,xshift=-4.1cm] (obj) {Object detector};
+\node[box,below=0.85cm of router] (face) {Face identification / registered profile};
+\node[box,below=0.85cm of router,xshift=4.1cm] (vlm) {Local VLM};
+\node[box,text width=5cm,below=0.85cm of face] (out) {Grounded answer / explicit refusal\\Local TTS and playback};
+\draw[arr] (input)--(router);
+\draw[arr] (router.south)--++(0,-0.3)-|(obj.north);
+\draw[arr] (router)--(face);
+\draw[arr] (router.south)--++(0,-0.3)-|(vlm.north);
+\draw[arr] (obj.south)|-(out.west);
+\draw[arr] (face)--(out);
+\draw[arr] (vlm.south)|-(out.east);
+\end{tikzpicture}

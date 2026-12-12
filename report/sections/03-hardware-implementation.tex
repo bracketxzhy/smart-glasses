@@ -1,0 +1,17 @@
+\subsection{Wearable Sensing Unit}
+The Seeed Studio XIAO ESP32-S3 Sense~\cite{seeed} connects to an OV5640 camera and the expansion board's digital microphone. The camera supplies $640\times480$ JPEG frames at a target 3 FPS. The microphone supplies 16-kHz, mono, signed 16-bit PCM. This configuration provides the host with a recent image for visual tasks and a separate audio stream for speech input. The division between sensing and host-side computation follows the same general approach as OpenGlass~\cite{openglass}.
+
+The frame prototype uses printed PETG-LW parts. The mounting layout places the camera near the bridge, the sensing board and microphone on the right temple, and the battery and charging hardware on the left temple~\cite{projectsite}. This layout keeps the camera near the wearer's line of sight and distributes the electronics between the temples. Figure~\ref{fig:printed-frame} records the physical frame prototype.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\linewidth]{figures/printed-frame.jpg}
+\caption{PETG-LW printed frame prototype. Source: project hardware page~\cite{projectsite}.}
+\label{fig:printed-frame}
+\end{figure}
+
+\subsection{Transport and Power}
+USB-C supported power, firmware upload, and early debugging. The Wi-Fi version creates a local access point and multiplexes JPEG and PCM packets on one TCP stream. The host checks the packet type, length, and CRC32, and it handles the two input streams independently. In the external-supply run, the XIAO remained powered with the computer USB cable removed. The host still received both streams and answered an object query. Section~\ref{sec:results} gives the measurements for that trial.
+
+\subsection{Pocket Computer and Audio Output}
+The portable design uses a Raspberry Pi 5 with 8 GB RAM~\cite{pi}, local storage, active cooling, and an external supply. The host runs the inference stack and feeds speech to wired audio. The project hardware page lists the Pi compute unit as integrated~\cite{projectsite}. The ARM64 deployment guide records system dependencies, device permissions, and audio configuration~\cite{pideploy}. Device integration establishes the intended hardware arrangement. Response time, thermal behavior, and endurance require sustained measurements on the actual unit.

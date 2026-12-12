@@ -1,0 +1,24 @@
+\subsection{Outcome Against the Midterm Objectives}
+Table~\ref{tab:objectives} summarizes the project outcome and the evidence available for each objective.
+
+\begin{table}[H]
+\centering\small
+\caption{Final status of the main midterm objectives.}
+\label{tab:objectives}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}Y@{}}
+\toprule
+Objective & Outcome and evidence\\
+\midrule
+Wearable sensing and local transfer & Printed frame prototype documented. A Windows bench test received both media streams while the sensing board used independent power.\\
+Pocket compute integration & The project documents the Raspberry Pi 5 configuration and reports integration. Quantitative Pi validation remains open in the supplied records.\\
+Offline vision and voice pipeline & The local runtime implements object detection, registered-face matching, record lookup, visual question answering, ASR, and TTS. Archived tests cover the implemented paths within their stated scope.\\
+Architecture comparison & All 70 hybrid trials passed the fixed fixture checks. The baselines supported fewer cases. The measurements capture warm Windows request-to-first-audio-ready time.\\
+Workload simulation & The simulator reproduces the latency and coverage estimates for the documented query mix. Target-platform calibration and measured energy are outstanding.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conclusion}
+The project produced a split hardware prototype and a local application that only invokes the visual language model for requests that need it. The strongest hardware result is the independent-power Wi-Fi test, which transferred camera and microphone data and supported a live object query on the development host. The Windows architecture comparison shows the benefit of keeping dedicated paths for frequent tasks. In the fixed test set, the hybrid object path reached a 14.3-ms median while preserving the coverage of all four query categories.
+
+The final evidence supports the design and prototype integration. Its remaining question is whether the portable system sustains an acceptable response time during extended wear. A repeatable Pi test with live speech, sustained load, and power logging would establish that operating envelope.

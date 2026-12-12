@@ -1,0 +1,67 @@
+\subsection{Implemented Stack and Deployment Status}
+The local runtime connects image/audio acquisition, Chinese speech recognition, intent routing, visual inference, personnel lookup, and speech synthesis. The team used the stack in Table~\ref{tab:stack} locally on Windows and prepared an ARM64 package for the Raspberry Pi 5.
+
+\begin{table}[H]
+\centering\small
+\caption{Software stack used in the current prototype.}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}Y@{}}
+\toprule
+Function & Implementation\\
+\midrule
+Object detection & YOLO11n, $320\times320$ ONNX input, CPU execution\\
+Face identification & YuNet detection; ArcFace MobileFaceNet, 512-dimensional embeddings\\
+Visual question answering & Qwen3.5-0.8B, Q4\_K\_M GGUF; F16 vision projector; llama.cpp b12110\\
+Speech input/output & sherpa-onnx streaming Chinese Zipformer int8; VITS zh-ll\\
+Personnel information & Read-only SQLite access; separately stored derived face templates\\
+Control and logging & Python service, local browser console, per-request JSON timing logs\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The application and VLM server use loopback endpoints; the client rejects remote VLM addresses. Model assets are stored locally with size and SHA-256 records. The Pi package includes Linux ARM64 binaries and CPython 3.13 wheels. The deployment guide documents installation, device access, and audio configuration~\cite{pideploy}.
+
+\subsection{Acquisition and Input Validation}
+The XIAO transmits $640\times480$ JPEG images at a target 3 FPS and 16-kHz mono PCM. Wi-Fi/TCP is currently selected; USB requires its matching firmware. Both use SGA1 headers with sequence numbers, timestamps, lengths, and CRC32. Receivers validate identity/format, bound payload size, and reject malformed packets.
+
+Input selection is explicit: a disconnected XIAO produces an error without switching to computer sensors. Live frames older than 0.75 s are rejected to avoid answering from an outdated scene.
+
+\subsection{Intent Routing and Specialized Vision Paths}
+The rule-based router selects a specialized or VLM path from the question (Fig.~\ref{fig:routing}). The term hybrid denotes this intent-based selection; the policy does not learn or adapt to measured runtime load.
+
+\begin{figure}[H]
+\centering
+\input{figures/software-routing}
+\caption{Implemented query routing. An explicitly named registered person can be looked up without acquiring a camera frame.}
+\label{fig:routing}
+\end{figure}
+
+\textbf{Object detection.} Images are letterboxed to $320\times320$, converted to RGB, normalized, and processed by YOLO11n~\cite{yolo} through ONNX Runtime on the CPU. Confidence filtering and class-aware non-maximum suppression both use 0.45 thresholds. The 80 classes map to Chinese labels. A center-distance score with a confidence adjustment selects the spoken object when several are detected.
+
+\textbf{Face identification.} YuNet detects faces and five landmarks. Alignment to $112\times112$ precedes extraction of an L2-normalized, 512-dimensional embedding. The best identity must reach cosine similarity 0.50 and exceed the second-best identity by 0.08. These thresholds await population-level calibration. No face, multiple faces, and unknown identities produce distinct responses.
+
+MobileFaceNet comes from InsightFace's \code{buffalo_sc} package~\cite{insightface}. A model signature prevents reuse of incompatible SFace or R50 templates.
+
+\subsection{Personnel Records and Incremental Registration}
+Read-only SQLite access links face templates to personnel records by user ID. A background worker scans portraits approximately every two seconds, embeds valid additions or changes, and excludes removed, damaged, or ambiguous inputs. Multiple portraits can share one ID. Explicit ID mappings resolve existing duplicate-name records without changing the source database.
+
+Personal answers retain their database source and report missing fields as unavailable. Identity and personal attributes are not inferred by the VLM. Explicit-name queries retrieve records directly; pronoun-based queries require a usable face match.
+
+\subsection{Local VLM and Voice Interaction}
+Qwen3.5-0.8B~\cite{qwen} runs through llama.cpp b12110~\cite{llama} with CPU inference, four threads, a 2048-token context, and one request slot. Images have a maximum side length of 448 pixels. Generation is capped at 96 tokens and prompted for two concise Chinese sentences. The client logs first-token latency but assembles the complete answer before speech synthesis.
+
+Streaming int8 Chinese Zipformer~\cite{asr} feeds an ASR-text wake-phrase gate. A wake-only utterance opens an eight-second question window. One endpoint rule uses 320 ms of trailing silence; this setting is not a measured response delay.
+
+VITS zh-ll~\cite{tts} synthesizes speech locally. Common responses are prewarmed; long answers are chunked to begin playback before all synthesis completes. Prewarming yields to foreground requests. Latin letters and email separators are converted to pronounceable forms for the Chinese voice.
+
+Browser controls manage capture, voice, and queries; a lock prevents overlapping requests. Shared experimental modes report unsupported tasks. Timing/memory logs omit raw frames and personal answers by default. The reported development-host benchmark omits live speech acquisition and acoustic playback.
+
+\subsection{Local Control Console}
+Figure~\ref{fig:local-console} shows the implemented browser interface. It exposes camera and voice controls, Chinese text queries, explicit architecture selection, response playback, and registration status. Model, sensor, and database indicators come from the local service. Request timing and identification details are available through a disclosure panel. Unsupported requests and device errors remain visible, while enrollment instructions are kept separate from routine interaction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/local-control-console.jpg}
+\caption{Actual local control console in standby, with a retained object-query response. The screenshot demonstrates the interface and reported state; it is not an additional live-capture or performance measurement.}
+\label{fig:local-console}
+\end{figure}

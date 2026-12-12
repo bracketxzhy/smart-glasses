@@ -1,0 +1,12 @@
+\subsection{Sustained Operation on the Pi}
+The final hardware architecture uses the Pi as the portable compute unit. The repository records deployment steps and a Linux telemetry collector. A controlled target-device run would need to report cold and warm response times, peak memory, throttling flags, and operating temperature. The archived benchmark uses a Windows CPU, so its timing values apply to that configuration.
+
+Battery endurance requires an elapsed runtime measurement under a defined workload. Energy per request requires supply-side power readings and a stated idle baseline. The independent-supply Wi-Fi trial establishes that the sensing unit operated during the short capture interval. It leaves battery endurance and full-system energy open.
+
+\subsection{Speech and Transport}
+Speech generation dominated the longest recorded hybrid general-visual trial. Caching and chunked synthesis help prepare the initial audio, but the client assembles the complete VLM answer before sending it to TTS. An acoustic test should time the interval from speech end to audible response and report both latency and successful task completion.
+
+One USB packet failed validation in the earlier test, whereas neither short Wi-Fi run recorded a rejected packet. Longer trials with changes in distance and motion would test whether that behavior holds during routine use. An acceptance test should include reconnect behavior and report the total tested duration.
+
+\subsection{Recognition and Workload Coverage}
+The benchmark repeats a fixed set of fixtures. Recognition quality in use depends on lighting, viewpoint, enrollment photos, and noise. Held-out recordings and images with separate enrollment data are needed to establish recognition and speech error rates. The simulator uses stage medians and a fixed query mix. It leaves cold starts, queueing, and thermal effects outside its present scope.
