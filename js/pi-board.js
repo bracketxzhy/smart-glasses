@@ -4,13 +4,20 @@ const stage = document.querySelector("#pi-board");
 const canvas = stage.querySelector("canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-60, 60, 40, -40, 1, 400);
 camera.position.z = 160;
 const board = new THREE.Group();
-scene.add(board, new THREE.HemisphereLight(0xffffff, 0xb5c4cf, 1.9));
-const key = new THREE.DirectionalLight(0xfff9ef, 2.1);
-key.position.set(-3, 5, 7);
+scene.add(board, new THREE.HemisphereLight(0xffffff, 0xc0d0dc, 1.65));
+const key = new THREE.DirectionalLight(0xfff9ef, 1.85);
+key.position.set(-36, 48, 105);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+Object.assign(key.shadow.camera, { left: -64, right: 64, top: 64, bottom: -64, near: 40, far: 200 });
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.normalBias = 0.12;
 scene.add(key);
 
 // Millimetres from the upper left of the PCB, with the GPIO header at the top.
@@ -22,6 +29,7 @@ function add(geometry, color, x, y, z) {
     materials.set(color, new THREE.MeshStandardMaterial({ color, roughness: 0.55 }));
   }
   const mesh = new THREE.Mesh(geometry, materials.get(color));
+  mesh.castShadow = true;
   mesh.position.set(x - 42.5, 28 - y, z);
   board.add(mesh);
   return mesh;
@@ -31,21 +39,46 @@ function box(x, y, base, w, h, depth, color) {
   mesh.scale.set(w, h, depth);
   return mesh;
 }
-function print(text, x, y, z, width, color = "#fff") {
-  const label = document.createElement("canvas");
-  label.width = 512;
-  label.height = 96;
-  const ctx = label.getContext("2d");
-  ctx.fillStyle = color;
-  ctx.font = "bold 74px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(text, 256, 74, 504);
-  const map = new THREE.CanvasTexture(label);
-  map.colorSpace = THREE.SRGBColorSpace;
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(width, width * 96 / 512),
-    new THREE.MeshBasicMaterial({ map, transparent: true }));
-  plane.position.set(x - 42.5, 28 - y, z + 0.05);
-  board.add(plane);
+// The upper 1530 x 1008 pixels are the rectified board. The lower strip
+// holds the three connector lids, photographed from the same angle.
+const texture = await new THREE.TextureLoader().loadAsync(new URL("../assets/images/pi5-surface.webp", import.meta.url).href);
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const surface = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.65 });
+
+// Brushed metal on the vertical faces of the stamped port housings.
+const foil = document.createElement("canvas");
+foil.width = foil.height = 256;
+const brush = foil.getContext("2d");
+const reflection = brush.createLinearGradient(0, 0, 256, 45);
+["#77817c", "#e5e3dd", "#b2b1ab", "#fffdf4", "#797e79"].forEach((color, i) => {
+  reflection.addColorStop(i / 4, color);
+});
+brush.fillStyle = reflection;
+brush.fillRect(0, 0, 256, 256);
+for (let y = 0; y < 256; y++) {
+  brush.fillStyle = `rgba(32,39,41,${0.045 * (1 + Math.sin(y * 47))})`;
+  brush.fillRect(0, y, 256, 1);
+}
+const metalMap = new THREE.CanvasTexture(foil);
+metalMap.colorSpace = THREE.SRGBColorSpace;
+materials.set(silver, new THREE.MeshStandardMaterial({ map: metalMap, roughness: 0.35 }));
+
+function face(x, y, z, w, h, crop = [(x - w / 2) * 18, (y - h / 2) * 18, w * 18, h * 18]) {
+  const [left, top, width, height] = crop;
+  const plane = new THREE.PlaneGeometry(w, h);
+  const uv = plane.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, (left + uv.getX(i) * width) / 1530, 1 - (top + (1 - uv.getY(i)) * height) / 1440);
+  }
+  const lid = new THREE.Mesh(plane, surface);
+  lid.position.set(x - 42.5, 28 - y, z + 0.015);
+  board.add(lid);
+}
+
+function component(x, y, w, h, depth, color, crop) {
+  box(x, y, 0, w, h, depth, color);
+  face(x, y, depth, w, h, crop);
 }
 
 const pcb = new THREE.Shape();
@@ -63,63 +96,69 @@ for (const x of [3.5, 61.5]) {
     const hole = new THREE.Path();
     hole.absarc(x, y, 1.4, 0, Math.PI * 2, true);
     pcb.holes.push(hole);
-    add(new THREE.RingGeometry(1.4, 2.8, 32), gold, x, y, 0.02);
+    add(new THREE.RingGeometry(1.4, 2.8, 32), gold, x, y, 0.02).castShadow = false;
   }
 }
-add(new THREE.ExtrudeGeometry(pcb, { depth: 1.6, bevelEnabled: false }), 0x087e50, 0, 56, -1.6);
+add(new THREE.ExtrudeGeometry(pcb, { depth: 1.6, bevelEnabled: false }), 0x537341, 0, 56, -1.6);
+const top = new THREE.ShapeGeometry(pcb);
+const positions = top.attributes.position;
+for (let i = 0; i < positions.count; i++) {
+  top.attributes.uv.setXY(i, positions.getX(i) / 85, 1 - (56 - positions.getY(i)) / 80);
+}
+const mask = new THREE.Mesh(top, surface);
+mask.receiveShadow = true;
+mask.position.set(-42.5, -28, 0.005);
+board.add(mask);
 
-// Dual-row expansion header and surface components.
-box(32.5, 3.5, 0, 51, 5, 2.5, ink);
-for (let i = 0; i < 20; i++) {
-  for (const y of [2.23, 4.77]) box(8.37 + i * 2.54, y, 2.5, 0.65, 0.65, 6, gold);
+component(13, 12, 10.8, 12.8, 1.8, silver);
+component(33.9, 16, 14.8, 10.5, 1.3, ink);
+component(58.7, 20, 12, 12.5, 1.4, ink);
+component(11.7, 40.2, 6.6, 6.6, 1.1, ink);
+box(34, 32.3, 0, 17.8, 18.3, 0.7, 0x34372c);
+component(34, 32.1, 17, 17.3, 2.1, silver);
+for (const x of [50.1, 56.3]) component(x, 45.6, 3.6, 19.6, 3.1, 0xa1805a);
+component(3.8, 23.8, 3.7, 15.8, 3, 0xb29169);
+for (const [x, y] of [[20.5, 50.2], [34.3, 50.7], [67.7, 3.5]]) {
+  component(x, y, 5, 6.1, 4, 0xece2cf);
 }
-for (const [x, y, count] of [[20, 9, 12], [20, 20, 14], [43, 27, 5], [6, 24, 11],
-  [5, 33, 9], [6, 47, 7], [23, 44, 10], [45, 12, 11], [53, 31, 7], [24, 22, 10]]) {
+for (const x of [7.1, 9.6, 13.5, 16.4]) component(x, 33.3, 2.1, 2.8, 1.4, silver);
+
+function header(x, y, count) {
   for (let i = 0; i < count; i++) {
-    const px = x + i * 1.55;
-    box(px, y, 0, 0.85, 1.9, 0.48, silver);
-    box(px, y, 0.48, 0.85, 1, 0.1, i % 3 ? 0xb8a581 : ink);
+    for (const row of [y - 1.27, y + 1.27]) {
+      const px = x + i * 2.54;
+      box(px, row, 0, 2.49, 2.49, 2.5, ink);
+      box(px, row, 2.5, 0.62, 0.62, 6, 0xd5c692);
+    }
   }
 }
-box(12.4, 13.5, 0, 10.6, 13.2, 1.8, silver);
-print("Wi-Fi", 12.4, 13.5, 1.8, 9, "#383d40");
-box(33, 17, 0, 14.5, 10, 1.3, ink);
-print("LPDDR4X", 33, 17, 1.3, 11);
-box(33, 33, 0, 17, 17, 1, 0x21382e);
-box(33, 33, 1, 15.8, 14, 1.1, silver);
-print("BCM2712", 33, 33, 2.1, 12, "#303436");
-box(58, 21, 0, 12, 12, 1.4, ink);
-print("RP1", 58, 21, 1.4, 9);
-box(64, 32, 0, 6, 6, 1.3, ink).rotation.z = Math.PI / 4;
-box(11, 41, 0, 6.5, 6.5, 1.2, ink);
-for (const x of [6, 11, 16]) box(x, 35, 0, 3.3, 3, 1.6, 0x515556);
-print("Raspberry Pi 5", 14, 29, 0, 17);
-for (const x of [48.7, 55]) {
-  box(x, 47, 0, 3.1, 15.5, 3.2, 0xe2dfd1);
-  box(x + 1, 47, 3.2, 1, 15.5, 0.8, ink);
-}
-box(3, 27, 0, 3.4, 10, 3, 0xe2dfd1);
-box(1, 38, 0, 3.5, 4, 2.2, silver);
-box(67, 12, 0, 4, 6, 4, 0xe8e5db);
-for (const [x, w] of [[11.2, 9], [25.8, 6.5], [39.2, 6.5]]) {
-  box(x, 53, 0, w, 8, 3.4, silver);
-  box(x, 57, 0.45, w - 1, 0.2, 2.5, ink);
-  box(x, 57.1, 1.4, w - 2, 0.2, 0.48, 0x707476);
+header(9, 3.2, 20);
+header(61.4, 46, 2);
+
+for (const [x, w] of [[12.2, 9], [27.3, 6.6], [40.7, 6.6]]) {
+  component(x, 51.95, w, 8.1, 3.2, silver);
+  box(x, 56, 0.38, w - 0.7, 0.2, 2.4, ink);
+  box(x, 56.12, 1.4, w - 2, 0.2, 0.4, 0x747576);
 }
 for (const y of [8.9, 26.9]) {
-  box(79, y, 0, 17, 14, 15.5, silver);
+  component(79, y, 17, 14, 15.5, silver, [y < 10 ? 4 : 354, 1014, 332, 262]);
   for (const z of [1.2, 9]) {
     box(87.5, y, z, 0.2, 12.7, 5.1, ink);
     box(87.6, y, z + 3, 0.25, 11.4, 1.4, y < 10 ? 0x303236 : 0x137bcd);
-    box(83, y + z / 2 - 3, 15.5, 5, 1.5, 0.1, 0x7c8388);
+    for (const offset of [-3.7, -1.2, 1.2, 3.7]) box(87.74, y + offset, z + 2.7, 0.1, 0.8, 0.32, gold);
+    box(79, y + 7, z + 2, 17, 0.12, 0.25, 0x666866);
+    box(84, y + 7, z + 0.4, 4, 0.16, 1.25, ink);
+    box(83.5, y + 7.1, z + 0.5, 3, 0.16, 0.8, silver);
   }
 }
-box(77, 45.75, 0, 21, 16, 13.5, silver);
-box(87.5, 45.75, 1, 0.2, 13, 10.5, ink);
-for (let i = 0; i < 8; i++) box(87.7, 42.2 + i, 2, 0.3, 0.5, 2.8, gold);
+component(77, 45.75, 21, 16, 13.5, silver, [705, 1015, 410, 310]);
+box(87.5, 45.75, 2.6, 0.2, 12.5, 9.7, ink);
+box(87.5, 45.75, 0.8, 0.2, 6, 3, ink);
+for (let i = 0; i < 8; i++) box(87.7, 42.2 + i, 8.7, 0.3, 0.5, 2.8, gold);
+for (const y of [40.8, 50.7]) box(87.6, y, 0.6, 0.3, 2.8, 1.6, y < 45 ? 0xb8cd48 : 0xe9ad34);
 
 const anchors = {
-  radio: [11, 17, 1.8], cpu: [29, 36, 2.1], power: [11.2, 53, 3.4],
+  radio: [11, 15, 1.8], cpu: [29, 36, 2.1], power: [12.2, 53, 3.2],
   gpio: [48, 3.5, 8.5], usb: [79, 26.9, 15.5], lan: [77, 45.75, 13.5]
 };
 const svg = stage.querySelector("svg");
@@ -132,8 +171,8 @@ const labels = Array.from(stage.querySelectorAll("[data-part]"), label => {
   return { label, line, dot, point: new THREE.Vector3(x - 42.5, 28 - y, z) };
 });
 
-let yaw = -0.32;
-let tilt = -0.61;
+let yaw = -0.37;
+let tilt = -0.63;
 function render() {
   const { width, height, left, top } = stage.getBoundingClientRect();
   const narrow = window.innerWidth <= 820;
@@ -143,7 +182,7 @@ function render() {
   camera.top = height / (2 * scale);
   camera.bottom = -camera.top;
   camera.updateProjectionMatrix();
-  board.rotation.set(tilt, yaw, -0.1, "ZXY");
+  board.rotation.set(tilt, yaw, 0.19, "ZYX");
   renderer.render(scene, camera);
   for (const { label, line, dot, point } of labels) {
     const p = point.clone().applyMatrix4(board.matrixWorld).project(camera);
