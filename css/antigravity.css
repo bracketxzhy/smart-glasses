@@ -35,8 +35,7 @@ body {
   gap: 24px;
 }
 
-.ant-brand,
-.ant-hero-brand {
+.ant-brand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -272,18 +271,6 @@ body {
   transform: translateY(-28px);
 }
 
-.ant-hero-brand {
-  gap: 8px;
-  color: #6f7278;
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.ant-hero-brand svg {
-  width: 24px;
-  height: 17px;
-}
-
 .ant-hero-title {
   width: 100%;
   margin: 54px 0 48px;
@@ -309,11 +296,6 @@ body {
   min-height: 48px;
   padding-inline: 24px;
   font-size: 16px;
-}
-
-.ant-hero-actions .ant-button-light {
-  color: #5f6268;
-  background: rgba(247, 248, 250, 0.88);
 }
 
 .ant-hero-actions .ant-button {
