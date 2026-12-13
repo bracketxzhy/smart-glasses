@@ -29,7 +29,7 @@
         <a class="nav-link" href="background.html" data-en="Background" data-zh="项目背景">Background</a>
         <a class="nav-link" href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a>
         <a class="nav-link" href="software.html" aria-current="page" data-en="Software" data-zh="软件">Software</a>
-        <a class="nav-link" href="index.html#evaluation" data-en="Evaluation" data-zh="评估">Evaluation</a>
+        <a class="nav-link" href="evaluation.html" data-en="Evaluation" data-zh="评估">Evaluation</a>
       </nav>
       <div class="nav-actions">
         <a class="icon-button github-button" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span></a>
@@ -41,7 +41,7 @@
   <div class="mobile-menu" data-mobile-menu>
     <nav class="mobile-menu-links" aria-label="Mobile navigation">
       <a href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a>
-      <a href="background.html" data-en="Background" data-zh="项目背景">Background</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="index.html#evaluation" data-en="Evaluation" data-zh="评估">Evaluation</a>
+      <a href="background.html" data-en="Background" data-zh="项目背景">Background</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="evaluation.html" data-en="Evaluation" data-zh="评估">Evaluation</a>
     </nav>
     <div class="mobile-menu-bottom"><a class="button button-light" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</a><button class="text-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button></div>
   </div>
@@ -104,26 +104,68 @@
       </div>
     </section>
 
-    <section class="section section-soft" id="face-matching">
-      <div class="container">
-        <div class="section-head reveal">
+    <section class="section" id="face-matching">
+      <div class="container face-matching-layout reveal">
+        <div>
           <h2 class="heading-2" data-en="Face matching" data-zh="人脸比对">Face matching</h2>
-          <p class="lede" data-en="The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin." data-zh="系统通过余弦相似度，将提取的特征向量与本地登记的人脸特征逐一比对。只有最高分达到阈值，且与第二名拉开足够差距时，系统才会确认身份。">The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin.</p>
+          <p class="lede" data-en="A person looking to the side can look quite different from their enrollment photo. We propose generating four additional views from a single frontal portrait to give the system more angles to compare." data-zh="一个人转过头时，眼镜拍到的侧脸可能与登记时的正面照差别很大。我们提出从一张正面照合成四张不同角度的侧脸，为比对提供更多参考。">A person looking to the side can look quite different from their enrollment photo. We propose generating four additional views from a single frontal portrait to give the system more angles to compare.</p>
+          <p class="lede" data-en="The system uses cosine similarity to compare facial features with local profiles. It confirms an identity only when the best match scores high enough and clearly leads the next candidate." data-zh="系统通过余弦相似度，将人脸特征与本地资料库中的记录逐一比对。只有最高分达到阈值，且与第二名拉开足够差距时，系统才会确认身份。">The system uses cosine similarity to compare facial features with local profiles. It confirms an identity only when the best match scores high enough and clearly leads the next candidate.</p>
         </div>
-        <img class="face-diagram" src="assets/images/face-views.jpg" width="1280" height="720" loading="lazy" alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-en-alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-zh-alt="多视角合成方案：由正面人像生成左右各 40° 和 75° 的四张侧面图。">
+        <figure class="figure-block">
+          <img class="face-diagram" src="assets/images/face-views.jpg" width="1280" height="720" loading="lazy" alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-en-alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-zh-alt="多视角合成方案：由正面人像生成左右各 40° 和 75° 的四张侧面图。">
+          <figcaption data-en="One frontal portrait (0°) and four proposed synthetic views (±40°, ±75°)." data-zh="正中为原始正面照（0°），两侧为拟合成的四个视角（±40°、±75°）。">One frontal portrait (0°) and four proposed synthetic views (±40°, ±75°).</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="database">
-      <div class="container database-layout reveal">
-        <div>
-          <h2 class="heading-2" data-en="Local profile database" data-zh="本地人物资料库">Local profile database</h2>
-          <p class="lede" data-en="Once the glasses recognize a face, the assistant uses the matching user ID to look up the person’s name and profile in SQLite." data-zh="眼镜识别出人脸后，AI 助手通过对应的用户 ID，在本地 SQLite 数据库中查找此人的姓名和资料。">Once the glasses recognize a face, the assistant uses the matching user ID to look up the person’s name and profile in SQLite.</p>
-          <p class="lede" data-en="Each fact has a source and a verification date. If you ask what someone studies, the assistant can look up their research area and answer offline." data-zh="每条资料都附有来源和核实日期。例如，当你问起对方的研究方向时，助手可以直接查阅本地记录，离线作答。">Each fact has a source and a verification date. If you ask what someone studies, the assistant can look up their research area and answer offline.</p>
+    <div id="database">
+      <section class="container section database-layout reveal">
+            <div>
+              <span class="mono eyebrow" data-en="02 / Feature fusion" data-zh="02 / 特征融合">02 / Feature fusion</span>
+              <h2 class="heading-2" data-en="Five views, still 512 dimensions" data-zh="五个视角，依然是 512 维">Five views, still 512 dimensions</h2>
+              <p class="lede" data-en="The same face model encodes every accepted view. We scale each vector to unit length, average matching coordinates, then normalize the result again." data-zh="使用同一个人脸模型为每张通过检查的照片提取向量。先把每个向量的长度调整为 1，再将相同位置的数字分别取平均，最后把结果再次归一化。">The same face model encodes every accepted view. We scale each vector to unit length, average matching coordinates, then normalize the result again.</p>
+            </div>
+            <div class="db-math">
+              <div class="mono" data-en="5 × 512 → L2 → Mean → L2 → 1 × 512" data-zh="5 × 512 → 归一化 → 平均 → 归一化 → 1 × 512">5 × 512 → L2 → Mean → L2 → 1 × 512</div>
+              <strong>10 KiB → 2 KiB</strong>
+              <p data-en="At 4 bytes per number, one vector takes 2 KiB. Compared with five separate templates per person, that means 80% less vector storage and one comparison instead of five. This is not a measured speedup." data-zh="每个数字占 4 字节，一个向量占 2 KiB。与每人单独保存五个模板相比，向量存储量减少 80%，每人只需比对一次而非五次。这是理论估算，不是整机实测提速。">At 4 bytes per number, one vector takes 2 KiB. Compared with five separate templates per person, that means 80% less vector storage and one comparison instead of five. This is not a measured speedup.</p>
+            </div>
+      </section>
+      <section class="container database-layout db-schema reveal">
+            <div>
+              <span class="mono eyebrow" data-en="03 / Proposed SQLite schema" data-zh="03 / SQLite 表结构设计">03 / Proposed SQLite schema</span>
+              <h2 class="heading-2" data-en="One template per person" data-zh="一人一个模板">One template per person</h2>
+              <p class="lede" data-en="Two people can share a name. A primary key (PK) gives each person a unique ID. In the template table, that ID is also a foreign key (FK) pointing back to the person." data-zh="两个人可以同名，但主键（PK）为每个人分配唯一编号。在模板表中，这个编号同时也是外键（FK），指向人员表中对应的那个人。">Two people can share a name. A primary key (PK) gives each person a unique ID. In the template table, that ID is also a foreign key (FK) pointing back to the person.</p>
+              <p class="lede" data-en="Making the ID the template’s primary key prevents a second template for the same person. The BLOB field stores the vector as binary data." data-zh="模板表把人员编号设为主键，确保同一人最多只有一条模板记录。BLOB 字段以二进制形式保存向量。">Making the ID the template’s primary key prevents a second template for the same person. The BLOB field stores the vector as binary data.</p>
+            </div>
+            <div class="db-tables mono">
+              <div><b>Users</b><span>user_id <em>PK</em></span><span>name <em>TEXT</em></span></div>
+              <strong>1 : 1</strong>
+              <div><b>Fused_Template</b><span>user_id <em>PK · FK</em></span><span>embedding <em>BLOB</em></span></div>
+            </div>
+      </section>
+      <section class="section-compact section-soft">
+        <div class="container database-layout reveal">
+          <div>
+            <span class="mono eyebrow" data-en="Current prototype / Offline lookup" data-zh="当前原型 / 离线查询">Current prototype / Offline lookup</span>
+            <h2 class="heading-2" data-en="Local profile database" data-zh="本地人物资料库">Local profile database</h2>
+            <figure class="profile-example">
+              <img src="assets/images/profile-example.webp" width="640" height="712" loading="lazy" alt="Donald Trump" data-en-alt="Donald Trump" data-zh-alt="唐纳德·特朗普">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M27 27H37L45 15H55 M28 38H55 M26 48H39L46 61H55 M32 64H39L46 84H55"/>
+              </svg>
+              <dl>
+                <div><dt data-en="User ID" data-zh="人员编号">User ID</dt><dd>U-024</dd></div>
+                <div><dt data-en="Name" data-zh="姓名">Name</dt><dd data-en="Donald Trump" data-zh="唐纳德·特朗普">Donald Trump</dd></div>
+                <div><dt data-en="Role" data-zh="身份">Role</dt><dd data-en="Politician" data-zh="政治人物">Politician</dd></div>
+                <div><dt data-en="Country" data-zh="国家">Country</dt><dd data-en="United States" data-zh="美国">United States</dd></div>
+              </dl>
+            </figure>
+          </div>
+          <img src="assets/images/profile-lookup.svg" width="660" height="420" loading="lazy" alt="Users linked by user_id to face embedding files and profile facts" data-en-alt="Users linked by user_id to face embedding files and profile facts" data-zh-alt="用户表通过 user_id 关联人脸特征文件路径与人物资料记录">
         </div>
-        <img src="assets/images/profile-database.svg" width="660" height="420" loading="lazy" alt="Users linked by user_id to face embedding files and profile facts" data-en-alt="Users linked by user_id to face embedding files and profile facts" data-zh-alt="用户表通过 user_id 关联人脸特征文件路径与人物资料记录">
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section">
       <div class="container">

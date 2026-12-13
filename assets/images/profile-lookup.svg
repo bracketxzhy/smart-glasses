@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" width="660" height="420">
+  <g fill="none" stroke="#607ab3" stroke-width="2">
+    <path d="M255 210H300V116H346M300 210V310H346"/>
+    <path d="M332 108L346 116L332 124M332 302L346 310L332 318"/>
+  </g>
+  <g fill="#fff" stroke="#ced3dc" stroke-width="1.5">
+    <rect x="26" y="128" width="229" height="164" rx="8"/>
+    <rect x="346" y="34" width="288" height="164" rx="8"/>
+    <rect x="346" y="228" width="288" height="164" rx="8"/>
+    <path d="M26 187H255M346 93H634M346 287H634"/>
+  </g>
+  <g font-family="monospace" font-size="21" fill="#383d46">
+    <g font-weight="bold" font-size="24" fill="#14171d">
+      <text x="46" y="166">Users</text>
+      <text x="366" y="72">Face_Embeddings</text>
+      <text x="366" y="266">Profile_Facts</text>
+    </g>
+    <g fill="#2758ac">
+      <text x="46" y="218">user_id</text>
+      <text x="366" y="124">user_id</text>
+      <text x="366" y="318">user_id</text>
+    </g>
+    <text x="46" y="248">name</text>
+    <text x="46" y="278">introduction</text>
+    <text x="366" y="154">embedding_path</text>
+    <text x="366" y="184">created_at</text>
+    <text x="366" y="348">field, value</text>
+    <text x="366" y="378">checked_on</text>
+  </g>
+  <circle cx="255" cy="210" r="5" fill="#2758ac"/>
+</svg>
