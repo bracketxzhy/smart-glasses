@@ -143,7 +143,6 @@
     <section class="ant-feature">
       <div class="ant-feature-grid">
         <div class="ant-feature-copy">
-          <span class="ant-section-label mono" data-en="Hardware / 01" data-zh="硬件 / 01">Hardware / 01</span>
           <h2 data-en="Sense on the face. Compute nearby." data-zh="近眼感知，近端计算。">Sense on the face. Compute nearby.</h2>
           <p data-en="A lightweight XIAO ESP32-S3 sensing unit streams camera and audio data to local compute. The heavy models, database, and cooling stay off the wearer's head." data-zh="轻量级 XIAO ESP32-S3 感知单元将摄像头与音频数据流式传输至本地计算端。大模型、数据库与散热系统均不置于佩戴者头部。">A lightweight XIAO ESP32-S3 sensing unit streams camera and audio data to local compute. The heavy models, database, and cooling stay off the wearer's head.</p>
           <div class="ant-feature-list">
@@ -169,7 +168,6 @@
     <section class="ant-feature">
       <div class="ant-feature-grid">
         <div class="ant-feature-copy">
-          <span class="ant-section-label mono" data-en="Software / 02" data-zh="软件 / 02">Software / 02</span>
           <h2 data-en="Route the question before invoking the model." data-zh="先路由问题，再调用模型。">Route the question before invoking the model.</h2>
           <p data-en="Face recognition, object detection, grounded profile lookup, speech, and a local VLM share one pipeline. A rule-based router keeps simple tasks away from general-purpose inference." data-zh="人脸识别、物体检测、有据可依的人物资料查询、语音与本地 VLM 共用同一管线。基于规则的路由器使简单任务无需进入通用模型推理。">Face recognition, object detection, grounded profile lookup, speech, and a local VLM share one pipeline. A rule-based router keeps simple tasks away from general-purpose inference.</p>
           <div class="ant-feature-list"><span>YOLO11n</span><span>ArcFace · 512D</span><span>Qwen3.5-0.8B</span></div>
@@ -193,7 +191,6 @@
     <section class="ant-feature">
       <div class="ant-feature-grid">
         <div class="ant-feature-copy">
-          <span class="ant-section-label mono" data-en="Offline / 03" data-zh="离线 / 03">Offline / 03</span>
           <h2 data-en="No round trip. No hidden upload." data-zh="无需云端往返，亦无隐式上传。">No round trip. No hidden upload.</h2>
           <p data-en="The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface." data-zh="该运行时设计为完成部署后即可在无互联网环境下工作。画面由本地服务处理，人物资料类回答以 SQLite 数据为依据，VLM 访问仅限回环接口。">The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface.</p>
           <div class="ant-feature-list"><span>No cloud dependency</span><span>Localhost-only VLM</span><span>Explicit failures</span></div>
@@ -219,13 +216,11 @@
         <div class="ant-system-head mono"><span data-en="System map" data-zh="系统导览">System map</span><span data-en="02 architecture layers" data-zh="02 个架构层级">02 architecture layers</span></div>
         <div class="ant-path-grid">
           <a class="ant-path" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗">
-            <span class="mono">01 / HARDWARE</span>
             <h2 data-en="Inside the wearable" data-zh="可穿戴端内部">Inside the wearable</h2>
             <p data-en="Frame, camera, controller, power path, local Wi-Fi, and pocket compute in one compact architecture." data-zh="镜框、摄像头、控制器、供电链路、本地 Wi-Fi 与口袋式计算端构成紧凑架构。">Frame, camera, controller, power path, local Wi-Fi, and pocket compute in one compact architecture.</p>
             <span class="ant-path-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="ant-path" href="software.html" data-cursor-label-en="Open software" data-cursor-label-zh="打开软件页" data-cursor-symbol="↗">
-            <span class="mono">02 / SOFTWARE</span>
             <h2 data-en="Inside the runtime" data-zh="运行时内部">Inside the runtime</h2>
             <p data-en="Transport, intent routing, vision, speech, local memory, and VLM reasoning in one offline runtime." data-zh="传输、意图路由、视觉、语音、本地资料与 VLM 推理共同构成离线运行时。">Transport, intent routing, vision, speech, local memory, and VLM reasoning in one offline runtime.</p>
             <span class="ant-path-arrow" aria-hidden="true">↗</span>
@@ -293,7 +288,7 @@
         </nav>
       </div>
       <p class="ant-footer-wordmark">Offline</p>
-      <div class="ant-footer-bottom"><span>ECE 1110 · 2026</span><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div>
+      <div class="ant-footer-bottom"><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div>
     </div>
   </footer>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
