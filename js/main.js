@@ -5,13 +5,20 @@
   var body = document.body;
   var requested = new URLSearchParams(window.location.search).get("lang");
   var browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-  var currentLanguage = requested === "zh" || requested === "en"
-    ? requested
-    : (/^zh\b/i.test(browserLanguage) ? "zh" : "en");
+  var browserDefault = /^zh\b/i.test(browserLanguage) ? "zh" : "en";
+  var currentLanguage = requested === "zh" || requested === "en" ? requested : browserDefault;
 
   function translate(language) {
     currentLanguage = language;
     root.lang = language === "zh" ? "zh-CN" : "en";
+
+    document.querySelectorAll('a[href*=".html"]').forEach(function (link) {
+      var target = new URL(link.href);
+      if (target.origin !== location.origin) return;
+      if (language !== browserDefault) target.searchParams.set("lang", language);
+      else target.searchParams.delete("lang");
+      link.href = target.href;
+    });
 
     document.querySelectorAll("[data-en][data-zh]").forEach(function (element) {
       element.textContent = element.getAttribute("data-" + language);

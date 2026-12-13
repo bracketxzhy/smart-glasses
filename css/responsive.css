@@ -1,15 +1,28 @@
 @media (max-width: 1180px) {
   .ant-nav-shell {
-    grid-template-columns: minmax(190px, 1fr) auto auto;
     width: calc(100% - 48px);
     gap: 16px;
   }
   .ant-nav-links {
     gap: 18px;
   }
+  .site-header:not(.ant-header) .nav-shell {
+    width: calc(100% - 48px);
+    gap: 14px;
+  }
+  .site-header:not(.ant-header) .nav-links {
+    gap: 14px;
+  }
 }
 
 @media (max-width: 1100px) {
+  .nav-actions .github-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   .display { font-size: 74px; }
   .page-title { font-size: 68px; }
   .heading-2 { font-size: 44px; }
