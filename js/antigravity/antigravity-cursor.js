@@ -110,7 +110,7 @@ function initializeCursors() {
 
     host.addEventListener("mousemove", track);
     if (host.hasAttribute("data-film")) {
-      host.addEventListener("click", () => hide(true), { once: true });
+      host.addEventListener("click", () => hide(true));
     }
     host.addEventListener("mouseenter", show);
     host.addEventListener("mouseleave", hide);

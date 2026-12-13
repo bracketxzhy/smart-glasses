@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <title>Evaluation | Smart Glasses</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/antigravity.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/evaluation.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-title-en="Evaluation | Smart Glasses" data-title-zh="评估 | 智能眼镜">
@@ -44,11 +45,120 @@
     <div class="mobile-menu-bottom"><a class="button button-light" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</a><button class="text-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button></div>
   </div>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <h1 class="page-title" data-en="Evaluation" data-zh="评估">Evaluation</h1>
+  <main id="main" class="container">
+    <h1 data-en="Evaluation" data-zh="评估">Evaluation</h1>
+    <section class="demo-row">
+      <video controls playsinline preload="none" poster="assets/media/objects.webp" src="assets/media/objects.mp4" aria-labelledby="object-title"></video>
+      <div>
+        <h2 id="object-title" data-en="Object recognition" data-zh="物体识别">Object recognition</h2>
+        <p data-en="What’s in front of me? The glasses pick up the question, check the latest camera frame and identify the cup on the desk. A short answer gives the wearer the detail they asked for without describing the entire room." data-zh="“前面是什么？”眼镜接收到语音提问后，从最新一帧画面中识别出桌上的杯子。助手直接说出物品名称，无需逐一描述周围的陈设。">What’s in front of me? The glasses pick up the question, check the latest camera frame and identify the cup on the desk. A short answer gives the wearer the detail they asked for without describing the entire room.</p>
       </div>
+    </section>
+    <section class="demo-row">
+      <video controls playsinline preload="none" poster="assets/media/recognition.webp" src="assets/media/recognition.mp4" aria-labelledby="recognition-title"></video>
+      <div>
+        <h2 id="recognition-title" data-en="Face recognition" data-zh="人脸识别">Face recognition</h2>
+        <p data-en="The green box follows the face as the person moves. The name above it comes from matching facial features against an enrolled template. The label stays visible as the viewing angle changes." data-zh="画面中的绿框随人脸移动。系统将面部特征与已登记的模板比对，在框上方标出匹配的姓名。即使拍摄角度发生变化，画面中仍能看到同一姓名。">The green box follows the face as the person moves. The name above it comes from matching facial features against an enrolled template. The label stays visible as the viewing angle changes.</p>
+      </div>
+    </section>
+    <section class="demo-row">
+      <video controls playsinline preload="none" poster="assets/media/profile.webp" src="assets/media/profile.mp4" aria-labelledby="profile-title"></video>
+      <div>
+        <h2 id="profile-title" data-en="Face analysis and profile lookup" data-zh="人脸分析与资料查询">Face analysis and profile lookup</h2>
+        <p data-en="The wearer asks for an email address. Once the glasses match a face, the assistant looks up the corresponding profile and returns the saved address. The face identifies the record; the database supplies the answer." data-zh="佩戴者询问邮箱地址时，眼镜先通过人脸比对确定身份，助手再查询对应的人物档案，读出已登记的邮箱。人脸用来定位记录，答案来自资料库。">The wearer asks for an email address. Once the glasses match a face, the assistant looks up the corresponding profile and returns the saved address. The face identifies the record; the database supplies the answer.</p>
+      </div>
+    </section>
+
+    <section class="fusion">
+      <h2 data-en="Does fusion help with side views?" data-zh="多视角融合能改善侧脸识别吗？">Does fusion help with side views?</h2>
+      <p data-en="At ±75° and original brightness, a frontal template accepted 34 of 100 trials. Combining views raised that count to 94." data-zh="在原始亮度、左右 75° 的侧脸测试中，100 次验证里，仅用正脸模板通过了 34 次，多视角融合后通过了 94 次。">At ±75° and original brightness, a frontal template accepted 34 of 100 trials. Combining views raised that count to 94.</p>
+      <div class="key"><span data-en="Frontal only" data-zh="仅正脸登记">Frontal only</span><span data-en="Multi-view fusion" data-zh="多视角融合">Multi-view fusion</span></div>
+      <div class="plots">
+        <figure>
+          <h3 data-en="Head rotation" data-zh="人脸转角">Head rotation</h3>
+          <img src="assets/images/eval-yaw.svg" alt="Simulated acceptance by head angle" data-en-alt="Simulated acceptance by head angle" data-zh-alt="不同人脸转角下的模拟通过率">
+          <figcaption data-en="The curves are illustrative. In separate tests with 50 trials per angle, both methods passed every trial at ±40°. Fusion raised acceptance from 68% to 100% at −75° and from 0% to 88% at +75°." data-zh="曲线为模拟示意。独立测试中，每个角度测试 50 次，左右 40° 时两种方法全部通过。融合后，−75° 的通过率从 68% 升至 100%，+75° 从 0% 升至 88%。">The curves are illustrative. In separate tests with 50 trials per angle, both methods passed every trial at ±40°. Fusion raised acceptance from 68% to 100% at −75° and from 0% to 88% at +75°.</figcaption>
+        </figure>
+        <figure>
+          <h3 data-en="Simulated light at ±75°" data-zh="左右 75° 下的模拟光照">Simulated light at ±75°</h3>
+          <img src="assets/images/eval-light.svg" alt="Acceptance by relative brightness" data-en-alt="Acceptance by relative brightness" data-zh-alt="不同相对亮度下的通过率">
+          <figcaption data-en="Fusion gained 60 percentage points at original brightness. Doubling pixel values prevented detection in 52 of 100 trials, before matching could begin. The scale represents image brightness, not lux." data-zh="原始亮度下，融合使通过率提高了 60 个百分点。像素亮度加倍后，100 次中有 52 次在比对前就未检出人脸。横轴为像素亮度比例，并非环境照度。">Fusion gained 60 percentage points at original brightness. Doubling pixel values prevented detection in 52 of 100 trials, before matching could begin. The scale represents image brightness, not lux.</figcaption>
+        </figure>
+        <figure>
+          <h3 data-en="Camera roll · 0°–360°" data-zh="摄像头滚转 · 0°–360°">Camera roll · 0°–360°</h3>
+          <img src="assets/images/eval-roll.svg" alt="Acceptance by simulated camera roll" data-en-alt="Acceptance by simulated camera roll" data-zh-alt="不同模拟滚转角下的通过率">
+          <figcaption data-en="We rotated 20 profile images in 15° steps. Fusion kept acceptance at 95% from 0° through 45°. Neither method accepted upside-down images at 180°. The 360° point repeats 0°." data-zh="将 20 张侧脸图像每次旋转 15°。从 0° 到 45°，融合后的通过率保持在 95%。图像倒置至 180° 时，两种方法均未通过。360° 复用 0° 的结果。">We rotated 20 profile images in 15° steps. Fusion kept acceptance at 95% from 0° through 45°. Neither method accepted upside-down images at 180°. The 360° point repeats 0°.</figcaption>
+        </figure>
+      </div>
+      <p class="method" data-en="One virtual head, 480 roll trials and 1,000 paired angle and brightness trials. Both methods saw the same images, with 50 variations per angle and brightness condition. Fusion averaged normalized features from 0° and ±40°, excluding the test view, then normalized the result. A pass required a detected face and cosine distance ≤ 0.50. This measures same-person acceptance, not overall accuracy." data-zh="同一个虚拟人头，480 次滚转测试及 1,000 次转角与亮度配对测试。两种方法使用相同图像，每种转角和亮度条件下各做 50 次扰动。融合时从 0° 和左右 40° 中排除待测视角，将其余特征归一化、平均后再次归一化。检出人脸且余弦距离 ≤ 0.50 才算通过。这里衡量的是同人验证通过率，而非总体准确率。">One virtual head, 480 roll trials and 1,000 paired angle and brightness trials. Both methods saw the same images, with 50 variations per angle and brightness condition. Fusion averaged normalized features from 0° and ±40°, excluding the test view, then normalized the result. A pass required a detected face and cosine distance ≤ 0.50. This measures same-person acceptance, not overall accuracy.</p>
+    </section>
+
+    <section class="result" id="speech">
+      <div>
+        <h2 data-en="Audio submitted in under a second" data-zh="一秒内提交回答音频">Audio submitted in under a second</h2>
+        <p data-en="In 10 of 12 completed object queries, the Raspberry Pi 5 sent audio to the playback device within a second of the estimated end of speech. The median was 213.64 ms." data-zh="在 12 次已完成的物品问答中，从估计的说话结束时刻算起，树莓派 5 有 10 次在一秒内将回答音频提交给播放设备，中位耗时为 213.64 毫秒。">In 10 of 12 completed object queries, the Raspberry Pi 5 sent audio to the playback device within a second of the estimated end of speech. The median was 213.64 ms.</p>
+      </div>
+      <figure>
+        <h3 data-en="Time per request (ms)" data-zh="逐次耗时（毫秒）">Time per request (ms)</h3>
+        <div class="key"><span data-en="Before processing (est.)" data-zh="问答开始前（估算）">Before processing (est.)</span><span data-en="Processing to submission" data-zh="问答开始至提交">Processing to submission</span></div>
+        <img src="assets/images/eval-speech.svg" alt="Speech to audio submission, 12 trials">
+      </figure>
+    </section>
+    <section class="result" id="objects">
+      <div>
+        <h2 data-en="47.65 ms for a short answer" data-zh="物品短问，47.65 毫秒生成文本">47.65 ms for a short answer</h2>
+        <p data-en="Across 12 real scenes, the Pi returned a short object answer in a median of 47.65 ms. For three open-ended questions, the local vision model returned text in a median of 4.21 seconds. Both timings stop before speech synthesis." data-zh="树莓派在 12 次实景物品短问中，从问答开始到文本就绪的中位耗时为 47.65 毫秒。另有 3 次开放式视觉问答，本地视觉模型均返回文本，中位耗时 4.21 秒。两组计时均不含语音合成。">Across 12 real scenes, the Pi returned a short object answer in a median of 47.65 ms. For three open-ended questions, the local vision model returned text in a median of 4.21 seconds. Both timings stop before speech synthesis.</p>
+      </div>
+      <figure>
+        <h3 data-en="Object queries (ms) · P95 71.01" data-zh="物品短问（毫秒）· P95 71.01">Object queries (ms) · P95 71.01</h3>
+        <img src="assets/images/eval-objects.svg" alt="Object query times by request ID">
+        <h3 data-en="Local visual questions (s) · P95 5.64" data-zh="本地视觉问答（秒）· P95 5.64">Local visual questions (s) · P95 5.64</h3>
+        <img src="assets/images/eval-objects1.svg" alt="Visual query times by request ID">
+      </figure>
+    </section>
+    <section class="result" id="rotation">
+      <div>
+        <h2 data-en="Getting the camera angle right" data-zh="让画面方向与检测模型对齐">Getting the camera angle right</h2>
+        <p data-en="With a 90° clockwise rotation, YOLO11n detected the cup in all 15 frames of the same clip. Median inference time stayed near 46 ms in all four orientations. The second run used a new scene, so it tests different frames." data-zh="将同一段画面顺时针旋转 90° 后，YOLO11n 在全部 15 帧中都检出了杯子。四种方向的推理中位耗时均约为 46 毫秒。第二轮重新取景，使用的是另一组画面。">With a 90° clockwise rotation, YOLO11n detected the cup in all 15 frames of the same clip. Median inference time stayed near 46 ms in all four orientations. The second run used a new scene, so it tests different frames.</p>
+      </div>
+      <figure>
+        <h3 data-en="Cup detections · Same 15 frames" data-zh="杯子检出帧数 · 同一组 15 帧">Cup detections · Same 15 frames</h3>
+        <img src="assets/images/eval-rotation.svg" alt="Four clockwise rotations">
+        <h3 data-en="After correction · 15 new frames" data-zh="应用转正后 · 新采集的 15 帧">After correction · 15 new frames</h3>
+        <img src="assets/images/eval-rotation1.svg" alt="Second run after rotation">
+      </figure>
+    </section>
+    <section class="result" id="resource">
+      <div>
+        <h2 data-en="No throttling recorded under mixed load" data-zh="混合负载测试中未记录到降频">No throttling recorded under mixed load</h2>
+        <p data-en="Over three minutes of mixed activity and idle time, the actively cooled Pi 5 peaked at 65.55 °C. All 180 samples showed clear voltage and throttling flags, with at least 5,327 MiB of memory available." data-zh="在约三分钟的运行与待机交替测试中，采用主动散热的树莓派 5 最高温度为 65.55 °C。180 次采样均未出现欠压或降频标志，可用内存最低约为 5,327 MiB。">Over three minutes of mixed activity and idle time, the actively cooled Pi 5 peaked at 65.55 °C. All 180 samples showed clear voltage and throttling flags, with at least 5,327 MiB of memory available.</p>
+      </div>
+      <figure>
+        <h3 data-en="CPU utilization (%) · Time (s)" data-zh="CPU 占用率（%）· 时间（秒）">CPU utilization (%) · Time (s)</h3>
+        <img src="assets/images/eval-resource.svg" alt="CPU load over 180 seconds">
+        <h3 data-en="Processor temperature (°C) · Time (s)" data-zh="处理器温度（°C）· 时间（秒）">Processor temperature (°C) · Time (s)</h3>
+        <img src="assets/images/eval-resource1.svg" alt="Temperature over 180 seconds">
+      </figure>
+    </section>
+    <section class="result" id="windows">
+      <div>
+        <h2 data-en="90% less wait for object queries on Windows" data-zh="Windows 对照：物品短问等待时间缩短约 90%">90% less wait for object queries on Windows</h2>
+        <p data-en="On the same Windows PC, the hybrid system prepared the first audio segment for an object query in 14.31 ms, compared with 142.20 ms for the vision-language model alone. That nearly matched the specialist’s 13.74 ms while retaining support for open-ended visual questions." data-zh="在同一台 Windows 电脑上，物品短问从请求到首段音频就绪的中位耗时，纯视觉语言模型为 142.20 毫秒，混合架构仅需 14.31 毫秒，接近专用模块的 13.74 毫秒，同时仍能回答开放式视觉问题。">On the same Windows PC, the hybrid system prepared the first audio segment for an object query in 14.31 ms, compared with 142.20 ms for the vision-language model alone. That nearly matched the specialist’s 13.74 ms while retaining support for open-ended visual questions.</p>
+        <p class="method" data-en="Intel Core Ultra 7 155H · 10 warmed runs per supported task with fixed, decoded inputs and caching enabled. Times exclude recording, speech recognition and playback." data-zh="Intel Core Ultra 7 155H · 每个支持的组合预热后重复 10 次，使用预解码的固定输入，允许缓存。不含采集、语音识别与播放时间。">Intel Core Ultra 7 155H · 10 warmed runs per supported task with fixed, decoded inputs and caching enabled. Times exclude recording, speech recognition and playback.</p>
+      </div>
+      <figure>
+        <h3 data-en="First audio segment ready (ms)" data-zh="首段音频就绪（毫秒）">First audio segment ready (ms)</h3>
+        <div class="metrics">
+          <label><input type="radio" name="metric" value="median" checked><span data-en="Median" data-zh="中位数">Median</span></label>
+          <label><input type="radio" name="metric" value="p95"><span>P95</span></label>
+        </div>
+        <h3 data-en="Object query" data-zh="物品短问">Object query</h3>
+        <img src="assets/images/eval-object-median.svg" alt="Object query median">
+        <img src="assets/images/eval-object-p95.svg" alt="Object query P95">
+        <h3 data-en="General vision" data-zh="通用视觉">General vision</h3>
+        <img src="assets/images/eval-vision-median.svg" alt="General vision median">
+        <img src="assets/images/eval-vision-p95.svg" alt="General vision P95">
+      </figure>
     </section>
   </main>
 </body>

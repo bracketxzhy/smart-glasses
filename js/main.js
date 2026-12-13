@@ -201,21 +201,27 @@
     var source = film.getAttribute("data-video-src");
     var status = film.querySelector("[data-film-status]");
     film.addEventListener("click", function () {
+      if (film.classList.contains("is-playing")) return;
+      film.classList.remove("is-unavailable");
       var video = document.createElement("video");
       video.className = "demo-video";
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
-      video.addEventListener("error", function () {
+      function restoreCover() {
         video.remove();
         film.classList.remove("is-playing");
+      }
+      video.addEventListener("ended", restoreCover);
+      video.addEventListener("error", function () {
+        restoreCover();
         film.classList.add("is-unavailable");
         if (status) status.hidden = false;
       });
       video.src = source;
       film.appendChild(video);
       film.classList.add("is-playing");
-    }, { once: true });
+    });
   }
 
   var ribbon = document.querySelector(".ant-icon-ribbon");

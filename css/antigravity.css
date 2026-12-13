@@ -556,11 +556,8 @@ body {
 
 .background-prototype {
   width: 100%;
-  max-height: 640px;
-  object-fit: cover;
-  object-position: 50% 56%;
+  height: auto;
   border-radius: var(--ant-radius);
-  filter: grayscale(1);
 }
 
 .ant-manifesto-copy {
@@ -957,8 +954,44 @@ body {
 }
 
 .ant-use-cases-head {
-  max-width: 870px;
-  margin-left: max(72px, calc((100% - 1296px) / 2));
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  column-gap: 4%;
+  align-content: center;
+}
+
+.application-glasses {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+  width: 100%;
+}
+
+.ant-use-case-grid svg {
+  width: min(58%, 150px);
+  height: 92px;
+  margin: -18px auto 20px;
+  display: block;
+  fill: none;
+  stroke: var(--ant-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .application-scan {
+    animation: lens-scan 2s ease-in-out infinite alternate;
+  }
+  .ant-use-case-grid svg {
+    transition: transform .35s ease;
+  }
+  .ant-use-case-grid article:hover svg {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+@keyframes lens-scan {
+  to { transform: translateY(32px); }
 }
 
 .ant-use-cases-head > p {
@@ -984,7 +1017,7 @@ body {
 }
 
 .ant-use-case-grid h3 {
-  margin: 92px 0 18px;
+  margin: 0 0 18px;
   font-size: 25px;
   font-weight: 450;
   line-height: 1.15;
@@ -1016,7 +1049,7 @@ body {
   color: #9b9ba1;
 }
 
-.ant-research h2 {
+.ant-research-inner > h2 {
   max-width: 1050px;
   margin: 34px 0 82px;
   font-size: 58px;
@@ -1026,18 +1059,19 @@ body {
 
 .ant-research-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr) auto;
+  align-items: center;
   gap: 24px;
-  padding-top: 30px;
-  border-top: 1px solid #2f2f32;
+  padding-block: 30px;
+  border-block: 1px solid #2f2f32;
 }
 
-.ant-research-stats span,
+.ant-research-stats div span,
 .ant-research-stats strong {
   display: block;
 }
 
-.ant-research-stats span {
+.ant-research-stats div span {
   color: #99999f;
   font-size: 13px;
 }
@@ -1054,13 +1088,7 @@ body {
   grid-template-columns: 1fr auto;
   gap: 40px;
   align-items: end;
-  width: calc(100% - 144px);
-  max-width: 1296px;
-  margin: 0 auto 140px;
-  padding: 64px;
-  border-radius: 20px;
-  color: #fff;
-  background: #09090b;
+  padding-top: 42px;
 }
 
 .ant-download-copy {
@@ -1078,7 +1106,8 @@ body {
   line-height: 1.1;
 }
 
-.ant-download-card .ant-button-light {
+.ant-research-inner .ant-button-light {
+  width: fit-content;
   min-height: 48px;
   color: #121317;
   background: #fff;

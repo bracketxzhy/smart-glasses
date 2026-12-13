@@ -60,7 +60,7 @@
           <h2 class="heading-2" data-en="The work behind a prompt" data-zh="提问之前的那一步">The work behind a prompt</h2>
           <p class="lede" data-en="Most text and voice assistants wait for us to start the conversation. We have to notice what matters, put it into words and ask for help. Even when we speak instead of typing, the assistant only hears the details we think to mention." data-zh="使用常见的文字或语音助手时，我们得先注意到问题，再把眼前的情况说清楚，主动向 AI 求助。语音省去了打字的步骤，可我们没想到要说的细节，AI 也就无从得知。">Most text and voice assistants wait for us to start the conversation. We have to notice what matters, put it into words and ask for help. Even when we speak instead of typing, the assistant only hears the details we think to mention.</p>
         </div>
-        <img src="assets/images/printed-frame.webp" alt="Printed prototype of the smart glasses frame" data-en-alt="Printed prototype of the smart glasses frame" data-zh-alt="智能眼镜的打印镜框原型" class="background-prototype">
+        <img src="assets/images/glasses-prototype.jpg" width="1280" height="960" alt="White printed smart glasses frame with the camera module installed" data-en-alt="White printed smart glasses frame with the camera module installed" data-zh-alt="安装了摄像头模组的白色 3D 打印智能眼镜原型" class="background-prototype">
       </div>
     </section>
 
@@ -85,14 +85,63 @@
 
     <section id="applications" class="ant-use-cases">
       <div class="ant-use-cases-head">
+        <svg class="application-glasses" viewBox="0 0 440 260" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <defs>
+            <pattern id="sensor-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="6" cy="6" r="1" fill="#aebad0" stroke="none"/>
+            </pattern>
+          </defs>
+          <rect width="440" height="260" fill="url(#sensor-grid)" stroke="none"/>
+          <g transform="rotate(-10 220 130)">
+            <path fill="#edf0f6" d="M63 100 213 41Q243 30 273 54L295 74Q299 85 288 81L261 62Q242 50 222 60L80 124Z"/>
+            <path fill="#fff" d="M286 145 375 64Q395 46 413 69L427 101Q427 111 419 105L402 80Q395 72 385 84L308 173Z"/>
+            <path fill="#e3e7ed" d="M211 142 284 151 360 79 375 90 304 176 206 161Z"/>
+            <path fill="#fff" d="M56 97Q84 94 145 115L167 123Q185 118 203 133L222 133 301 153 304 174 211 151Q184 132 164 141L53 116Z"/>
+            <path fill="#eff5ff" fill-opacity=".8" d="M66 117Q70 186 113 193Q150 199 162 141ZM206 150Q205 212 251 218Q291 224 295 173Z"/>
+            <path stroke="#98b9f7" d="m93 152 13-14m-8 24 19-21m115 43 12-13m-6 23 18-20"/>
+            <path fill="#20232a" d="m46 94 39 6 2 32-40-8Z"/>
+            <ellipse cx="65" cy="113" rx="10" ry="11" fill="#4285f4" stroke="#fff" stroke-width="2"/>
+            <circle cx="68" cy="110" r="3" fill="#fff" stroke="none"/>
+            <path d="M276 155l14 4" stroke="#4285f4"/>
+          </g>
+          <g stroke="#4285f4" stroke-width="2">
+            <path d="M26 129v-12h12m55 0h12v12m0 37v12H93m-55 0H26v-12"/>
+            <path class="application-scan" d="M20 132h91"/>
+          </g>
+        </svg>
         <span class="ant-section-label mono" data-en="Applications" data-zh="应用场景">Applications</span>
         <h2 data-en="Designed for moments when a screen gets in the way." data-zh="为不便使用屏幕的场景而设计。">Designed for moments when a screen gets in the way.</h2>
         <p data-en="During a presentation or a field visit, the AI assistant can recognize people and read out relevant details while you keep your eyes on the scene." data-zh="在学术展示或实地走访时，AI 助手能识别眼前的人并播报相关信息，让你专注于现场交流。">During a presentation or a field visit, the AI assistant can recognize people and read out relevant details while you keep your eyes on the scene.</p>
       </div>
       <div class="ant-use-case-grid">
-        <article><span class="mono">01</span><h3 data-typewriter data-type-delay="200" data-en="Live explanation" data-zh="现场讲解">Live explanation</h3><p data-en="Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact." data-zh="在海报展示、实验室参观与学术演示中检索有据可依的背景信息，同时保持视线交流。">Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact.</p></article>
-        <article><span class="mono">02</span><h3 data-typewriter data-type-delay="200" data-en="Field context" data-zh="现场情境支持">Field context</h3><p data-en="Work where sending every camera frame to a cloud service is slow, unreliable, or undesirable." data-zh="在将每帧画面上传云端会导致速度慢、可靠性不足或不宜采用的环境中工作。">Work where sending every camera frame to a cloud service is slow, unreliable, or undesirable.</p></article>
-        <article><span class="mono">03</span><h3 data-typewriter data-type-delay="200" data-en="Voice-first access" data-zh="语音优先交互">Voice-first access</h3><p data-en="Keep answers audible when both hands are occupied and a phone or display would interrupt the task." data-zh="当双手被占用、手机或显示屏会中断任务时，仍可通过音频获得回答。">Keep answers audible when both hands are occupied and a phone or display would interrupt the task.</p></article>
+        <article>
+          <span class="mono">01</span>
+          <svg viewBox="0 0 140 90" aria-hidden="true">
+            <path fill="#e8f0ff" d="M22 22h76v45H52L34 80V67H22Z"/>
+            <path fill="white" d="M44 9h78v45h-12v13L91 54H44Z"/>
+            <path stroke="#4285f4" stroke-width="4" d="M60 25h45M60 38h28"/>
+          </svg>
+          <h3 data-typewriter data-type-delay="200" data-en="Live explanation" data-zh="现场讲解">Live explanation</h3><p data-en="Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact." data-zh="在海报展示、实验室参观与学术演示中检索有据可依的背景信息，同时保持视线交流。">Retrieve grounded context during poster sessions, lab visits, and academic demonstrations while maintaining eye contact.</p>
+        </article>
+        <article>
+          <span class="mono">02</span>
+          <svg viewBox="0 0 140 90" aria-hidden="true">
+            <path fill="#e8f0ff" d="m15 60 55-20 55 20-55 21Z"/>
+            <path fill="white" d="m15 49 55-20 55 20-55 21Z"/>
+            <path fill="#4285f4" d="M70 52S52 34 52 23a18 18 0 1 1 36 0q0 11-18 29Z"/>
+            <circle cx="70" cy="23" r="6" fill="white" stroke="none"/>
+          </svg>
+          <h3 data-typewriter data-type-delay="200" data-en="Field context" data-zh="现场情境支持">Field context</h3><p data-en="Work where sending every camera frame to a cloud service is slow, unreliable, or undesirable." data-zh="在将每帧画面上传云端会导致速度慢、可靠性不足或不宜采用的环境中工作。">Work where sending every camera frame to a cloud service is slow, unreliable, or undesirable.</p>
+        </article>
+        <article>
+          <span class="mono">03</span>
+          <svg viewBox="0 0 140 90" aria-hidden="true">
+            <rect x="53" y="6" width="34" height="50" rx="17" fill="#e8f0ff"/>
+            <path d="M43 39a27 27 0 0 0 54 0M70 66v14M57 80h26M54 26h7m-7 9h7m18-9h7m-7 9h7"/>
+            <path stroke="#4285f4" stroke-width="4" d="M12 34v8m9-20v32m9-26v20m80-20v20m9-26v32m9-20v8"/>
+          </svg>
+          <h3 data-typewriter data-type-delay="200" data-en="Voice-first access" data-zh="语音优先交互">Voice-first access</h3><p data-en="Keep answers audible when both hands are occupied and a phone or display would interrupt the task." data-zh="当双手被占用、手机或显示屏会中断任务时，仍可通过音频获得回答。">Keep answers audible when both hands are occupied and a phone or display would interrupt the task.</p>
+        </article>
       </div>
     </section>
   </main>

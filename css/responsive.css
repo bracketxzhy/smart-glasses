@@ -170,6 +170,15 @@
     width: calc(100% - 40px);
     margin-inline: auto;
   }
+  .ant-use-cases-head {
+    display: flex;
+    flex-direction: column;
+  }
+  .application-glasses {
+    order: 1;
+    max-width: 380px;
+    margin-top: 28px;
+  }
   .ant-use-case-grid {
     grid-template-columns: 1fr;
     margin-top: 48px;
@@ -185,7 +194,7 @@
     padding: 34px 28px;
     border-radius: 18px;
   }
-  .ant-research h2 {
+  .ant-research-inner > h2 {
     margin: 26px 0 52px;
     font-size: 36px;
   }
@@ -194,15 +203,11 @@
   }
   .ant-download-card {
     grid-template-columns: 1fr;
-    width: calc(100% - 40px);
-    margin-bottom: 80px;
-    padding: 34px 28px;
+    gap: 24px;
+    padding-top: 30px;
   }
   .ant-download-copy h2 {
     font-size: 34px;
-  }
-  .ant-download-card .ant-button-light {
-    width: fit-content;
   }
   .ant-footer-wordmark {
     margin-top: 100px;
@@ -327,10 +332,7 @@
     min-height: 230px;
     padding: 24px;
   }
-  .ant-use-case-grid h3 {
-    margin-top: 60px;
-  }
-  .ant-research h2,
+  .ant-research-inner > h2,
   .ant-download-copy h2 {
     font-size: 30px;
   }
