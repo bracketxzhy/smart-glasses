@@ -206,7 +206,6 @@
   }
   .ant-footer-wordmark {
     margin-top: 100px;
-    font-size: 122px;
   }
   .ant-footer-top {
     align-items: flex-start;
@@ -334,9 +333,6 @@
   .ant-research h2,
   .ant-download-copy h2 {
     font-size: 30px;
-  }
-  .ant-footer-wordmark {
-    font-size: 86px;
   }
   .ant-footer-bottom {
     flex-direction: column;

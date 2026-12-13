@@ -1129,12 +1129,16 @@ body {
   font-size: 14px;
 }
 
+.ant-footer .container {
+  container-type: inline-size;
+}
+
 .ant-footer-wordmark {
   margin: 150px 0 58px;
   color: var(--ant-ink);
-  font-size: 210px;
+  font-size: min(210px, 14cqi);
   font-weight: 450;
-  line-height: 0.72;
+  line-height: 1;
   letter-spacing: 0;
 }
 
