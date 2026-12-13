@@ -53,8 +53,10 @@
 
   function prepareTyping() {
     typingObserver.disconnect();
-    document.querySelectorAll("[data-typewriter]").forEach(function (heading) {
+    var headings = document.querySelectorAll("[data-typewriter]");
+    headings.forEach(function (heading) {
       clearTimeout(heading._typingTimer);
+      heading.classList.remove("is-typing", "is-typed");
       var lines = heading.querySelectorAll(".ant-hero-title-line");
       var parts = lines.length ? Array.from(lines) : [heading];
       var label = parts.map(function (part) { return part.textContent; }).join(currentLanguage === "zh" ? "" : " ");
@@ -79,19 +81,42 @@
         });
         part.replaceChildren(fragment);
       });
-      if (!motion.matches) typingObserver.observe(heading);
+    });
+    if (motion.matches || !headings.length) return;
+    // Finish font substitution and line breaking before revealing the first glyph.
+    document.fonts.ready.then(function () {
+      if (motion.matches) return;
+      headings.forEach(function (heading) { typingObserver.observe(heading); });
     });
   }
+
+  function positionCaret(heading, glyph) {
+    var rect = glyph.getBoundingClientRect();
+    var box = heading.getBoundingClientRect();
+    heading.style.setProperty("--caret-x", rect.right - box.left + "px");
+    heading.style.setProperty("--caret-y", rect.top + rect.height / 2 - box.top + "px");
+  }
+
+  window.addEventListener("resize", function () {
+    document.querySelectorAll("[data-typewriter].is-typed, [data-typewriter].is-typing").forEach(function (heading) {
+      var visible = heading.querySelectorAll(".ant-glyph.is-visible");
+      positionCaret(heading, visible[visible.length - 1]);
+    });
+  });
 
   function startTypewriter(heading) {
     var glyphs = heading.querySelectorAll(".ant-glyph");
     var interval = Number(heading.dataset.typeSpeed) || 50;
     var index = 0;
     function typeNext() {
-      if (index) glyphs[index - 1].classList.remove("has-caret");
-      glyphs[index++].classList.add("is-visible", "has-caret");
+      var glyph = glyphs[index++];
+      glyph.classList.add("is-visible");
+      positionCaret(heading, glyph);
+      if (index === 1) heading.classList.add("is-typing");
       if (index < glyphs.length) {
         heading._typingTimer = setTimeout(typeNext, interval);
+      } else {
+        heading.classList.replace("is-typing", "is-typed");
       }
     }
     heading._typingTimer = setTimeout(typeNext, Number(heading.dataset.typeDelay) || 0);

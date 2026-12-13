@@ -593,23 +593,25 @@ body {
   letter-spacing: 0;
 }
 
-.ant-glyph {
-  visibility: hidden;
-}
-
-.ant-glyph.is-visible {
-  visibility: visible;
-}
-
-.ant-glyph.has-caret {
+[data-typewriter] {
   position: relative;
 }
 
-.ant-glyph.has-caret::after {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-typewriter]:not(.is-typing, .is-typed) {
+    opacity: 0;
+  }
+}
+
+.ant-glyph:not(.is-visible) {
+  opacity: 0;
+}
+
+[data-typewriter]:is(.is-typing, .is-typed)::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: calc(100% + 0.07em);
+  top: var(--caret-y);
+  left: calc(var(--caret-x) + 0.07em);
   transform: translateY(-50%);
   width: max(3px, 0.12em);
   height: 1em;
@@ -618,12 +620,11 @@ body {
   pointer-events: none;
 }
 
-.ant-hero-title-line:last-child .has-caret:last-child::after {
+.ant-hero-title.is-typed::after {
   animation: ant-caret-fade 0.5s forwards;
 }
 
-h2 .has-caret:last-child::after,
-h3 .has-caret:last-child::after {
+[data-typewriter].is-typed:not(.ant-hero-title)::after {
   animation: ant-blink 0.9s steps(1) infinite;
 }
 
