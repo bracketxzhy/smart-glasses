@@ -186,23 +186,27 @@
     <section class="ant-feature">
       <div class="ant-feature-grid">
         <div class="ant-feature-copy">
-          <h2 data-en="No round trip. No hidden upload." data-zh="无需云端往返，亦无隐式上传。">No round trip. No hidden upload.</h2>
-          <p data-en="The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface." data-zh="该运行时设计为完成部署后即可在无互联网环境下工作。画面由本地服务处理，人物资料类回答以 SQLite 数据为依据，VLM 访问仅限回环接口。">The runtime is designed to work after setup without Internet. Frames are processed by local services, profile answers are grounded in SQLite, and VLM access is restricted to the loopback interface.</p>
-          <div class="ant-feature-list"><span>No cloud dependency</span><span>Localhost-only VLM</span><span>Explicit failures</span></div>
-          <a class="ant-link" href="software.html#runtime" data-cursor-label-en="Explore offline stack" data-cursor-label-zh="了解离线软件栈" data-cursor-symbol="↗"><span data-en="Explore the offline stack" data-zh="了解离线软件栈">Explore the offline stack</span><span class="ant-arrow" aria-hidden="true">→</span></a>
+          <h2 data-en="Local profile database" data-zh="本地人物资料库">Local profile database</h2>
+          <p data-en="When the glasses recognize someone, the AI assistant uses their ID to look up their profile in SQLite. Ask about their research, and the assistant can answer from saved records, even offline." data-zh="眼镜认出已登记的人后，AI 助手会根据用户 ID 在本地 SQLite 数据库中查找对应资料。比如你问“他研究什么？”，助手就能查阅记录，离线作答。">When the glasses recognize someone, the AI assistant uses their ID to look up their profile in SQLite. Ask about their research, and the assistant can answer from saved records, even offline.</p>
+          <div class="ant-feature-list">
+            <span>SQLite</span>
+            <span data-en="Face matching" data-zh="人脸比对">Face matching</span>
+            <span data-en="Source tracking" data-zh="来源追溯">Source tracking</span>
+          </div>
+          <a class="ant-link" href="software.html#database"><span data-en="Explore the database" data-zh="了解数据库">Explore the database</span><span class="ant-arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="ant-feature-media ant-feature-media-build">
-          <img src="assets/images/printed-frame.webp" width="1800" height="1350" loading="lazy" alt="Printed smart glasses frame prototype on a table" data-en-alt="Printed smart glasses frame prototype on a table" data-zh-alt="桌面上的智能眼镜镜框打印原型">
-          <span class="ant-media-caption mono" data-en="Physical prototype / PETG-LW" data-zh="实体原型 / PETG-LW">Physical prototype / PETG-LW</span>
+        <a class="ant-feature-media ant-feature-media-software" href="software.html#database" aria-label="Explore the database" data-en-label="Explore the database" data-zh-label="了解数据库">
+          <img src="assets/images/profile-database.svg" width="660" height="420" loading="lazy" alt="Database relationships between users, face embeddings and profile facts" data-en-alt="Database relationships between users, face embeddings and profile facts" data-zh-alt="用户、人脸特征与人物资料三张表的关联关系">
+          <span class="ant-media-caption mono" data-en="SQLite schema" data-zh="SQLite 表结构">SQLite schema</span>
           <div class="custom-cursor-wrapper" data-custom-cursor-wrapper data-cursor-floating>
             <div class="custom-cursor" data-cursor>
               <div class="cursor-content">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                <span data-en="Prototype" data-zh="原型">Prototype</span>
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5 14 13 6M7 6h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-en="Explore the database" data-zh="了解数据库">Explore the database</span>
               </div>
             </div>
           </div>
-        </div>
+        </a>
       </div>
     </section>
 
