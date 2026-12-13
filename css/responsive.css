@@ -1,3 +1,13 @@
+@media (min-width: 821px) and (max-width: 1300px) {
+  .photo-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 14px;
+    padding: 10px;
+  }
+  .photo-panel.is-contain img { height: calc(100% - 90px); }
+}
+
 @media (max-width: 1180px) {
   .ant-nav-shell {
     width: calc(100% - 48px);
@@ -262,7 +272,7 @@
   .page-hero { padding: 62px 0 48px; }
   .page-title { margin-top: 30px; font-size: 54px; }
   .hardware-gallery { grid-template-columns: 1fr; }
-  .photo-panel { min-height: 350px; }
+  .photo-panel { min-height: 350px; aspect-ratio: 4 / 3; width: 100%; }
   .architecture-list { grid-template-columns: 1fr; }
   .benchmark-grid { grid-template-columns: 1fr 1fr; }
   .callout { grid-template-columns: 38px 1fr; }
@@ -360,6 +370,7 @@
   }
   .figure-caption { display: grid; }
   .photo-panel { min-height: 280px; }
+  .photo-panel.is-contain img { height: calc(100% - 94px); }
   .photo-caption { display: grid; }
   .benchmark-grid { grid-template-columns: 1fr; }
   .footer-bottom { display: grid; }
