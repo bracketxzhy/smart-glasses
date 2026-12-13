@@ -50,16 +50,30 @@
   }
 
   var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var applicationQueue = [];
   var typingObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       typingObserver.unobserve(entry.target);
-      startTypewriter(entry.target);
+      if (entry.target.closest(".ant-use-case-grid")) {
+        applicationQueue.push(entry.target);
+        if (applicationQueue.length === 1) typeApplication();
+      } else {
+        startTypewriter(entry.target);
+      }
     });
   }, { threshold: 0.2 });
 
+  function typeApplication() {
+    startTypewriter(applicationQueue[0], function () {
+      applicationQueue.shift();
+      if (applicationQueue.length) typeApplication();
+    });
+  }
+
   function prepareTyping() {
     typingObserver.disconnect();
+    applicationQueue.length = 0;
     var headings = document.querySelectorAll("[data-typewriter]");
     headings.forEach(function (heading) {
       clearTimeout(heading._typingTimer);
@@ -111,7 +125,7 @@
     });
   });
 
-  function startTypewriter(heading) {
+  function startTypewriter(heading, onComplete) {
     var glyphs = heading.querySelectorAll(".ant-glyph");
     var interval = Number(heading.dataset.typeSpeed) || 50;
     var index = 0;
@@ -124,6 +138,7 @@
         heading._typingTimer = setTimeout(typeNext, interval);
       } else {
         heading.classList.replace("is-typing", "is-typed");
+        if (onComplete) onComplete();
       }
     }
     heading._typingTimer = setTimeout(typeNext, Number(heading.dataset.typeDelay) || 0);
