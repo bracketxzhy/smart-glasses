@@ -503,7 +503,7 @@ body {
 }
 
 .ant-manifesto {
-  padding: 317px 0 302px;
+  padding: 317px 0 180px;
   overflow: hidden;
 }
 
@@ -619,6 +619,66 @@ body {
 @keyframes ant-blink {
   50% { opacity: 0; }
 }
+
+.demo-preview {
+  width: calc(100% - 144px);
+  max-width: 1296px;
+  margin: 0 auto 75px;
+  color: var(--ant-ink);
+}
+
+.demo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 54px;
+}
+
+.demo-heading h2, .demo-previews h3 {
+  margin: 0;
+  font-weight: 450;
+  line-height: 1.12;
+}
+
+.demo-heading h2 { font-size: 44px; }
+.demo-heading .ant-button { min-height: 46px; padding-inline: 26px; font-size: 16px; }
+.demo-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
+}
+
+.demo-previews a { position: relative; display: flex; flex-direction: column; }
+.demo-previews a + a::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -8.33%;
+  border-left: 1px solid #ececef;
+}
+
+.demo-previews img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.demo-previews a:first-child img { object-position: right center; }
+.demo-previews h3 { font-size: 27px; margin: 22px 0 18px; text-wrap: balance; }
+.demo-previews span { color: var(--ant-muted); font-size: 15px; }
+.demo-previews span:first-of-type { margin-top: auto; }
+.demo-previews span:last-child { margin-top: 12px; }
+.demo-previews span:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 2px 10px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.demo-previews a:is(:hover, :focus-visible) span:last-child { color: #000; text-decoration: underline; }
 
 .ant-feature {
   padding: 105px 0;

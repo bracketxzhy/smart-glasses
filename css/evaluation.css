@@ -34,7 +34,7 @@ section { padding-block: 76px; border-top: 1px solid var(--line); scroll-margin-
   grid-template-columns: 55% 1fr;
   gap: 7%;
 }
-.demo-row:first-of-type { padding-top: 0; border: 0; }
+main > section:first-of-type { padding-top: 0; border: 0; }
 video { width: 100%; max-height: 560px; object-fit: contain; background: #000; border-radius: 8px; }
 video[src$="objects.mp4"] { aspect-ratio: 16 / 9; }
 video[src$="recognition.mp4"] { aspect-ratio: 4 / 3; }

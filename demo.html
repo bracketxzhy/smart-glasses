@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Demo | Smart Glasses</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,400..700,0..100&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/antigravity.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/evaluation.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-title-en="Demo | Smart Glasses" data-title-zh="演示 | 智能眼镜">
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Smart Glasses home"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Smart Glasses" data-zh="智能眼镜">Smart Glasses</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a>
+        <a class="nav-link" href="demo.html" aria-current="page" data-en="Demo" data-zh="演示">Demo</a>
+        <a class="nav-link" href="background.html" data-en="Background" data-zh="项目背景">Background</a>
+        <a class="nav-link" href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a>
+        <a class="nav-link" href="software.html" data-en="Software" data-zh="软件">Software</a>
+        <a class="nav-link" href="evaluation.html" data-en="Evaluation" data-zh="评估">Evaluation</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-button github-button" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span></a>
+        <button class="icon-button lang-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button>
+        <button class="icon-button mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu" data-en-label="Open menu" data-zh-label="打开菜单"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" data-mobile-menu>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a>
+      <a href="demo.html" aria-current="page" data-en="Demo" data-zh="演示">Demo</a>
+      <a href="background.html" data-en="Background" data-zh="项目背景">Background</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="evaluation.html" data-en="Evaluation" data-zh="评估">Evaluation</a>
+    </nav>
+    <div class="mobile-menu-bottom"><a class="button button-light" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</a><button class="text-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button></div>
+  </div>
+
+  <main id="main" class="container">
+    <h1 data-en="Demo" data-zh="演示">Demo</h1>
+    <section class="demo-row" id="objects">
+      <video controls playsinline preload="none" poster="assets/media/objects.webp" src="assets/media/objects.mp4" aria-labelledby="object-title"></video>
+      <div>
+        <h2 id="object-title" data-en="Object recognition" data-zh="物体识别">Object recognition</h2>
+        <p data-en="“What’s in front of me?” The glasses identify the cup on the desk and answer aloud." data-zh="“前面是什么？”眼镜识别出桌上的杯子，并语音回答。">“What’s in front of me?” The glasses identify the cup on the desk and answer aloud.</p>
+      </div>
+    </section>
+    <section class="demo-row" id="recognition">
+      <video controls playsinline preload="none" poster="assets/media/recognition.webp" src="assets/media/recognition.mp4" aria-labelledby="recognition-title"></video>
+      <div>
+        <h2 id="recognition-title" data-en="Face recognition" data-zh="人脸识别">Face recognition</h2>
+        <p data-en="The glasses match the face to a saved template and keep the name in view as the person turns." data-zh="眼镜比对人脸模板，人物转头时仍能显示匹配的姓名。">The glasses match the face to a saved template and keep the name in view as the person turns.</p>
+      </div>
+    </section>
+    <section class="demo-row" id="profile">
+      <video controls playsinline preload="none" poster="assets/media/profile.webp" src="assets/media/profile.mp4" aria-labelledby="profile-title"></video>
+      <div>
+        <h2 id="profile-title" data-en="Face analysis and profile lookup" data-zh="人脸分析与资料查询">Face analysis and profile lookup</h2>
+        <p data-en="After matching the face, the assistant retrieves the email address from the saved profile." data-zh="人脸匹配后，助手从对应档案中查出邮箱地址。">After matching the face, the assistant retrieves the email address from the saved profile.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
