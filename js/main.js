@@ -199,29 +199,23 @@
   var film = document.querySelector("[data-film]");
   if (film) {
     var source = film.getAttribute("data-video-src");
-    var playButton = film.querySelector("[data-play]");
     var status = film.querySelector("[data-film-status]");
-
-    fetch(source, { method: "HEAD", cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Demo media unavailable");
-        if (playButton) {
-          playButton.addEventListener("click", function () {
-            var video = document.createElement("video");
-            video.className = "demo-video";
-            video.src = source;
-            video.controls = true;
-            video.autoplay = true;
-            video.playsInline = true;
-            film.appendChild(video);
-            film.classList.add("is-playing");
-          });
-        }
-      })
-      .catch(function () {
+    film.addEventListener("click", function () {
+      var video = document.createElement("video");
+      video.className = "demo-video";
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.addEventListener("error", function () {
+        video.remove();
+        film.classList.remove("is-playing");
         film.classList.add("is-unavailable");
         if (status) status.hidden = false;
       });
+      video.src = source;
+      film.appendChild(video);
+      film.classList.add("is-playing");
+    }, { once: true });
   }
 
   var ribbon = document.querySelector(".ant-icon-ribbon");

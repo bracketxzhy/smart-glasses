@@ -77,7 +77,7 @@
     <section class="section section-soft" id="runtime">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="mono eyebrow" data-en="Runtime modules" data-zh="运行时模块">Runtime modules</span><h2 class="heading-2" data-en="Each module has one job." data-zh="每个模块各司其职。">Each module has one job.</h2></div>
+          <div><h2 class="heading-2" data-en="Each module has one job." data-zh="每个模块各司其职。">Each module has one job.</h2></div>
           <p class="lede" data-en="The implementation is deliberately modular: transport, routing, perception, knowledge access, speech, and control can be inspected and tested independently before they are evaluated as one system." data-zh="实现刻意保持模块化：传输、路由、感知、资料访问、语音与控制均可独立检查和测试，然后再作为完整系统进行评估。">The implementation is deliberately modular: transport, routing, perception, knowledge access, speech, and control can be inspected and tested independently before they are evaluated as one system.</p>
         </div>
         <div class="module-grid reveal">
@@ -121,7 +121,6 @@
     <div id="database">
       <section class="container section database-layout reveal">
             <div>
-              <span class="mono eyebrow" data-en="02 / Feature fusion" data-zh="02 / 特征融合">02 / Feature fusion</span>
               <h2 class="heading-2" data-en="Five views, still 512 dimensions" data-zh="五个视角，依然是 512 维">Five views, still 512 dimensions</h2>
               <p class="lede" data-en="The same face model encodes every accepted view. We scale each vector to unit length, average matching coordinates, then normalize the result again." data-zh="使用同一个人脸模型为每张通过检查的照片提取向量。先把每个向量的长度调整为 1，再将相同位置的数字分别取平均，最后把结果再次归一化。">The same face model encodes every accepted view. We scale each vector to unit length, average matching coordinates, then normalize the result again.</p>
             </div>
@@ -133,7 +132,6 @@
       </section>
       <section class="container database-layout db-schema reveal">
             <div>
-              <span class="mono eyebrow" data-en="03 / Proposed SQLite schema" data-zh="03 / SQLite 表结构设计">03 / Proposed SQLite schema</span>
               <h2 class="heading-2" data-en="One template per person" data-zh="一人一个模板">One template per person</h2>
               <p class="lede" data-en="Two people can share a name. A primary key (PK) gives each person a unique ID. In the template table, that ID is also a foreign key (FK) pointing back to the person." data-zh="两个人可以同名，但主键（PK）为每个人分配唯一编号。在模板表中，这个编号同时也是外键（FK），指向人员表中对应的那个人。">Two people can share a name. A primary key (PK) gives each person a unique ID. In the template table, that ID is also a foreign key (FK) pointing back to the person.</p>
               <p class="lede" data-en="Making the ID the template’s primary key prevents a second template for the same person. The BLOB field stores the vector as binary data." data-zh="模板表把人员编号设为主键，确保同一人最多只有一条模板记录。BLOB 字段以二进制形式保存向量。">Making the ID the template’s primary key prevents a second template for the same person. The BLOB field stores the vector as binary data.</p>
@@ -147,7 +145,6 @@
       <section class="section-compact section-soft">
         <div class="container database-layout reveal">
           <div>
-            <span class="mono eyebrow" data-en="Current prototype / Offline lookup" data-zh="当前原型 / 离线查询">Current prototype / Offline lookup</span>
             <h2 class="heading-2" data-en="Local profile database" data-zh="本地人物资料库">Local profile database</h2>
             <figure class="profile-example">
               <img src="assets/images/profile-example.webp" width="640" height="712" loading="lazy" alt="Donald Trump" data-en-alt="Donald Trump" data-zh-alt="唐纳德·特朗普">
@@ -170,7 +167,7 @@
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="mono eyebrow" data-en="Architecture comparison" data-zh="架构比较">Architecture comparison</span><h2 class="heading-2" data-en="One router combines specialized speed with VLM flexibility." data-zh="统一路由器兼顾专用模型的效率与 VLM 的灵活性。">One router combines specialized speed with VLM flexibility.</h2></div>
+          <div><h2 class="heading-2" data-en="One router combines specialized speed with VLM flexibility." data-zh="统一路由器兼顾专用模型的效率与 VLM 的灵活性。">One router combines specialized speed with VLM flexibility.</h2></div>
           <p class="lede" data-en="The project evaluates a VLM-only baseline, a task-specific modular pipeline, and a hybrid router. The hybrid uses specialized paths for identity, profiles, and objects, then invokes the VLM for open visual questions." data-zh="项目比较纯 VLM 基线、专用模块化管线与混合路由架构。混合路径使用专用模型处理身份、人物资料和物体任务，再将开放式视觉问题交给 VLM。">The project evaluates a VLM-only baseline, a task-specific modular pipeline, and a hybrid router. The hybrid uses specialized paths for identity, profiles, and objects, then invokes the VLM for open visual questions.</p>
         </div>
         <div class="architecture-list reveal">
@@ -181,7 +178,7 @@
       </div>
     </section>
 
-    <section class="closing"><div class="container closing-inner reveal"><div><span class="mono eyebrow" data-en="Next layer" data-zh="下一部分">Next layer</span><h2 data-en="Inspect the components that make the split physical." data-zh="查看将分离式架构落到实体的各项组件。">Inspect the components that make the split physical.</h2></div><div class="closing-copy"><p data-en="The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit." data-zh="硬件页记录镜框、感知板、摄像头、本地 Wi-Fi 传输、供电链路与口袋计算端。">The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit.</p><a class="button button-dark" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗"><span data-en="Open hardware architecture" data-zh="查看硬件架构">Open hardware architecture</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
+    <section class="closing"><div class="container closing-inner reveal"><div><h2 data-en="Inspect the components that make the split physical." data-zh="查看将分离式架构落到实体的各项组件。">Inspect the components that make the split physical.</h2></div><div class="closing-copy"><p data-en="The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit." data-zh="硬件页记录镜框、感知板、摄像头、本地 Wi-Fi 传输、供电链路与口袋计算端。">The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit.</p><a class="button button-dark" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗"><span data-en="Open hardware architecture" data-zh="查看硬件架构">Open hardware architecture</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Offline / Smart Glasses" data-zh="离线 / 智能眼镜">Offline / Smart Glasses</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html" data-en="Overview" data-zh="概览">Overview</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a><a href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer">GitHub</a></nav></div><p class="footer-wordmark">SOFTWARE</p><div class="footer-bottom mono"><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div></div></footer>

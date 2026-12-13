@@ -46,6 +46,7 @@ function initializeCursors() {
     };
 
     const show = (event) => {
+      if (host.matches(".is-playing, .is-unavailable")) return;
       if (!hasFinePointer() || active || isOverHeader(event.clientX, event.clientY)) return;
       active = true;
       host.style.cursor = "none";
@@ -108,6 +109,9 @@ function initializeCursors() {
     };
 
     host.addEventListener("mousemove", track);
+    if (host.hasAttribute("data-film")) {
+      host.addEventListener("click", () => hide(true), { once: true });
+    }
     host.addEventListener("mouseenter", show);
     host.addEventListener("mouseleave", hide);
     document.addEventListener("mousemove", resetSuppression, { passive: true });
