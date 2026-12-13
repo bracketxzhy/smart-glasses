@@ -198,7 +198,13 @@
 
   var film = document.querySelector("[data-film]");
   if (film) {
-    var source = film.getAttribute("data-video-src");
+    function introSource() {
+      var connection = navigator.connection;
+      var slow = connection && (connection.saveData || connection.downlink < 2 ||
+        ["slow-2g", "2g", "3g"].includes(connection.effectiveType));
+      var compact = window.matchMedia("(max-width: 768px)").matches || slow;
+      return compact && film.dataset.videoSmall ? film.dataset.videoSmall : film.dataset.videoSrc;
+    }
     var status = film.querySelector("[data-film-status]");
     var sound = film.querySelector(".film-sound");
     sound.addEventListener("click", function () {
@@ -225,7 +231,7 @@
         if (status) status.hidden = false;
       }
       video.addEventListener("error", showError);
-      video.src = source;
+      video.src = introSource();
       film.appendChild(video);
       film.classList.add("is-playing");
       video.play().catch(showError);
