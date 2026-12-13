@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/antigravity/antigravity-cursor.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pi-board.js"></script>
 </head>
 <body data-title-en="Hardware | Offline Smart Glasses" data-title-zh="硬件 | 离线智能眼镜" data-description-en="Hardware architecture and bill of materials for the offline smart glasses prototype." data-description-zh="离线智能眼镜原型的硬件架构与物料清单。">
   <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -106,10 +107,24 @@
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="mono eyebrow" data-en="Bill of materials" data-zh="物料清单">Bill of materials</span><h2 class="heading-2" data-en="Models, roles, and system fit." data-zh="型号、职责与系统匹配。">Models, roles, and system fit.</h2></div>
-          <p class="lede" data-en="Each component has a focused role in the wearable-to-pocket split: capture, transfer, local inference, power, cooling, and audio feedback." data-zh="每个组件在眼镜端到口袋计算端的分工中承担明确职责：采集、传输、本地推理、供电、散热与音频反馈。">Each component has a focused role in the wearable-to-pocket split: capture, transfer, local inference, power, cooling, and audio feedback.</p>
+          <h2 class="heading-2" data-en="Inside Raspberry Pi 5" data-zh="树莓派 5 的硬件子系统">Inside Raspberry Pi 5</h2>
+          <p class="lede" data-en="The glasses send images and audio over local Wi-Fi. The Raspberry Pi 5 processes both streams and runs the AI models in your pocket." data-zh="眼镜通过本地 Wi-Fi 发送图像和音频。口袋里的树莓派 5 负责处理这两路数据，并在本地运行 AI 模型。">The glasses send images and audio over local Wi-Fi. The Raspberry Pi 5 processes both streams and runs the AI models in your pocket.</p>
         </div>
-        <div class="table-wrap reveal">
+        <figure class="pi-board" id="pi-board">
+          <canvas aria-label="Raspberry Pi 5" tabindex="0"></canvas>
+          <svg aria-hidden="true"></svg>
+          <figcaption>
+            <span data-part="radio"><b data-en="Wireless" data-zh="无线通信">Wireless</b>Wi-Fi / Bluetooth</span>
+            <span data-part="cpu"><b data-en="Compute" data-zh="本地计算">Compute</b>BCM2712</span>
+            <span data-part="power"><b data-en="Power" data-zh="供电">Power</b>USB-C</span>
+            <span data-part="gpio"><b data-en="Expansion" data-zh="扩展接口">Expansion</b>40-pin GPIO</span>
+            <span data-part="usb"><b data-en="Peripherals" data-zh="外设连接">Peripherals</b>USB 2.0 / 3.0</span>
+            <span data-part="lan"><b data-en="Networking" data-zh="有线网络">Networking</b>Gigabit Ethernet</span>
+          </figcaption>
+        </figure>
+        <details class="pi-materials">
+          <summary data-en="Bill of materials" data-zh="物料清单">Bill of materials</summary>
+          <div class="table-wrap">
           <table class="spec-table">
             <thead><tr><th data-en="Subsystem" data-zh="子系统">Subsystem</th><th data-en="Model / specification" data-zh="型号 / 规格">Model / specification</th><th data-en="Role" data-zh="职责">Role</th><th data-en="Status" data-zh="状态">Status</th></tr></thead>
             <tbody>
@@ -125,7 +140,8 @@
               <tr><td data-en="Pocket power" data-zh="口袋供电">Pocket power</td><td>USB-C PD · 20 W</td><td data-en="Compact host power" data-zh="紧凑计算端供电">Compact host power</td><td><span class="status" data-en="Selected" data-zh="已选定">Selected</span></td></tr>
             </tbody>
           </table>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
 
