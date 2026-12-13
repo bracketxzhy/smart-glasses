@@ -44,7 +44,6 @@ figure img { width: 100%; }
 .plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .plots h3 { font-size: 21px; }
 figcaption { margin-top: 18px; }
-.fusion .method { max-width: none; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 36px; }
 .key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0; color: #ddd; font-size: 14px; }
 .fusion .key { margin: 36px 0; }
 .key span { display: inline-flex; align-items: center; gap: 8px; }
