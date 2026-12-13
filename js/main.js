@@ -200,27 +200,35 @@
   if (film) {
     var source = film.getAttribute("data-video-src");
     var status = film.querySelector("[data-film-status]");
-    film.addEventListener("click", function () {
+    var sound = film.querySelector(".film-sound");
+    sound.addEventListener("click", function () {
+      var video = film.querySelector("video");
+      video.muted = !video.muted;
+      sound.setAttribute("aria-pressed", String(video.muted));
+    });
+    film.querySelector("[data-play]").addEventListener("click", function () {
       if (film.classList.contains("is-playing")) return;
       film.classList.remove("is-unavailable");
       var video = document.createElement("video");
       video.className = "demo-video";
-      video.controls = true;
-      video.autoplay = true;
+      video.muted = sound.getAttribute("aria-pressed") === "true";
       video.playsInline = true;
       function restoreCover() {
         video.remove();
         film.classList.remove("is-playing");
       }
       video.addEventListener("ended", restoreCover);
-      video.addEventListener("error", function () {
+      function showError() {
+        if (!video.isConnected) return;
         restoreCover();
         film.classList.add("is-unavailable");
         if (status) status.hidden = false;
-      });
+      }
+      video.addEventListener("error", showError);
       video.src = source;
       film.appendChild(video);
       film.classList.add("is-playing");
+      video.play().catch(showError);
     });
   }
 
