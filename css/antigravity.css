@@ -593,14 +593,42 @@ body {
   letter-spacing: 0;
 }
 
-.ant-cursor {
-  display: inline-block;
-  width: 3px;
+.ant-glyph {
+  visibility: hidden;
+}
+
+.ant-glyph.is-visible {
+  visibility: visible;
+}
+
+.ant-glyph.has-caret {
+  position: relative;
+}
+
+.ant-glyph.has-caret::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.07em);
+  transform: translateY(-50%);
+  width: max(3px, 0.12em);
   height: 1em;
-  margin-left: 6px;
-  background: var(--ant-ink);
-  vertical-align: -0.08em;
-  animation: ant-blink 0.72s steps(1) infinite;
+  border-radius: 0.05em;
+  background: linear-gradient(#4285ff, #9261f5 32%, #ff476f 64%, #ffae16);
+  pointer-events: none;
+}
+
+.ant-hero-title-line:last-child .has-caret:last-child::after {
+  animation: ant-caret-fade 0.5s forwards;
+}
+
+h2 .has-caret:last-child::after,
+h3 .has-caret:last-child::after {
+  animation: ant-blink 0.9s steps(1) infinite;
+}
+
+@keyframes ant-caret-fade {
+  to { opacity: 0; }
 }
 
 @keyframes ant-blink {
@@ -614,10 +642,6 @@ body {
 .ant-typewriter {
   min-height: 2.24em;
   text-wrap: balance;
-}
-
-.ant-typewriter .ant-typewriter-text {
-  white-space: pre-wrap;
 }
 
 .visually-hidden {
@@ -1168,9 +1192,6 @@ html[lang="zh-CN"] .ant-use-cases-head h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .ant-icon-ribbon {
-    animation: none;
-  }
-  .ant-cursor {
     animation: none;
   }
 }

@@ -14,7 +14,6 @@
     root.lang = language === "zh" ? "zh-CN" : "en";
 
     document.querySelectorAll("[data-en][data-zh]").forEach(function (element) {
-      if (element.hasAttribute("data-typewriter")) return;
       element.textContent = element.getAttribute("data-" + language);
     });
 
@@ -40,46 +39,65 @@
       description.content = body.dataset["description" + (language === "zh" ? "Zh" : "En")];
     }
 
-    document.querySelectorAll("[data-typewriter]").forEach(function (element) {
-      var source = element.getAttribute("data-" + language) || "";
-      var sourceNode = element.querySelector("[data-typewriter-source]");
-      if (sourceNode) sourceNode.textContent = source;
-      if (element._typewriterLanguage !== language) {
-        element._typewriterLanguage = language;
-        startTypewriter(element, source);
-      }
+    prepareTyping();
+  }
+
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var typingObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      typingObserver.unobserve(entry.target);
+      startTypewriter(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  function prepareTyping() {
+    typingObserver.disconnect();
+    document.querySelectorAll("[data-typewriter]").forEach(function (heading) {
+      clearTimeout(heading._typingTimer);
+      var lines = heading.querySelectorAll(".ant-hero-title-line");
+      var parts = lines.length ? Array.from(lines) : [heading];
+      var label = parts.map(function (part) { return part.textContent; }).join(currentLanguage === "zh" ? "" : " ");
+      heading.setAttribute("aria-label", label);
+      parts.forEach(function (part) {
+        var content = part.textContent;
+        if (motion.matches) {
+          part.textContent = content;
+          return;
+        }
+        // Keep the full text in flow so wrapping and centering stay fixed.
+        var fragment = document.createDocumentFragment();
+        Array.from(content).forEach(function (character) {
+          if (character === " ") {
+            fragment.append(" ");
+            return;
+          }
+          var glyph = document.createElement("span");
+          glyph.className = "ant-glyph";
+          glyph.textContent = character;
+          fragment.append(glyph);
+        });
+        part.replaceChildren(fragment);
+      });
+      if (!motion.matches) typingObserver.observe(heading);
     });
   }
 
-  function startTypewriter(element, source) {
-    var textNode = element.querySelector(".ant-typewriter-text");
-    if (!textNode) return;
-    if (element._typewriterFrame) window.cancelAnimationFrame(element._typewriterFrame);
-    element.classList.remove("is-typed");
-    var delay = Number(element.getAttribute("data-type-delay")) || 500;
-    var startedAt = 0;
-    var frame = 0;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.classList.add("is-typing");
-    if (reduceMotion) {
-      textNode.textContent = source;
-      element.classList.add("is-typed");
-      return;
-    }
-    textNode.textContent = "";
-    function draw(now) {
-      if (!startedAt) startedAt = now + delay;
-      var progress = Math.max(0, now - startedAt);
-      var count = Math.min(source.length, Math.floor(progress / 38));
-      textNode.textContent = source.slice(0, count);
-      if (count < source.length) frame = element._typewriterFrame = window.requestAnimationFrame(draw);
-      else {
-        element.classList.remove("is-typing");
-        element.classList.add("is-typed");
+  function startTypewriter(heading) {
+    var glyphs = heading.querySelectorAll(".ant-glyph");
+    var interval = Number(heading.dataset.typeSpeed) || 50;
+    var index = 0;
+    function typeNext() {
+      if (index) glyphs[index - 1].classList.remove("has-caret");
+      glyphs[index++].classList.add("is-visible", "has-caret");
+      if (index < glyphs.length) {
+        heading._typingTimer = setTimeout(typeNext, interval);
       }
     }
-    frame = element._typewriterFrame = window.requestAnimationFrame(draw);
+    heading._typingTimer = setTimeout(typeNext, Number(heading.dataset.typeDelay) || 0);
   }
+
+  motion.addEventListener("change", prepareTyping);
 
   document.querySelectorAll("[data-lang-toggle]").forEach(function (button) {
     button.addEventListener("click", function () {
