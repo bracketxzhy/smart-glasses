@@ -120,6 +120,17 @@
       </div>
     </section>
 
+    <section class="section" id="database">
+      <div class="container database-layout reveal">
+        <div>
+          <h2 class="heading-2" data-en="Local profile database" data-zh="本地人物资料库">Local profile database</h2>
+          <p class="lede" data-en="Once the glasses recognize a face, the assistant uses the matching user ID to look up the person’s name and profile in SQLite." data-zh="眼镜识别出人脸后，AI 助手通过对应的用户 ID，在本地 SQLite 数据库中查找此人的姓名和资料。">Once the glasses recognize a face, the assistant uses the matching user ID to look up the person’s name and profile in SQLite.</p>
+          <p class="lede" data-en="Each fact has a source and a verification date. If you ask what someone studies, the assistant can look up their research area and answer offline." data-zh="每条资料都附有来源和核实日期。例如，当你问起对方的研究方向时，助手可以直接查阅本地记录，离线作答。">Each fact has a source and a verification date. If you ask what someone studies, the assistant can look up their research area and answer offline.</p>
+        </div>
+        <img src="assets/images/profile-database.svg" width="660" height="420" loading="lazy" alt="Users linked by user_id to face embedding files and profile facts" data-en-alt="Users linked by user_id to face embedding files and profile facts" data-zh-alt="用户表通过 user_id 关联人脸特征文件路径与人物资料记录">
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
