@@ -299,10 +299,14 @@
   .page-hero { padding-top: 112px; }
 }
 
-@media (max-width: 560px) {
-  .demo-previews { grid-template-columns: 1fr; gap: 36px; }
+@media (max-width: 700px) {
+  .demo-previews { grid-template-columns: 1fr; row-gap: 36px; }
+  .demo-previews a { grid-row: auto; grid-template-rows: auto; }
   .demo-previews a + a { border-top: 1px solid #ececef; padding-top: 36px; }
   .demo-previews a + a::before { display: none; }
+}
+
+@media (max-width: 560px) {
   .ant-hero-title {
     font-size: 34px;
     white-space: normal;

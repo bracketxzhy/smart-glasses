@@ -16,11 +16,11 @@ body {
   font-family: var(--sans);
 }
 
-.ant-header.site-header {
+.site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.68);
   border-bottom: 0;
   backdrop-filter: blur(18px);
 }
@@ -645,10 +645,18 @@ body {
 .demo-previews {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5%;
+  column-gap: 5%;
 }
 
-.demo-previews a { position: relative; display: flex; flex-direction: column; }
+.demo-previews a {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
 .demo-previews a + a::before {
   content: "";
   position: absolute;
@@ -666,7 +674,6 @@ body {
 .demo-previews a:first-child img { object-position: right center; }
 .demo-previews h3 { font-size: 27px; margin: 22px 0 18px; text-wrap: balance; }
 .demo-previews span { color: var(--ant-muted); font-size: 15px; }
-.demo-previews span:first-of-type { margin-top: auto; }
 .demo-previews span:last-child { margin-top: 12px; }
 .demo-previews span:last-child::after {
   content: "";
@@ -1224,14 +1231,6 @@ html[lang="zh-CN"] .ant-feature-copy h2,
 html[lang="zh-CN"] .ant-capabilities-head h2,
 html[lang="zh-CN"] .ant-use-cases-head h2 {
   line-height: 1.25;
-}
-
-.site-header:not(.ant-header) {
-  position: fixed;
-  inset: 0 0 auto;
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom: 1px solid rgba(18, 19, 23, 0.08);
-  backdrop-filter: blur(18px);
 }
 
 .site-header:not(.ant-header) .nav-shell {

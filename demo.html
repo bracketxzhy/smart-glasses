@@ -71,5 +71,30 @@
       </div>
     </section>
   </main>
+  <script>
+    document.querySelectorAll(".demo-row video").forEach(function (video) {
+      const frame = document.createElement("div");
+      frame.className = "demo-player";
+      const play = document.createElement("button");
+      play.type = "button";
+      play.setAttribute("aria-labelledby", video.getAttribute("aria-labelledby"));
+      video.replaceWith(frame);
+      frame.append(video, play);
+      video.controls = false;
+
+      function showCover() {
+        video.controls = false;
+        video.load();
+        play.hidden = false;
+      }
+
+      play.addEventListener("click", function () {
+        play.hidden = true;
+        video.controls = true;
+        video.play().catch(showCover);
+      });
+      video.addEventListener("ended", showCover);
+    });
+  </script>
 </body>
 </html>
