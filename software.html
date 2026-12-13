@@ -25,11 +25,11 @@
     <div class="container nav-shell">
       <a class="brand" href="index.html" aria-label="Smart Glasses home"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Smart Glasses" data-zh="智能眼镜">Smart Glasses</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="index.html#demo" data-en="Demo" data-zh="演示">Demo</a>
+        <a class="nav-link" href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a>
         <a class="nav-link" href="background.html" data-en="Background" data-zh="项目背景">Background</a>
         <a class="nav-link" href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a>
         <a class="nav-link" href="software.html" aria-current="page" data-en="Software" data-zh="软件">Software</a>
-        <a class="nav-link" href="index.html#experiments" data-en="Experiments" data-zh="实验">Experiments</a>
+        <a class="nav-link" href="index.html#evaluation" data-en="Evaluation" data-zh="评估">Evaluation</a>
       </nav>
       <div class="nav-actions">
         <a class="icon-button github-button" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</span></a>
@@ -40,8 +40,8 @@
   </header>
   <div class="mobile-menu" data-mobile-menu>
     <nav class="mobile-menu-links" aria-label="Mobile navigation">
-      <a href="index.html#demo" data-en="Demo" data-zh="演示">Demo</a>
-      <a href="background.html" data-en="Background" data-zh="项目背景">Background</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="index.html#experiments" data-en="Experiments" data-zh="实验">Experiments</a>
+      <a href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a>
+      <a href="background.html" data-en="Background" data-zh="项目背景">Background</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="software.html" data-en="Software" data-zh="软件">Software</a><a href="index.html#evaluation" data-en="Evaluation" data-zh="评估">Evaluation</a>
     </nav>
     <div class="mobile-menu-bottom"><a class="button button-light" href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer" data-en="View on GitHub" data-zh="前往 GitHub">View on GitHub</a><button class="text-button" type="button" data-lang-toggle aria-label="Switch to Chinese">中文</button></div>
   </div>
@@ -100,10 +100,7 @@
           <h2 class="heading-2" data-en="Face detection" data-zh="人脸检测">Face detection</h2>
           <p class="lede" data-en="YuNet locates faces in the camera frame. For each detected face, MobileFaceNet extracts a 512-dimensional feature vector for comparison." data-zh="YuNet 先在摄像头画面中定位人脸。随后，MobileFaceNet 为每张检测到的人脸提取一个 512 维特征向量，供后续比对。">YuNet locates faces in the camera frame. For each detected face, MobileFaceNet extracts a 512-dimensional feature vector for comparison.</p>
         </div>
-        <div class="face-gallery">
-          <figure></figure>
-          <figure></figure>
-        </div>
+        <img class="face-diagram" src="assets/images/face-templates.jpg" width="1280" height="720" loading="lazy" alt="MobileFaceNet extracts a 512-dimensional template from each of five face views." data-en-alt="MobileFaceNet extracts a 512-dimensional template from each of five face views." data-zh-alt="MobileFaceNet 从同一人的五个视角分别提取 512 维人脸特征模板。">
       </div>
     </section>
 
@@ -113,10 +110,7 @@
           <h2 class="heading-2" data-en="Face matching" data-zh="人脸比对">Face matching</h2>
           <p class="lede" data-en="The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin." data-zh="系统通过余弦相似度，将提取的特征向量与本地登记的人脸特征逐一比对。只有最高分达到阈值，且与第二名拉开足够差距时，系统才会确认身份。">The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin.</p>
         </div>
-        <div class="face-gallery">
-          <figure></figure>
-          <figure></figure>
-        </div>
+        <img class="face-diagram" src="assets/images/face-views.jpg" width="1280" height="720" loading="lazy" alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-en-alt="Proposed view synthesis using a frontal portrait to generate four additional views at ±40° and ±75°." data-zh-alt="多视角合成方案：由正面人像生成左右各 40° 和 75° 的四张侧面图。">
       </div>
     </section>
 
@@ -148,7 +142,7 @@
     <section class="closing"><div class="container closing-inner reveal"><div><span class="mono eyebrow" data-en="Next layer" data-zh="下一部分">Next layer</span><h2 data-en="Inspect the components that make the split physical." data-zh="查看将分离式架构落到实体的各项组件。">Inspect the components that make the split physical.</h2></div><div class="closing-copy"><p data-en="The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit." data-zh="硬件页记录镜框、感知板、摄像头、本地 Wi-Fi 传输、供电链路与口袋计算端。">The hardware page documents the frame, sensing board, camera, local Wi-Fi transport, power path, and pocket compute unit.</p><a class="button button-dark" href="hardware.html" data-cursor-label-en="Open hardware" data-cursor-label-zh="打开硬件页" data-cursor-symbol="↗"><span data-en="Open hardware architecture" data-zh="查看硬件架构">Open hardware architecture</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Offline / Smart Glasses" data-zh="离线 / 智能眼镜">Offline / Smart Glasses</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html" data-en="Overview" data-zh="概览">Overview</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="index.html#demo" data-en="Demo" data-zh="演示">Demo</a><a href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer">GitHub</a></nav></div><p class="footer-wordmark">SOFTWARE</p><div class="footer-bottom mono"><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 29 18" fill="none" aria-hidden="true"><path d="M1.5 7.5h8.4l2.1 3.6 2.1-3.6h8.4M1.5 7.5v4.2h8.4l2.1-1.7 2.1 1.7h8.4V7.5" stroke="currentColor" stroke-width="1.5"/></svg><span data-en="Offline / Smart Glasses" data-zh="离线 / 智能眼镜">Offline / Smart Glasses</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html" data-en="Overview" data-zh="概览">Overview</a><a href="hardware.html" data-en="Hardware" data-zh="硬件">Hardware</a><a href="index.html#intro" data-en="Intro" data-zh="介绍">Intro</a><a href="https://github.com/bracketxzhy/smart-glasses" target="_blank" rel="noreferrer">GitHub</a></nav></div><p class="footer-wordmark">SOFTWARE</p><div class="footer-bottom mono"><span data-en="Offline edge-AI smart glasses" data-zh="离线端侧 AI 智能眼镜">Offline edge-AI smart glasses</span></div></div></footer>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

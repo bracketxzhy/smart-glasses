@@ -176,21 +176,11 @@
   .database-layout { grid-template-columns: 1fr; gap: 36px; }
 }
 
-.face-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.face-gallery figure {
-  margin: 0;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--line);
+.face-diagram {
+  width: min(100%, 1280px);
+  height: auto;
+  margin-inline: auto;
   border-radius: var(--radius);
-  background: var(--paper-soft);
-}
-.section-soft .face-gallery figure { background: var(--paper); }
-@media (max-width: 820px) {
-  .face-gallery { grid-template-columns: 1fr; }
 }
 
 .pi-board {
@@ -212,6 +202,7 @@
 }
 .pi-board canvas:active { cursor: grabbing; }
 .pi-board svg { pointer-events: none; stroke: #606965; fill: none; }
+.pi-board polyline { stroke-width: 1.5; stroke-dasharray: 6 4; }
 .pi-board circle { fill: #167855; stroke: white; stroke-width: 2; }
 .pi-board figcaption span {
   position: absolute;

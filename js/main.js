@@ -4,9 +4,7 @@
   var root = document.documentElement;
   var body = document.body;
   var requested = new URLSearchParams(window.location.search).get("lang");
-  var browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-  var browserDefault = /^zh\b/i.test(browserLanguage) ? "zh" : "en";
-  var currentLanguage = requested === "zh" || requested === "en" ? requested : browserDefault;
+  var currentLanguage = requested === "zh" ? "zh" : "en";
 
   function translate(language) {
     currentLanguage = language;
@@ -15,7 +13,7 @@
     document.querySelectorAll('a[href*=".html"]').forEach(function (link) {
       var target = new URL(link.href);
       if (target.origin !== location.origin) return;
-      if (language !== browserDefault) target.searchParams.set("lang", language);
+      if (language === "zh") target.searchParams.set("lang", language);
       else target.searchParams.delete("lang");
       link.href = target.href;
     });
