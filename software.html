@@ -94,6 +94,32 @@
       </div>
     </section>
 
+    <section class="section" id="face-detection">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="heading-2" data-en="Face detection" data-zh="人脸检测">Face detection</h2>
+          <p class="lede" data-en="YuNet locates faces in the camera frame. For each detected face, MobileFaceNet extracts a 512-dimensional feature vector for comparison." data-zh="YuNet 先在摄像头画面中定位人脸。随后，MobileFaceNet 为每张检测到的人脸提取一个 512 维特征向量，供后续比对。">YuNet locates faces in the camera frame. For each detected face, MobileFaceNet extracts a 512-dimensional feature vector for comparison.</p>
+        </div>
+        <div class="face-gallery">
+          <figure></figure>
+          <figure></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="face-matching">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="heading-2" data-en="Face matching" data-zh="人脸比对">Face matching</h2>
+          <p class="lede" data-en="The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin." data-zh="系统通过余弦相似度，将提取的特征向量与本地登记的人脸特征逐一比对。只有最高分达到阈值，且与第二名拉开足够差距时，系统才会确认身份。">The system compares the vector with locally stored profiles using cosine similarity. It accepts a match only when the top score clears the threshold and leads the next candidate by a sufficient margin.</p>
+        </div>
+        <div class="face-gallery">
+          <figure></figure>
+          <figure></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
