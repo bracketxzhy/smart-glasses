@@ -1,0 +1,18 @@
+\section{Facial Detection and Recognition}
+\subsection{Face detection and alignment}
+For an identity query, the host takes the latest valid frame and reduces its longer side to at most 480 pixels. YuNet locates faces and returns a bounding box and five landmarks for each detection~\cite{yunet,opencv}. The host maps these coordinates back to the original frame and discards boxes whose shorter side is below 40 pixels.
+
+The eye centers, nose tip and mouth corners define a similarity transform. The host rotates, scales and translates the original face crop to a common $112\times112$ grid. This alignment reduces variation in tilt and scale before feature extraction.
+
+\subsection{Feature extraction and matching}
+Our MobileFaceNet encoder uses weights learned with the ArcFace loss~\cite{mobile,arcface}. The same fixed encoder maps every aligned face to a 512-dimensional vector. Dividing the vector by its Euclidean norm makes its dot product with another unit vector equal to cosine similarity.
+
+\begin{figure}[H]
+\centering
+\captionsetup{labelformat=partA}
+\includegraphics[width=\linewidth]{figures/face-enrollment.png}
+\caption{Per-view feature extraction. The proposed enrollment pipeline passes each accepted view through the same encoder. Each column on the right represents one vector for the same person. The portraits use a rendered head scan~\cite{scan}.}
+\label{fig:views}
+\end{figure}
+
+For a single detected face, the gallery keeps the highest score for each person. The leading identity must score at least 0.50 and, if another identity is available, lead by at least 0.08. Otherwise the application returns an unknown result. It reports zero or multiple faces separately so the wearer can adjust the view.

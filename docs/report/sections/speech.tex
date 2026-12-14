@@ -1,0 +1,15 @@
+\subsection{Speech response time on Raspberry Pi 5}
+For 12 completed object queries, we timed the interval from the estimated end of the wearer's speech to the moment the Pi submitted audio to the playback device. The interval includes the wait before processing and the work required to submit the reply. Playback buffering and the physical onset of sound fall outside this interval.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/pi-speech.pdf}
+\caption{Time to audio submission for each spoken object query. The dashed line marks the one-second target. The right column gives the total elapsed time in milliseconds.}
+\label{fig:pi-speech}
+\end{figure}
+
+\textbf{Ten of the 12 replies met the one-second target.} The median was 213.64 ms. The two requests that exceeded one second had different timing profiles.
+
+\textbf{Request 38} took 1,140.55 ms. Processing began about 50 ms after the estimated end of speech and accounted for most of the delay. \textbf{Request 49} took 1,014.55 ms, with roughly 950 ms elapsing before processing began.
+
+Improving model inference alone would leave most of the delay in request 49 intact. The two requests point to separate intervals to investigate.

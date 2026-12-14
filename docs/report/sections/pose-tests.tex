@@ -1,0 +1,40 @@
+\subsection{How do head rotation and brightness affect matching?}
+We compared frontal enrollment and fusion on one virtual head using InsightFace's \code{buffalo_l} model pack~\cite{insight}. This model pack uses a ResNet-50 encoder. The wearable prototype uses MobileFaceNet. Fusion combined the $0^\circ$ and $\pm40^\circ$ reference views, excluding the pose under test. Each method saw the same images. A trial passed if detection succeeded and cosine distance was at most 0.50.
+
+The 1,000 paired trials varied scale, position, tilt, blur and noise. Each condition used 50 variations per angle. Figure~\ref{fig:yaw} illustrates the expected trend. Table~\ref{tab:yaw} reports the separate trial counts at the original brightness.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.488\linewidth}
+\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{figures/yaw.pdf}
+\caption{Simulated acceptance curves as the head turns left or right.}
+\label{fig:yaw}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.488\linewidth}
+\centering\vspace{0pt}
+\includegraphics[width=\linewidth]{figures/brightness.pdf}
+\caption{Acceptance at $\pm75^\circ$ yaw as image brightness varies.}
+\label{fig:light}
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Same-person acceptance at the original brightness, 50 trials per angle.}
+\label{tab:yaw}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Head yaw & Frontal only & Multi-view fusion & Change (points)\\
+\midrule
+$-75^\circ$ & 34/50 (68\%) & 50/50 (100\%) & +32\\
+$-40^\circ$ & 50/50 (100\%) & 50/50 (100\%) & 0\\
+$+40^\circ$ & 50/50 (100\%) & 50/50 (100\%) & 0\\
+$+75^\circ$ & 0/50 (0\%) & 44/50 (88\%) & +88\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Head rotation.} Both methods accepted every trial at $\pm40^\circ$. At $+75^\circ$, fusion accepted 44 images that the frontal template missed. At $-75^\circ$, it recovered 16. The measured counts show a left--right difference that the symmetric simulation omits.
+
+\textbf{Brightness.} Figure~\ref{fig:light} pools 50 trials from each $75^\circ$ profile per setting. At original brightness, acceptance rose from 34 to 94 out of 100. At twice the original pixel values, the detector missed 52 faces before matching began. Only four trials passed with fusion. The brightness scale refers to digital pixel values, with the original image at 100\%.

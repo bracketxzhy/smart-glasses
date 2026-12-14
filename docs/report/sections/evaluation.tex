@@ -1,0 +1,33 @@
+\section{Evaluation}
+\label{sec:eval}
+\subsection{Can the sensing unit operate without a PC cable?}
+A Windows PC received camera frames and microphone samples in three bench tests. In the final run, we disconnected the USB cable from the computer and powered the sensing unit separately.
+
+\begin{table}[H]
+\centering\small
+\caption{Separate capture runs. The last column counts packets rejected by the receiver.}
+\label{tab:link}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Link and power source & Time (s) & Frames & PCM samples & Rejected\\
+\midrule
+USB, computer & 60.16 & 180 & 964,800 & 1\\
+Wi-Fi, computer USB & 25.16 & 75 & 401,600 & 0\\
+Wi-Fi, external supply & 25.16 & 75 & 403,200 & 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The independently powered board delivered 2.98 frames per second. The host also completed an object query. Both Wi-Fi runs recorded zero rejected packets over 25.16 seconds.
+
+\subsection{Camera orientation and cup detection}
+We ran YOLO11n on the same 15 frames at four clockwise rotations, $0^\circ$, $90^\circ$, $180^\circ$ and $270^\circ$. The detector found the cup in every frame at $90^\circ$ and in none at the other three orientations. Median inference time stayed near 46 ms across orientations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/camera-rotation.pdf}
+\caption{Cup detections by clockwise rotation. The left panel reuses one clip. The right panel shows a second scene recorded with the correction in place.}
+\label{fig:rotation}
+\end{figure}
+
+The second run yielded zero cup detections in 15 new frames. Since the scene changed, only the first run isolates the effect of orientation. Calculating a miss rate for the new scene would require labels showing which frames contained a visible cup.

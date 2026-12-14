@@ -1,0 +1,14 @@
+\subsection{How sensitive is matching to camera roll?}
+We rotated 20 profile images in $15^\circ$ increments. The 24 distinct orientations produced 480 trials. The last point at $360^\circ$ repeats the upright result to close the curve.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/roll.pdf}
+\caption{In-plane image rotation at $\pm75^\circ$ yaw. Each point represents the same 20 images. Both methods reached zero acceptance at $180^\circ$.}
+\end{figure}
+
+With the image upright, fusion accepted 19 of 20 images and the frontal template accepted seven. Fusion maintained 95\% acceptance through $45^\circ$. At $90^\circ$, the counts fell to six and five. The advantage narrowed from 60 percentage points to five. At $180^\circ$, both methods rejected all 20 images. The brightness study used 100 trials per setting, compared with 20 here.
+
+\textbf{Interpretation.} Head rotation changes which facial features the camera sees. Camera roll rotates those features within the image. Enrolling side views helped most when the images remained close to upright. At large roll angles, both methods sometimes failed on every frame.
+
+The experiment used repeated views of one identity. The results measure how often the model accepted that person. Estimating false matches would require additional identities and comparisons between different people.

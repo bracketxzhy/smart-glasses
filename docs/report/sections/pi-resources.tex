@@ -1,0 +1,15 @@
+\subsection{CPU utilization and temperature on Raspberry Pi 5}
+We monitored the actively cooled Raspberry Pi 5 for three minutes. The test included both active and idle intervals. We recorded 180 samples of processor utilization and temperature and checked the voltage and throttling flags.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/pi-resources.pdf}
+\caption{Raspberry Pi 5 under mixed load. Both traces share the same time axis. The temperature peaked several seconds after CPU utilization reached its maximum.}
+\label{fig:pi-resources}
+\end{figure}
+
+\textbf{Processor load.} The CPU averaged 12.3\% utilization across the 180 samples. Activity rose sharply around 98 s, reached 99.5\% near 100 s and returned to a low level around 116 s. The overall mean includes the idle intervals and therefore understates the load during that burst.
+
+\textbf{Thermal response.} The mean temperature was $54.26\,^{\circ}\mathrm{C}$. The highest reading was $65.55\,^{\circ}\mathrm{C}$ near 106 s. Temperature fell below $60\,^{\circ}\mathrm{C}$ shortly after processor activity dropped. The Pi reported zero undervoltage or throttling events across all 180 samples.
+
+This run documents the response to a brief burst of work. Continuous inference and battery-powered operation over longer periods still require separate tests.

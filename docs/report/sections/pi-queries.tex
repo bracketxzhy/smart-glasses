@@ -1,0 +1,28 @@
+\subsection{Time to a text answer on Raspberry Pi 5}
+We measured the time to produce a text answer for 12 object queries and three open-ended visual questions. The object path selects a detection label. The open-ended path invokes the local vision-language model to generate a response. Both timers stop before speech synthesis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/pi-text.pdf}
+\caption{Text response times by request ID. The left panel uses milliseconds and the right panel uses seconds. Each dashed line marks the median for that task.}
+\label{fig:text}
+\end{figure}
+
+Eleven object queries finished between 46.63 and 50.77 ms. Request 2 took 71.01 ms. The median was 47.65 ms. The three open-ended questions took 4.21, 3.85 and 5.64 s in request order. Their median was roughly 88 times the object median. The tasks require different outputs, so this ratio describes the observed workloads.
+
+\begin{table}[H]
+\centering\small
+\caption{Timing boundaries for the Pi experiments. The two text rows use different units.}
+\label{tab:pi-times}
+\begin{tabularx}{\linewidth}{@{}Ylrrr@{}}
+\toprule
+Task & Endpoint & Trials & Median & Maximum\\
+\midrule
+Object query & Text ready & 12 & 47.65 ms & 71.01 ms\\
+Open visual question & Text ready & 3 & 4.21 s & 5.64 s\\
+Spoken object query & Audio submitted & 12 & 213.64 ms & 1,140.55 ms\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For both text series, the reported 95th percentile (P95) equals the slowest observation. With only three open-ended questions, one response sets that value. The speech experiment reports a different set of request IDs and a later endpoint. Subtracting the medians would therefore give an unreliable estimate of speech synthesis time.

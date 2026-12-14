@@ -1,0 +1,17 @@
+\section{Introduction}
+At a conference, a wearer recognizes a colleague but cannot recall their name. The wearer asks, ``Who is this?'' while the camera captures the colleague's face. The assistant can then search the wearer's local contacts and speak the name through an earpiece. This use case motivated our offline smart glasses.
+
+Like OpenGlass~\cite{openglass}, our design separates wearable sensing from nearby computation. We paired a XIAO ESP32-S3 Sense board with a local host. On a Raspberry Pi 5, the assistant submitted audio within one second of estimated speech end in 10 of 12 object queries. We also compared three inference architectures on a Windows PC and tested face enrollment using one virtual head.
+
+\section{Background}
+\subsection{Why use glasses?}
+A phone requires the user to aim a camera or describe the scene. A frame-mounted camera already faces the scene. During a laboratory visit, the wearer can ask about an object or retrieve a colleague's recorded research interests while keeping both hands free. The prototype accepts spoken or typed questions and returns a short spoken answer.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.66\linewidth]{figures/frame-camera.jpg}
+\caption{Assembled PETG-LW frame. The OV5640 camera mounts directly on the XIAO ESP32-S3 Sense assembly at the front of the right temple.}
+\end{figure}
+
+\subsection{Design constraints}
+The frame has limited space for a processor, cooling hardware and batteries. Moving inference to a pocket computer reduces the hardware on the head but makes the sensor link essential. A second constraint arises during enrollment. A frontal portrait may be the only image available, while the glasses often see a person in profile.

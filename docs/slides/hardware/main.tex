@@ -1,0 +1,139 @@
+\documentclass{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{SCU}
+\usetikzlibrary{arrows.meta}
+
+\title{Offline Smart Glasses}
+\subtitle{Hardware Design and Prototype Validation}
+\author[Hardware]{}
+\institute[ECE 1110]{ECE 1110 Computer Organization and Architecture}
+\date{December 14, 2026}
+
+\definecolor{deepblue}{RGB}{0,59,112}
+\definecolor{softblue}{RGB}{233,242,250}
+\definecolor{muted}{RGB}{55,72,88}
+\tikzset{
+  pathbox/.style={draw=scu!50, fill=softblue, rounded corners=1pt, align=center,
+    minimum height=1.63cm, text width=2.78cm, inner xsep=2pt},
+  patharrow/.style={-{Stealth[length=2mm]}, thick, draw=scu}
+}
+\newcommand{\sourcecaption}[1]{\par\vspace{2mm}{\scriptsize\color{muted}#1\par}}
+
+\begin{document}
+
+% 0:00 -- 0:25. Hold up the prototype. Ask what actually needs to be mounted on the head.
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Design}
+
+% 0:25 -- 1:20. Follow the arrows. Explain why the higher-power compute stays off the frame.
+\begin{frame}{The glasses sense and the pocket unit computes}
+  Keeping the compute board and its cooling off the frame leaves room for the sensors and their power supply.
+  \vspace{5mm}
+
+  \centering
+  \begin{tikzpicture}
+    \node[pathbox] (sensing) at (0,0) {\textbf{Glasses}\\[-1pt]\footnotesize XIAO ESP32-S3\\ OV5640 + mic};
+    \node[pathbox, text width=2.48cm] (transport) at (3.55,0)
+      {\textbf{Local Wi-Fi}\\[-1pt]\footnotesize Single TCP link\\ JPEG + PCM};
+    \node[pathbox] (compute) at (7.1,0) {\textbf{Pocket unit}\\[-1pt]\footnotesize Raspberry Pi 5\\ Local inference};
+    \draw[patharrow] (sensing) -- (transport);
+    \draw[patharrow] (transport) -- (compute);
+    \node[font=\footnotesize, text=deepblue, align=center] (earphones)
+      at (7.1,-1.42) {Wired audio output};
+    \draw[patharrow] (compute.south) -- (earphones.north);
+  \end{tikzpicture}
+
+  \vspace{2mm}
+  {\footnotesize\color{muted}The link carries data locally without internet access.\par}
+\end{frame}
+
+% 1:20 -- 2:15. Indicate the camera and the two temples. Explain that the photo shows the frame.
+\begin{frame}{What fits on the glasses}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.55\textwidth}
+      \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{images/printed-frame.jpg}
+      \sourcecaption{PETG-LW printed frame prototype\\Photo from the project hardware page}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      \textcolor{deepblue}{\textbf{Bridge}}\\
+      OV5640 camera\\[-1pt]
+      {\footnotesize 640\,$\times$\,480 JPEG at about 3 fps}
+
+      \vspace{4mm}
+      \textcolor{deepblue}{\textbf{Right temple}}\\
+      XIAO ESP32-S3 Sense\\[-1pt]
+      {\footnotesize Digital mic, 16 kHz mono PCM}
+
+      \vspace{4mm}
+      \textcolor{deepblue}{\textbf{Left temple}}\\
+      Battery and charging module
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Validation}
+
+% 2:15 -- 3:40. Explain that USB was removed before the run. Zero rejected packets is a
+% parser counter for this short run, not a claim about wireless packet loss or endurance.
+\begin{frame}{The stream kept running after USB was unplugged}
+  The sensing board ran on external power. A Windows PC received both streams over local Wi-Fi.
+
+  \vspace{6mm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.36\textwidth}
+      \centering
+      {\fontsize{28}{31}\selectfont\bfseries\color{deepblue}25.16\par}
+      \small seconds captured
+    \end{column}
+    \begin{column}{.28\textwidth}
+      \centering
+      {\fontsize{28}{31}\selectfont\bfseries\color{deepblue}75\par}
+      \small frames received
+    \end{column}
+    \begin{column}{.36\textwidth}
+      \centering
+      {\fontsize{28}{31}\selectfont\bfseries\color{deepblue}0\par}
+      \small packets rejected
+    \end{column}
+  \end{columns}
+
+  \vspace{6mm}
+  The host also received \textbf{403,200 audio samples} and completed one object query.
+  \sourcecaption{Source: Midterm Project Report, Section 5. One external-power Wi-Fi bench test.}
+\end{frame}
+
+% 3:40 -- 4:40. Close on the two-box design. Show the physical prototype if available.
+% Project-site integration status and the Windows benchmark are separate evidence.
+\begin{frame}{Prototype status and remaining measurements}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \textcolor{deepblue}{\large\textbf{Prototype}}
+      \par\vspace{2mm}
+      \begin{itemize}
+        \item Printed frame for the camera, sensing board and power hardware
+        \item Raspberry Pi 5 pocket computer
+        \item Wireless audio and image link verified on the bench
+      \end{itemize}
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \textcolor{deepblue}{\large\textbf{Measurements to collect}}
+      \par\vspace{2mm}
+      \begin{itemize}
+        \item Link stability during a longer run
+        \item Pi response time and temperature under sustained load
+        \item Battery runtime while worn
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \begin{block}{Hardware takeaway}
+    Separating sensing and inference keeps the compute board off the head and the data on a local link.
+  \end{block}
+\end{frame}
+
+\end{document}
