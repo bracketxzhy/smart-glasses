@@ -1,12 +1,14 @@
-# Offline Smart Glasses · 离线智能眼镜
+# Offline Smart Glasses
 
 [Project website](https://bracketxzhy.github.io/smart-glasses/) · [Demos](https://bracketxzhy.github.io/smart-glasses/demo.html) · [Evaluation](https://bracketxzhy.github.io/smart-glasses/evaluation.html) · [Report (PDF)](docs/report/smart-glasses.pdf) · [Hardware slides](docs/slides/hardware/Offline-Smart-Glasses-Hardware.pdf)
 
-Ask **“你好助手，前面是什么？”** (“What’s in front of me?”). A XIAO ESP32-S3 Sense streams images and audio over USB or Wi-Fi. A Windows PC or Raspberry Pi runs vision, Chinese speech recognition and speech synthesis locally. The assistant can look up enrolled people in SQLite or use a vision-language model for open-ended questions.
+Ask in Mandarin what’s in front of you, and the glasses describe what the camera sees. The assistant can also recognize people you’ve enrolled, look up their profiles in SQLite, and answer open-ended questions using a vision-language model.
+
+A XIAO ESP32-S3 Sense on the frame streams images and audio over USB or Wi-Fi to a Windows PC or Raspberry Pi. The host runs computer vision, Mandarin speech recognition, and speech synthesis locally.
 
 [![Prototype: camera and XIAO board mounted on the printed glasses frame](site/assets/images/glasses-prototype.jpg)](https://bracketxzhy.github.io/smart-glasses/hardware.html)
 
-## Explore the repository · 项目导航
+## Explore the repository
 
 | Directory | Contents | Start here |
 | --- | --- | --- |
@@ -15,11 +17,11 @@ Ask **“你好助手，前面是什么？”** (“What’s in front of me?”)
 | [site/](site/) | Bilingual static website and demos | [Homepage](site/index.html) · [Pages workflow](.github/workflows/pages.yml) |
 | [docs/](docs/) | Guides, report, slides and design history | [User guide](docs/guides/usage.md) · [Pi setup](docs/guides/raspberry-pi-migration.md) · [Architecture diagrams](docs/figures/) |
 
-## Windows 快速开始
+## Windows quick start
 
-首次安装需要 **Python 3.12 x64、PowerShell 和网络连接**。模型下载后可离线运行。示例配置使用电脑摄像头和麦克风，无需先连接眼镜。
+You can try the assistant with your PC’s camera and microphone before connecting the glasses. You’ll need **64-bit Python 3.12**, **PowerShell**, and an internet connection to download dependencies and models. After setup, the assistant can run offline.
 
-从仓库根目录运行。已有配置和数据库时，以下命令会保留它们：
+Run these commands from the repository root. They preserve your existing configuration and database:
 
 ```powershell
 Set-Location host
@@ -32,11 +34,13 @@ if (!(Test-Path database/smart_glasses.db)) {
 .\Start-Glasses.ps1
 ```
 
-打开 [本地控制台](http://127.0.0.1:8765)，启动摄像头和语音，再说唤醒短语并提问。运行 `.\Stop-Glasses.ps1` 停止服务，关闭网页不会停止后台进程。
+Open the [local console](http://127.0.0.1:8765) and enable the camera and voice input. Say the wake phrase defined in `config.app.json` under `wake_phrase`, then ask a question in Mandarin.
 
-- **接入眼镜**：按 [USB](docs/guides/usb-capture.md) 或 [Wi-Fi](docs/guides/wireless-capture.md) 指南设置 `sensor_source` 和对应的 `expected_mac`。树莓派可通过 [SSH 转发](docs/guides/raspberry-pi-migration.md) 访问控制台。
-- **登记人物**：先阅读[数据库接口](docs/guides/database-interface.md)和[人脸模型说明](docs/guides/face-model-selection.md)。只使用获得授权的资料。模型、配置、数据库、头像和离线部署包均留在本机。
-- **从旧目录迁移**：运行脚本和配置的基准目录现在是 `host/`。先备份旧数据；需要时复制配置和已核对的资料，不要直接搬移虚拟环境或混用不同模型的特征缓存。
+To stop the assistant, run `.\Stop-Glasses.ps1` from `host/`. Closing the browser tab leaves the service running.
+
+- **Connect the glasses.** Follow the [USB](docs/guides/usb-capture.md) or [Wi-Fi](docs/guides/wireless-capture.md) guide to set `sensor_source` and the corresponding `expected_mac`. On a Raspberry Pi, use [SSH port forwarding](docs/guides/raspberry-pi-migration.md) to access the console from your computer.
+- **Enroll people.** Read the [database guide](docs/guides/database-interface.md) and [face model notes](docs/guides/face-model-selection.md) first. Use only portraits and profile data you have permission to use. Keep models, local settings, databases, portraits, and offline deployment bundles out of version control.
+- **Migrate an existing installation.** Back up your data before moving any files. Scripts and configuration now live under `host/`. Copy only the settings and data you need, then recreate the virtual environment. Do not reuse cached face embeddings across models.
 
 ## Development
 
