@@ -1,0 +1,20 @@
+\section{Hardware}
+\subsection{Wearable sensing and pocket computing}
+The OV5640 camera mounts on the XIAO ESP32-S3 Sense expansion board alongside the digital microphone~\cite{seeed}. We fitted this assembly to the right temple and placed the battery and charging hardware in the left temple. The board captures $640\times480$ JPEG images at a target of three frames per second and samples mono audio at 16 kHz with 16 bits per sample.
+
+\begin{figure}[H]
+\centering
+\input{figures/hardware}
+\caption{Hardware data path. The XIAO sends camera and microphone packets to the Raspberry Pi over one TCP connection. The Pi runs inference and drives the wired audio output.}
+\end{figure}
+
+The Raspberry Pi 5 has 8 GB of RAM. The pocket unit houses local storage, power and active cooling~\cite{pi}. We first tested the sensor link with a Windows PC. We then measured the Pi under mixed load and timed both text generation and audio submission on the device.
+
+\subsection{Data transfer}
+The XIAO creates a local Wi-Fi access point. The firmware sends one complete packet at a time and identifies its payload as JPEG or PCM. Each header includes a sequence number, timestamp, length and CRC32 checksum. The receiver checks packet integrity and can stop the camera while audio capture continues.
+
+At the nominal sampling rate, the microphone alone produces
+\[
+16{,}000~\mathrm{samples/s}\times 2~\mathrm{bytes/sample}=32{,}000~\mathrm{bytes/s}.
+\]
+Image traffic varies with JPEG size. The host retains the latest valid frame and rejects frames older than 0.75 s. Table~\ref{tab:link} compares three power and link configurations.

@@ -1,0 +1,22 @@
+\subsection{Proposed multi-view enrollment}
+A frontal enrollment photo may show both eyes clearly, while a profile can hide one eye and much of the far cheek. The current gallery stores each accepted portrait separately. We propose extending enrollment in two steps to cover a wider range of poses while limiting the number of comparisons per person.
+
+\textbf{Candidate views.} A diffusion model conditioned on the frontal portrait and target pose would generate views at $\pm40^\circ$ and $\pm75^\circ$. Prior work on diffusion-based portrait editing motivates this design~\cite{diffusion}. Hidden facial details are estimates, so each candidate would undergo a pose and identity check. If all candidates fail, the original portrait remains the reference.
+
+\textbf{Template fusion.} A fixed-length representation can summarize several images of one identity~\cite{aggregation}. We propose equal weighting. For $k$ accepted views including the original, the encoder produces vectors $e_i$. We normalize each vector, average the corresponding components and normalize the result again.
+\[
+ u_i=\frac{e_i}{\lVert e_i\rVert_2}, \qquad
+ \bar u=\frac{1}{k}\sum_{i=1}^{k}u_i, \qquad
+ t=\frac{\bar u}{\lVert\bar u\rVert_2}.
+\]
+\begin{figure}[H]
+\ContinuedFloat
+\centering
+\captionsetup{labelformat=partB}
+\includegraphics[height=.277\linewidth]{figures/view-synthesis.png}\hfill%
+\includegraphics[height=.277\linewidth]{figures/view-fusion.png}
+\caption{Proposed multi-view enrollment. Left, a frontal portrait guides the synthesis of four candidate views at $\pm40^\circ$ and $\pm75^\circ$. Right, fusion combines the accepted views' embeddings into one 512-dimensional template. Both illustrations use the same head scan~\cite{scan}.}
+\label{fig:fusion}
+\end{figure}
+
+With 32-bit components, each vector occupies $512\times4=2{,}048$ bytes. For five views, storing one fused vector reduces the raw payload from 10 KiB to 2 KiB. Using the person ID as the template table's primary key would limit each person to one row. The side-view experiment below tests fusion on rendered views, with the encoder weights fixed.

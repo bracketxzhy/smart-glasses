@@ -1,0 +1,35 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\sffamily\fontsize{9.5}{11}\selectfont,
+  group/.style={draw=black!55,dashed,rounded corners=10pt,line width=.6pt},
+  module/.style={draw=black!80,rounded corners=5pt,align=center,inner sep=3pt,line width=.82pt},
+  flow/.style={draw=black!85,line width=.85pt,-{Stealth[length=5pt,width=5pt]}},
+  heading/.style={font=\sffamily\bfseries\normalsize,align=center}
+]
+\definecolor{sensing}{HTML}{F3E1E5}
+\definecolor{compute}{HTML}{DCECF3}
+\definecolor{media}{HTML}{F9ECCB}
+\definecolor{peripheral}{HTML}{E3EEDC}
+\definecolor{supply}{HTML}{EBE7F3}
+\draw[group] (0,1.03) rectangle (5.25,5.25);
+\draw[group] (9.83,0) rectangle (15.8,5.25);
+\node[heading] at (2.625,5.67) {Wearable sensing unit};
+\node[heading] at (12.815,5.67) {Pocket compute unit};
+\node[heading] at (7.54,3.45) {Local Wi-Fi};
+\node[module,fill=sensing,minimum width=2.26cm,minimum height=1.37cm] (cam) at (1.35,4.12) {OV5640\\camera\\VGA JPEG};
+\node[module,fill=sensing,minimum width=2.26cm,minimum height=1.37cm] (mic) at (3.90,4.12) {Digital mic\\16 kHz\\mono PCM};
+\node[module,fill=compute,minimum width=3.95cm,minimum height=1.18cm] (board) at (2.625,2.05) {XIAO ESP32-S3 Sense\\Packet framing};
+\draw[flow] (cam.south) -- ++(0,-.33) -| ([xshift=-.79cm]board.north);
+\draw[flow] (mic.south) -- ++(0,-.33) -| ([xshift=.79cm]board.north);
+\node[module,fill=media,minimum width=3.70cm,minimum height=1.18cm] (link) at (7.54,2.05) {Shared TCP stream\\JPEG + PCM packets};
+\node[module,fill=peripheral,minimum width=2.47cm,minimum height=1.05cm] (disk) at (11.4,4.12) {Local storage};
+\node[module,fill=supply,minimum width=2.47cm,minimum height=1.05cm] (supply) at (14.23,4.12) {Power supply};
+\node[module,fill=compute,minimum width=5.27cm,minimum height=1.18cm] (pi) at (12.815,2.05) {Raspberry Pi 5\\8 GB RAM};
+\node[module,fill=peripheral,minimum width=3.10cm,minimum height=.70cm] (output) at (12.815,.62) {Audio output};
+\draw[flow] (board.east) -- (link.west);
+\draw[flow] (link.east) -- (pi.west);
+\draw[flow,{Stealth[length=5pt,width=5pt]}-{Stealth[length=5pt,width=5pt]}] (disk.south) -- (disk.south |- pi.north);
+\draw[flow] (supply.south) -- (supply.south |- pi.north);
+\draw[flow] (pi.south) -- (output.north);
+\end{tikzpicture}%
+}

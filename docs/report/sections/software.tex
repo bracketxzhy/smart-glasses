@@ -1,0 +1,19 @@
+\section{Software}
+\subsection{From a spoken request to an answer}
+The host decodes image and audio packets independently. A streaming Chinese Zipformer recognizer transcribes speech~\cite{zipformer}. A wake phrase opens the question window, and a rule-based router chooses a processing path from the recognized text. Typed requests enter the same router directly.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/final-software-architecture.png}
+\caption{The router selects a visual task when a request arrives. A query that names a registered person can go directly to the local database.}
+\end{figure}
+
+\subsection{Task selection}
+\textbf{Objects.} YOLO11n processes a $320\times320$ image on the CPU. The application filters low-confidence detections and uses location and confidence to choose which object to name~\cite{yolo}.
+
+\textbf{People.} The router requests a face match when an identity question refers to someone in the scene. A question that names a contact can bypass the camera and retrieve the record by name.
+
+\textbf{Open visual questions.} For a scene description, the host sends the image and question to a local Qwen3.5-0.8B model through llama.cpp~\cite{qwen,llama}. VITS synthesizes the Chinese answer~\cite{vits}. The host caches common replies and prepares longer answers in chunks. Once installed, these services run locally.
+
+\subsection{Local profile database}
+SQLite links portraits and profile facts by user ID~\cite{sqlite}. People with the same name can have separate records. Once the application resolves a unique ID, it reads the requested field from the local record. If that field is missing, the assistant reports it as unavailable.

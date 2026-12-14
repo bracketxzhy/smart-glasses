@@ -1,0 +1,17 @@
+\subsection{Workload simulation}
+The simulator adds median stage times for each supported path and weights them by the assumed query mix. With 40\% object, 25\% face, 25\% profile and 10\% open visual questions, the hybrid estimate was 37.37 ms. The specialist and VLM-only modes covered 90\% and 50\% of this workload, respectively.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{figures/workload-sensitivity.pdf}
+\caption{Modeled response time and coverage as the share of open visual questions increases. The simulator uses Windows stage timings.}
+\end{figure}
+
+The specialist mode had the shortest modeled time for the requests it could answer. As the proportion of general visual questions increased, its coverage fell. The hybrid route retained full coverage in this model, with rising response time as more requests invoked the VLM. The simulation estimates processing cost from Windows measurements. It excludes sensor transport, playback and thermal effects.
+
+\section{Conclusion}
+The wearable board delivered camera and microphone data over Wi-Fi while using a separate supply. Correcting image orientation recovered all 15 cup detections in the original clip. A second scene yielded zero detections, leaving performance across scenes unresolved.
+
+On the Raspberry Pi 5, the median object answer took 47.65 ms to reach text. The median open visual answer took 4.21 s. In a separate speech test, ten of twelve object requests reached audio submission within one second. The actively cooled processor peaked at $65.55\,^{\circ}\mathrm{C}$ during three minutes of mixed use, with no recorded throttling.
+
+In the single-head study, fusion raised acceptance at $\pm75^\circ$ from 34\% to 94\% at the original brightness. The remaining questions concern performance across people and scenes, actual audible response time, and battery life during extended use.

@@ -1,0 +1,29 @@
+\subsection{Architecture comparison on Windows}
+We ran seven fixed cases ten times per architecture on an Intel Core Ultra 7 155H PC with about 32 GB of RAM. The cases covered one object, two registered people, one unknown person, two profile questions and one open visual question. The modular (specialist) mode used dedicated models. The hybrid mode also supported open questions through the VLM.
+
+\begin{table}[H]
+\centering\small
+\caption{Task coverage in the Windows benchmark. Each mode received 70 requests.}
+\begin{tabularx}{\linewidth}{@{}lrrY@{}}
+\toprule
+Mode & Supported & Passed & Tasks outside the mode\\
+\midrule
+VLM only & 20 & 20 & Identity and profile lookup\\
+Specialist & 60 & 60 & Open visual questions\\
+Hybrid & 70 & 70 & None in the seven cases\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the two tasks below, timing began at the application call with decoded images and warmed models. It ended when the first audio segment was ready. The benchmark allowed cache reuse and excluded live capture, speech recognition and playback.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/windows-comparison.pdf}
+\caption{Time to first audio segment on Windows. Each supported task used ten runs. The panels have independent scales. The specialist path cannot answer open visual questions.}
+\label{fig:win}
+\end{figure}
+
+Hybrid routing reduced the median object latency by 89.9\% relative to the VLM alone, from 142.20 to 14.31 ms. The specialist path took 13.74 ms. For general vision, the hybrid median fell from 315.55 to 277.39 ms, but P95 rose from 1,899.23 to 2,320.69 ms. With ten runs per task, the nearest-rank P95 equals the maximum.
+
+The hybrid path also handled face and profile requests. Their respective medians were 13.5 and 13.4 ms, compared with 14.9 and 14.3 ms for the specialist path. The VLM-only mode lacked access to registered identities and profile records.
